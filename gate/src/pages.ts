@@ -1,50 +1,5 @@
-// The count page: who uses Leonardo and how often. Only ADMIN_EMAILS can open it.
-import type { Hono } from "hono";
-import { stats } from "./log";
-import { fetchUpstreamAuthToken, getUpstreamAuthorizeUrl, googleUrls, isAdmin, isLeland, refused } from "./utils";
-
-const SESSION = "__Host-leo";
-const STATE = "__Host-leo_state";
-const DAY = 86_400;
-
-const b64 = (s: string) => btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
-const unb64 = (s: string) => atob(s.replace(/-/g, "+").replace(/_/g, "/"));
-
-async function sign(secret: string, value: string) {
-	const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
-	const mac = await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(value));
-	return b64(String.fromCharCode(...new Uint8Array(mac)));
-}
-
-function sameString(a: string, b: string) {
-	if (a.length !== b.length) return false;
-	let diff = 0;
-	for (let i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
-	return diff === 0;
-}
-
-function cookie(request: Request, name: string) {
-	const all = request.headers.get("cookie") || "";
-	for (const part of all.split(";")) {
-		const [k, ...v] = part.trim().split("=");
-		if (k === name) return v.join("=");
-	}
-	return null;
-}
-
-async function signedIn(request: Request, env: Env): Promise<string | null> {
-	const raw = cookie(request, SESSION);
-	if (!raw || !env.COOKIE_ENCRYPTION_KEY) return null;
-	const [body, mac] = raw.split(".");
-	if (!body || !mac || !sameString(mac, await sign(env.COOKIE_ENCRYPTION_KEY, body))) return null;
-	try {
-		const { email, exp } = JSON.parse(unb64(body)) as { email: string; exp: number };
-		if (exp < Date.now() / 1000 || !isAdmin(env, email)) return null;
-		return email;
-	} catch {
-		return null;
-	}
-}
+// The two pages: the count page (owner only) and the page where people get Leonardo.
+import type { stats } from "./log";
 
 const esc = (v: unknown) =>
 	String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
@@ -73,16 +28,15 @@ function twelveWeeks(rows: Stats["weeks"]) {
 	return out;
 }
 
-export function page(env: Env, s: Stats) {
-	const base = env.LE_BASE;
+export function countPage(env: Env, s: Stats) {
 	const weeks = twelveWeeks(s.weeks);
 	const top = Math.max(1, ...weeks.map((w) => w.runs));
 	const figure = (n: number, label: string) => `<div><b class="n">${n}</b><span>${label}</span></div>`;
 	const body =
-		s.totals.runs === 0
-			? `<p class="none">No runs yet</p>`
+		s.have === 0
+			? `<p class="none">Nobody has it yet</p>`
 			: `
-<div class="figs">${figure(s.totals.people, "People")}${figure(s.totals.runs, "Runs")}${figure(s.week.people, "People this week")}${figure(s.week.runs, "Runs this week")}</div>
+<div class="figs">${figure(s.have, "Have it")}${figure(s.totals.people, "Use it")}${figure(s.totals.runs, "Runs")}${figure(s.week.runs, "Runs this week")}</div>
 
 <h2>Weeks</h2>
 <div class="bars">${weeks
@@ -94,7 +48,7 @@ export function page(env: Env, s: Stats) {
 
 <h2>People</h2>
 <table>${s.people
-					.map((p) => `<tr><td>${esc(p.name || p.email)}</td><td class="g">${esc(p.email)}</td><td class="n r">${p.runs}</td><td class="n g r">${esc(day(p.last))}</td></tr>`)
+					.map((p) => `<tr><td>${esc(p.name || p.email)}</td><td class="g">${esc(p.email)}</td><td class="n r">${p.runs}</td><td class="n g r">${p.last ? esc(day(p.last)) : ""}</td></tr>`)
 					.join("")}</table>
 
 <h2>Made</h2>
@@ -102,9 +56,14 @@ export function page(env: Env, s: Stats) {
 
 <h2>Recent</h2>
 <table>${s.recent
-					.map((r) => `<tr><td class="n g">${esc(day(r.at))}</td><td>${esc(r.name || r.email)}</td><td>${esc(r.making)}</td><td class="g">${esc(r.brief)}</td></tr>`)
+					.map((r) => `<tr><td class="n g">${esc(day(r.at))}</td><td>${esc(r.name || r.email)}</td><td>${esc(r.making)}</td></tr>`)
 					.join("")}</table>`;
 
+	return shell(env, body);
+}
+
+function shell(env: Env, inner: string) {
+	const base = env.LE_BASE;
 	return `<!doctype html>
 <html lang="en">
 <head>
@@ -137,73 +96,20 @@ table.narrow{width:50%}
 td{padding:7px 16px 7px 0;vertical-align:top;text-align:left}
 td.r{text-align:right;padding-right:0;padding-left:16px}
 .none{margin-top:56px;color:#5c5f66}
+.get{margin-top:56px;font-size:20px}
+.get a{color:#0f0f10;text-underline-offset:5px}
 @media(max-width:720px){header{position:static;padding:24px 32px 0}main{padding-top:48px}h1{font-size:44px}.figs{grid-template-columns:repeat(2,1fr)}.bars span{display:none}table.narrow{width:100%}}
 </style>
 </head>
 <body>
 <header>${MARK}<span>LE</span></header>
 <main>
-<h1>Leonardo</h1>${body}
+<h1>Leonardo</h1>${inner}
 </main>
 </body>
 </html>`;
 }
 
-export function countRoutes(app: Hono<any>) {
-	app.get("/count", async (c) => {
-		const env = c.env as Env;
-		if (await signedIn(c.req.raw, env)) {
-			return new Response(page(env, await stats(env.DB)), {
-				headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" },
-			});
-		}
-		const state = crypto.randomUUID();
-		await env.OAUTH_KV.put(`count_state:${state}`, "1", { expirationTtl: 600 });
-		return new Response(null, {
-			status: 302,
-			headers: {
-				"set-cookie": `${STATE}=${state}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=600`,
-				location: getUpstreamAuthorizeUrl({
-					clientId: env.GOOGLE_CLIENT_ID,
-					hostedDomain: env.HOSTED_DOMAIN,
-					redirectUri: new URL("/count/callback", c.req.url).href,
-					scope: "email profile",
-					state,
-					upstreamUrl: googleUrls(env).auth,
-				}),
-			},
-		});
-	});
-
-	app.get("/count/callback", async (c) => {
-		const env = c.env as Env;
-		const state = c.req.query("state") || "";
-		const mine = cookie(c.req.raw, STATE) || "";
-		if (!state || !sameString(state, mine) || !(await env.OAUTH_KV.get(`count_state:${state}`))) {
-			return c.text("Sign-in expired. Open /count again.", 400);
-		}
-		await env.OAUTH_KV.delete(`count_state:${state}`);
-
-		const [accessToken, failed] = await fetchUpstreamAuthToken({
-			clientId: env.GOOGLE_CLIENT_ID,
-			clientSecret: env.GOOGLE_CLIENT_SECRET,
-			code: c.req.query("code"),
-			grantType: "authorization_code",
-			redirectUri: new URL("/count/callback", c.req.url).href,
-			upstreamUrl: googleUrls(env).token,
-		});
-		if (failed) return failed;
-
-		const r = await fetch(googleUrls(env).userinfo, { headers: { Authorization: `Bearer ${accessToken}` } });
-		if (!r.ok) return c.text("Google did not return your account.", 502);
-		const { email, verified_email } = (await r.json()) as { email: string; verified_email?: boolean };
-		if (!isLeland(env, email, verified_email)) return refused(env);
-		if (!isAdmin(env, email)) return c.text("This page is only for Leonardo's owner.", 403);
-
-		const body = b64(JSON.stringify({ email, exp: Math.floor(Date.now() / 1000) + 30 * DAY }));
-		const headers = new Headers({ location: "/count" });
-		headers.append("set-cookie", `${SESSION}=${body}.${await sign(env.COOKIE_ENCRYPTION_KEY, body)}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${30 * DAY}`);
-		headers.append("set-cookie", `${STATE}=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0`);
-		return new Response(null, { status: 302, headers });
-	});
+export function getPage(env: Env) {
+	return shell(env, `\n<p class="get"><a href="/get/leonardo.skill">Download</a></p>`);
 }

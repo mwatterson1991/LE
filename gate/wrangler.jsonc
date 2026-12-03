@@ -5,15 +5,12 @@
   "compatibility_date": "2026-11-01",
   "compatibility_flags": ["nodejs_compat"],
   "vars": {
-    // The address Claude connects to. Change <your-subdomain> to yours after the first deploy.
-    "MCP_RESOURCE": "https://leonardo.<your-subdomain>.workers.dev/mcp",
-    // Only Google accounts on this domain can use Leonardo.
+    // Only Google accounts on this domain can get Leonardo.
     "HOSTED_DOMAIN": "joinleland.com",
-    // Who can open the count page is set in the Cloudflare dashboard as the secret ADMIN_EMAILS.
-    // Where the rules and assets live. Edit files there and Leonardo picks them up within a minute.
+    // Where the rules and assets live. Edit files there; Leonardo notices within a minute.
     "LE_BASE": "https://mwatterson1991.github.io/LE/"
+    // Who can open the count page is set in the Cloudflare dashboard as the secret ADMIN_EMAILS.
   },
-  "kv_namespaces": [{ "binding": "OAUTH_KV" }],
   "d1_databases": [{ "binding": "DB", "database_name": "leonardo" }],
   "observability": { "enabled": true },
   "dev": { "port": 8788 }

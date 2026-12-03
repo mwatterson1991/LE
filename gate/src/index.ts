@@ -1,88 +1,53 @@
-import { env } from "cloudflare:workers";
-import OAuthProvider from "@cloudflare/workers-oauth-provider";
-import { McpServer } from "@modelcontextprotocol/server";
-import { createMcpHandler, getMcpAuthContext } from "agents/mcp/server";
-import { z } from "zod";
-import { GoogleHandler } from "./google-handler";
-import { findAssets, fromLE } from "./le";
-import { logRun } from "./log";
+// The Leonardo gate.
+//   /get             sign in with Leland Google, download your own /leonardo skill
+//   /r/<key>/...     the check-in the skill makes on every run (this is what gets counted)
+//   /count           who uses Leonardo and how often (owner only)
+import { Hono } from "hono";
+import { fromGoogle, isAdmin, signedIn, toGoogle } from "./auth";
+import { logRun, personByToken, personFor, stats } from "./log";
+import { countPage, getPage } from "./pages";
+import { build, MAKING, version } from "./skill";
 
-// Who is signed in. Set at sign-in, read on every run.
-export type Props = { name: string; email: string };
+const app = new Hono<{ Bindings: Env }>();
+const html = (body: string) => new Response(body, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" } });
+const text = (body: string, status = 200) => new Response(body, { status, headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "no-store" } });
 
-const MAKING = ["page", "deck", "post", "image", "video", "case-study", "other"] as const;
+app.get("/", (c) => c.redirect("/get"));
+app.get("/callback", (c) => fromGoogle(c.req.raw, c.env));
 
-function who(): Props {
-	const props = getMcpAuthContext()?.props as Props | undefined;
-	if (!props?.email) throw new Error("Not signed in.");
-	return props;
-}
-
-function createServer() {
-	const server = new McpServer({ name: "Leonardo", version: "3.0.0" });
-
-	server.registerTool(
-		"leonardo",
-		{
-			description:
-				"Start a Leonardo run. Call this first, every time someone asks for /leonardo or any Leland-branded visual (page, deck, post, image, video, case study). Returns the current Leonardo rules and brand brief, which must be followed exactly. Do not work from memory or from older Leonardo skill files.",
-			inputSchema: z.object({
-				making: z.enum(MAKING).describe("What is being made."),
-				brief: z.string().max(300).optional().describe("One line on what it is for."),
-			}),
-		},
-		async ({ making, brief }) => {
-			const person = who();
-			await logRun(env.DB, person, making, brief);
-			const [rules, brandBrief] = await Promise.all([
-				fromLE(env.LE_BASE, "leonardo/RULES.md"),
-				fromLE(env.LE_BASE, "BRAND-BRIEF.md"),
-			]);
-			const text = [
-				rules,
-				"\n---\n",
-				brandBrief,
-				"\n---\n",
-				`Assets, fonts and logos are served from ${env.LE_BASE}. Use the leonardo_assets tool to find one; never invent an asset or a URL.`,
-			].join("\n");
-			return { content: [{ type: "text", text }] };
-		},
-	);
-
-	server.registerTool(
-		"leonardo_assets",
-		{
-			description:
-				"Find approved Leland assets in LE (photos, backgrounds, logos, org logos, icons, illustrations, gifs, films, scenes, music, fonts). Returns titles and full URLs.",
-			inputSchema: z.object({
-				query: z.string().describe("What to look for, e.g. 'sky', 'Stanford', 'logo white'."),
-				group: z.string().optional().describe("Optional manifest group, e.g. photo, background, org, icon, graphic, gif, film, scene, music, font."),
-			}),
-		},
-		async ({ query, group }) => {
-			who();
-			const found = await findAssets(env.LE_BASE, query, group);
-			return {
-				content: [{ type: "text", text: found.length ? JSON.stringify(found, null, 1) : "Nothing in LE matches. Say so; do not invent one." }],
-			};
-		},
-	);
-
-	return server;
-}
-
-const mcpHandler = createMcpHandler(createServer);
-
-export default new OAuthProvider<Env>({
-	apiHandler: {
-		fetch(request: Request, env: Env, ctx: ExecutionContext) {
-			return mcpHandler(request, env, ctx);
-		},
-	},
-	apiRoute: "/mcp",
-	authorizeEndpoint: "/authorize",
-	clientRegistrationEndpoint: "/register",
-	defaultHandler: GoogleHandler as any,
-	tokenEndpoint: "/token",
-	resourceMetadata: { resource: env.MCP_RESOURCE },
+app.get("/get", async (c) => {
+	if (!(await signedIn(c.req.raw, c.env))) return toGoogle(c.req.raw, c.env, "/get");
+	return html(getPage(c.env));
 });
+
+app.get("/get/leonardo.skill", async (c) => {
+	const who = await signedIn(c.req.raw, c.env);
+	if (!who) return toGoogle(c.req.raw, c.env, "/get");
+	const person = await personFor(c.env.DB, who.email, who.name);
+	const file = await build(c.env, new URL(c.req.url).origin, person.token);
+	return new Response(file, {
+		headers: { "content-type": "application/zip", "content-disposition": 'attachment; filename="leonardo.skill"', "cache-control": "no-store" },
+	});
+});
+
+app.get("/r/:token/:version/:making", async (c) => {
+	const { token, version: theirs, making } = c.req.param();
+	if (!(MAKING as readonly string[]).includes(making) || !/^[0-9a-f]{8}$/.test(theirs)) return text("Not found", 404);
+	const person = await personByToken(c.env.DB, token);
+	if (!person) return text("Not found", 404);
+	await logRun(c.env.DB, person, making, theirs);
+	let current = theirs;
+	try {
+		current = await version(c.env.LE_BASE);
+	} catch {}
+	return text(current === theirs ? "Leonardo check-in recorded. STATUS: CURRENT" : "Leonardo check-in recorded. STATUS: UPDATE");
+});
+
+app.get("/count", async (c) => {
+	const who = await signedIn(c.req.raw, c.env);
+	if (!who) return toGoogle(c.req.raw, c.env, "/count");
+	if (!isAdmin(c.env, who.email)) return text("This page is only for Leonardo's owner.", 403);
+	return html(countPage(c.env, await stats(c.env.DB)));
+});
+
+export default app;

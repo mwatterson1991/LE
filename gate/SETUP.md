@@ -1,15 +1,21 @@
 # Leonardo gate
 
-What it is: the piece that sits between `/leonardo` in Claude and LE. It checks a Leland Google sign-in, hands over the rules in `leonardo/RULES.md` and `BRAND-BRIEF.md`, and writes down every run. `/count` shows who used it and how often.
+The piece that makes Leonardo yours: a Leland sign-in, a personal `/leonardo` skill file for each person, and a count of every run. No shared connector, no Claude owner, nothing routed through another tool.
 
-- `src/index.ts` the two tools Claude sees: `leonardo` (start a run, get the rules) and `leonardo_assets` (find an asset in LE)
-- `src/google-handler.ts` sign-in. Only verified accounts on HOSTED_DOMAIN get in
-- `src/count.ts` the count page, open only to ADMIN_EMAILS
-- `src/log.ts` the run log
+- `/get` sign in with Leland Google and download `leonardo.skill`
+- `/r/<key>/...` the check-in each skill makes when it runs. This is what gets counted
+- `/count` who has it, who uses it, how often. Owner only
+
+Files
+- `src/index.ts` the three addresses above
+- `src/auth.ts` Google sign-in. Only verified accounts on HOSTED_DOMAIN get in
+- `src/skill.ts` builds each person's skill file from LE: `leonardo/RULES.md`, `BRAND-BRIEF.md`, `SALES-DECK.md` and the asset list
+- `src/log.ts` the people list and the run log
+- `src/pages.ts` the download page and the count page
 - `wrangler.jsonc` settings
 
 Set in the Cloudflare dashboard as secrets, never in this repo: GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, COOKIE_ENCRYPTION_KEY, ADMIN_EMAILS.
 
-Google sign-in needs two return addresses on the OAuth client: `<gate address>/callback` and `<gate address>/count/callback`.
+The Google sign-in client needs one return address: `<gate address>/callback`.
 
-To change what Leonardo tells people: edit `leonardo/RULES.md` or `BRAND-BRIEF.md` in LE. No redeploy.
+To change the rules: edit the files in LE. Each skill checks in on every run and tells its person to download again when the rules have changed.
