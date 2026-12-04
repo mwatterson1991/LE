@@ -4,20 +4,31 @@ Draft for Michael to cut. Built from his feedback on the Jobs, self-paced course
 
 ## The real product, always
 A walkthrough is made from the real product. This comes before everything else.
-A. Never draw, approximate or simplify the interface from a description. No grey bars standing in for content.
+A. Never draw or approximate the interface from a description. The film is built from the real screens. Words on those screens may become lines (see "Words on screen"), but the screen itself is always the real one.
 B. Before planning the film, open the real product in the person's browser and copy the page code and styles of every screen in the story (leonardo/walkthrough/capture.js). Build the film from that code. Never from screenshots: they come out soft.
 B1. Capture at 1280 wide. That is the width that fills the frame, so the camera never moves sideways and no word is cut by an edge.
 B2. Take the names, the order and the wording from what is on screen. Tour in the product's own order: top nav left to right, then left nav top to bottom.
 B3. The product stays one size for the whole film, filling the frame from the first second. The only camera move allowed is a short vertical one to bring a low item into view.
 C. If a spec or script disagrees with the product, the product wins. Tell the person what differs before building.
 D. If the product cannot be opened, ask for screenshots or a screen recording of each screen. With neither, stop and say so.
-E. Real people's names, messages, earnings and other private details never appear in a film. Record from a demo account. If only a real account is available, blur the content of every private screen. Never save captured screens anywhere shared.
-E1. Blur alone is not enough: the words stay in the file. Before saving a private screen, scramble every word and drop every picture, then blur.
+E. Real people's names, messages, earnings and other private details never appear in a film. Record from a demo account. If only a real account is available, the lines do the hiding: on a private screen every word but the page heading is a line. Never blur (W6). Never save captured screens anywhere shared.
+E1. A line alone is not enough: the word is still in the file behind it. Scramble every word the film never shows, on every screen, before saving. On a private screen, a picture stays only if it is the account owner's own or already shows on an open screen. Every other picture becomes a plain shape.
 E2. Clear anything the account owner typed into a field.
 E3. Cut everything below what the film can show. Then check that no name from a private screen is left anywhere in the file, and stop if one is.
 F. Inside the product, keep the product's own fonts, colours, icons and spacing. Leonardo's rules govern everything around it: the field, titles and captions.
 G. Copy each screen's styles whole, per screen. Never merge, shorten or tidy a style file: one lost bracket breaks the fonts and layout of everything after it.
 H. Everything the film shows is inside the file: styles, pictures and the product's own font files. Nothing loads from an outside address.
+
+## Words on screen (Michael, Dec 4. The key rule.)
+A person can only take in so much at a time. A real screen holds hundreds of words. The film shows a few and draws the rest as lines, like an early wireframe.
+W1. No more than 25 words can be read on screen at once, caption included. (The number is Claude's first guess. Michael sets it.)
+W2. Every other word in the product is drawn as a line where the word was: same place, same length, thicker for a heading. Buttons, cards, icons and layout stay real.
+W3. What stays as words, in this order, until the limit is reached: the caption, the page's own heading if it is 10 words or fewer, the labels of the nav being toured, then the items of an open menu from the top down. Whatever does not fit is a line. (new)
+W4. Only one nav is in words at a time: the one the pointer is touring. The other is lines. Before the tour starts, both are. (new)
+W5. A picture that is mostly words, like a screenshot of text in someone's post, becomes a plain shape. Words inside the product's own art, like a livestream cover, are not counted, so keep those pictures few. (new)
+W6. Never blur. Blur reads as broken.
+W7. Remove the category bar under the top nav. It is a second row of words the tour never visits.
+W8. Count the words on every stop before sending. One stop over the limit fails the check. (new)
 
 ## Before making anything, ask
 Ask these in one message. Skip any the person has already answered. Do not start the film until the story and the main points are clear.
@@ -47,7 +58,7 @@ Then play the plan back in a few lines (the story, the points in order, the endi
 9. Show the real screen, then move in on the one piece that tells the story. Never content out of context.
 10. In a launch film, zoom in for each step and give it a small moment. In a walkthrough the product stays one size (B3).
 11. Navigation stays where it lands. It does not pop in and out.
-12. Real logos and real photo avatars. Never coloured circles.
+12. Real logos and real photo avatars. Never coloured circles. The one exception is a client's picture on a private screen, which becomes a plain shape (E1).
 
 ## Motion
 13. Several things move at once, with smooth ease in and out. Never one step after another.
@@ -107,6 +118,6 @@ Then play the plan back in a few lines (the story, the points in order, the endi
 
 ## Check before sending (new, Dec 3)
 53. Play it start to finish in real time with the network off, and look at a frame from every second. Jumping to single frames hides timing faults.
-54. Count before sending: pictures that failed to load 0, requests to outside addresses 0, fonts loaded are the product's own.
+54. Count before sending: pictures that failed to load 0, requests to outside addresses 0, fonts loaded are the product's own, words on screen at or under the limit on every stop (leonardo/walkthrough/check.py prints all four).
 55. A hard cut is a 1 millisecond straight fade, never a stepped one: a stepped cut can fail to fire in real playback. Every animation is kept for the whole film so a finished one is never dropped.
 

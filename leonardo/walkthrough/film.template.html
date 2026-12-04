@@ -51,29 +51,31 @@ const LEFT=['Messages','Profile','Offerings','Opportunities','Livestreams','Cale
 let PAGES, CSS, ASSETS;
 // The tour, in the product's own order: top nav left to right, then left nav top to bottom.
 // Captions are the script's own lines, used only where the product has the thing the line names.
+// Only LIMIT words can be read on screen at once, caption included. Every other word in the product is drawn as a line.
+const LIMIT=25;
 const STOPS=[
  {page:'expert_dashboard', intro:true, cap:''},
  {page:'search-open', search:true, hover:true, cap:''},
  {page:'home', top:'For you', cap:''},
- {page:'browse-open', top:'Browse'},
+ {page:'browse-open', top:'Browse', menu:'a'},
  {page:'expert_dashboard', top:'My Leland'},
  {page:'livestreams', top:'Livestreams', also:'Leland+', cap:''},
  {page:'jobs', top:'Jobs'},
- {page:'expert_inbox', top:'Messages', blur:true},
- {page:'notifications', top:'Notifications', blur:true, cap:''},
- {page:'expert_dashboard', top:'My Leland'},
- {page:'expert_inbox', left:'Messages', blur:true},
+ {page:'expert_inbox', top:'Messages'},
+ {page:'notifications', top:'Notifications', cap:''},
+ {page:'expert_dashboard', top:'My Leland', focus:'left'},
+ {page:'expert_inbox', left:'Messages'},
  {page:'expert_profile_background', left:'Profile'},
  {page:'offerings-open', left:'Offerings', cap:''},
  {page:'expert_profile_background', left:'Offerings', quick:true},
- {page:'expert_opportunities', left:'Opportunities', blur:true},
+ {page:'expert_opportunities', left:'Opportunities'},
  {page:'expert_livestreams', left:'Livestreams'},
  {page:'expert_calendar_appointments_upcoming', left:'Calendar', cap:''},
- {page:'expert_earnings', left:'Earnings', blur:true, cap:''},
- {page:'expert_reviews', left:'Reviews', blur:true},
- {page:'expert_discount-codes', left:'Discount Codes', blur:true},
- {page:'expert_analytics', left:'Analytics', blur:true},
- {page:'expert_referrals', left:'Refer', blur:true},
+ {page:'expert_earnings', left:'Earnings', cap:''},
+ {page:'expert_reviews', left:'Reviews'},
+ {page:'expert_discount-codes', left:'Discount Codes'},
+ {page:'expert_analytics', left:'Analytics'},
+ {page:'expert_referrals', left:'Refer'},
 ];
 let A=[], segs=[], clicks=[], fades=[], T0=0, seekT=null, END=0, px=0, py=0;
 function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080);$('#fit').style.transform=`scale(${s}) translate(-50%,-50%)`;}
@@ -106,6 +108,37 @@ function spot(el,kind){const r=el.getBoundingClientRect(); let x,y;
   return [WX+x*Z, WY+y*Z];}
 const kindOf=st=>st.search?'search':st.top?'top':'left';
 
+
+// words: how many a wrapper holds, and whether it can be seen in the window right now
+const count=s=>s.textContent.trim().split(/\s+/).filter(w=>/[A-Za-z0-9]/.test(w)).length;
+function seen(d,s,cam){const r=s.getBoundingClientRect(); if(r.width<3||r.height<3) return false; const cy=r.y+r.height/2; if(cy<(cam||0)||cy>(cam||0)+VIEW_H||r.right<0||r.left>1280) return false;
+  const h=d.elementFromPoint(Math.max(0,Math.min(1279,r.x+r.width/2)),Math.min(899,cy)); return !!h&&(s===h||s.contains(h)||h.contains(s));}
+// Switch on the words this stop needs, most important first, and stop at the limit. Whatever is left stays a line.
+function light(st,d){
+  const focus=st.focus||(st.intro?'none':st.left?'left':'top'); st.focusNav=focus;
+  let n=st.cap?st.cap.split(' ').length:0; const on=list=>{for(const s of list){s.setAttribute('data-on','');} };
+  const sum=list=>list.filter(s=>seen(d,s,0)).reduce((a,s)=>a+count(s),0);
+  const head=[...d.querySelectorAll('.le-t[data-h]')]; if(n+sum(head)<=LIMIT){on(head);n+=sum(head);}
+  const nav=focus==='none'?[]:[...d.querySelectorAll(`.le-t[data-nav="${focus}"]`)];
+  const main=nav.filter(s=>focus==='top'||LEFT.includes(s.getAttribute('data-item'))), sub=nav.filter(s=>!main.includes(s));
+  const box=d.querySelector('[data-le="search"] input'); const hint=focus==='top'&&box?2:0;
+  if(n+sum(main)+hint<=LIMIT){on(main);n+=sum(main)+hint; if(hint) box.removeAttribute('data-le-ph');}
+  // lists (an open menu, an opened nav group): item by item from the top, for as long as they fit
+  const items=[]; for(const s of [...sub,...(st.menu?d.querySelectorAll(`.le-t[data-menu="${st.menu}"]`):[])]){const key=s.closest('a,button,li')||s.parentElement; let it=items.find(i=>i.key===key); if(!it){it={key,spans:[]};items.push(it);} it.spans.push(s);}
+  for(const it of items){const w=sum(it.spans); if(n+w>LIMIT) break; on(it.spans); n+=w;}
+  // a cut-off label keeps its three dots only when it is shown as words
+  for(const s of d.querySelectorAll('.le-t[data-on]')){let a=s.parentElement; for(let k=0;k<4&&a&&a!==d.body;k++,a=a.parentElement){const cs=d.defaultView.getComputedStyle(a); if(cs.textOverflow==='ellipsis'||(cs.webkitLineClamp&&cs.webkitLineClamp!=='none')){a.setAttribute('data-fill','');break;}}}
+  // in the nav being toured, the labels not in focus go quiet
+  const keep=new Set([target(st,d), st.also?find(d,'data-le-top',st.also):null]);
+  if(focus==='top'&&(st.top||st.search)){ for(const e of d.querySelectorAll('[data-le-top]')) if(shown(d,e)&&!keep.has(e)) e.setAttribute('data-dim',''); const sb=d.querySelector('[data-le="search"]'); if(sb&&!st.search) sb.setAttribute('data-dim',''); }
+  if(focus==='left'&&st.left){ for(const e of d.querySelectorAll('[data-le-left]')) if(LEFT.includes(e.getAttribute('data-le-left'))&&shown(d,e)&&!keep.has(e)) e.setAttribute('data-dim',''); }
+}
+// the real count, measured from what is switched on and inside the window at that stop
+function wordsAt(st){const d=st.frame.contentDocument; let n=st.cap?st.cap.split(' ').length:0; const list=[];
+  for(const s of d.querySelectorAll('.le-t[data-on]')) if(seen(d,s,st.cam||0)){n+=count(s);list.push(s.textContent.trim());}
+  const box=d.querySelector('[data-le="search"] input'); if(box&&!box.hasAttribute('data-le-ph')){n+=2;list.push(box.placeholder);}
+  return {stop:st.page+(st.top?':'+st.top:st.left?':'+st.left:''),words:n,product:list};}
+
 async function inflate(b64){const bin=atob(b64.trim());const u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
   return JSON.parse(await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('gzip'))).text());}
 const fill=s=>s.replace(/le-asset:([0-9a-f]{40})/g,(m,id)=>ASSETS[id]||BLANK);
@@ -117,13 +150,9 @@ async function mount(){
   await Promise.all(STOPS.map(st=>new Promise(res=>{
     const p=PAGES[st.page]; const f=document.createElement('iframe'); f.setAttribute('tabindex','-1'); f.setAttribute('aria-hidden','true');
     const at=a=>a.map(([k,v])=>`${k}="${String(v).replace(/"/g,'&quot;')}"`).join(' ');
-    f.srcdoc=`<!doctype html><html ${at(p.h)}><head><meta charset="utf-8"><style>${CSS[p.css]}</style><style>html,body{overflow:hidden!important}*{caret-color:transparent!important;scroll-behavior:auto!important}[data-dim]{opacity:.3!important}[data-blur]{filter:blur(10px)}</style></head><body ${at(p.b)}>${fill(p.body)}</body></html>`;
-    f.onload=()=>{const d=f.contentDocument; const keep=new Set([target(st,d), st.also?find(d,'data-le-top',st.also):null]);
-      if(!st.intro){ for(const e of d.querySelectorAll('[data-le-top]')) if(shown(d,e)&&!keep.has(e)) e.setAttribute('data-dim','');
-        for(const e of d.querySelectorAll('[data-le-left]')) if(LEFT.includes(e.getAttribute('data-le-left'))&&shown(d,e)&&!keep.has(e)) e.setAttribute('data-dim','');
-        const s=d.querySelector('[data-le="search"]'); if(s&&!st.search) s.setAttribute('data-dim',''); }
-      if(st.blur){const m=d.querySelector('[data-le="main"]'); if(m) m.setAttribute('data-blur','');}
-      st.frame=f; const fr=d.fonts?d.fonts.ready:Promise.resolve();
+    f.srcdoc=`<!doctype html><html ${at(p.h)}><head><meta charset="utf-8"><style>${CSS[p.css]}</style><style>html,body{overflow:hidden!important}*{caret-color:transparent!important;scroll-behavior:auto!important;text-decoration-color:transparent!important}html{-webkit-text-fill-color:transparent}.le-t:not([data-on]){-webkit-text-fill-color:transparent!important;background:linear-gradient(currentColor,currentColor) no-repeat 0 54%/100% min(.4em,11px)!important;opacity:.24;-webkit-box-decoration-break:clone;box-decoration-break:clone}.le-t[data-on],[data-fill]{-webkit-text-fill-color:currentColor!important}[data-le-ph]::placeholder{color:transparent!important;-webkit-text-fill-color:transparent!important}[data-le-ph]{background-image:linear-gradient(rgba(34,34,34,.2),rgba(34,34,34,.2))!important;background-repeat:no-repeat!important;background-size:var(--le-pw) 6px!important;background-position:var(--le-px) 50%!important}input:not([data-le-ph])::placeholder{-webkit-text-fill-color:currentColor}[data-dim]{opacity:.3!important}</style></head><body ${at(p.b)}>${fill(p.body)}</body></html>`;
+    f.onload=()=>{const d=f.contentDocument; st.frame=f; light(st,d);
+      const fr=d.fonts?d.fonts.ready:Promise.resolve();
       Promise.all([fr,...[...d.images].map(i=>i.decode?i.decode().catch(()=>{}):0)]).then(res,res); };
     app.appendChild(f);
   })));
@@ -157,7 +186,7 @@ function build(){
     const same=PAGES[st.page].body===PAGES[STOPS[i-1].page].body||st.hover;
     an(st.frame,[{opacity:0},{opacity:1}],c+0.05,same?0.25:0.001,'linear');
     cut(STOPS[i-1].frame,c+(same?0.35:0.06));
-    st.at=c; let hold=st.quick?0.9:1.5;
+    st.at=c; st.cam=cam; let hold=st.quick?0.9:1.5;
     if(st.cap){const n=st.cap.split(' ').length; hold=Math.max(3.4,n*0.42+1.2); cap(st.cap,c+0.25,c+hold);}
     if(st.also){const a2=find(st.frame.contentDocument,'data-le-top',st.also); if(a2){let [x2,y2]=spot(a2,'top'); move(c+1.5,x2,y2-cam*Z);}}
     t=c+hold+0.05;
@@ -172,7 +201,7 @@ function build(){
 function play(){build();T0=performance.now();seekT=null;requestAnimationFrame(tick);setTimeout(()=>{$('#replay').style.opacity=1;},END*1000);}
 $('#replay').onclick=play;
 window.__seek=T=>{seekT=T;A.forEach(a=>{a.pause();a.currentTime=T*1000;});ptrAt(T);};
-window.__end=()=>END; window.__times=()=>STOPS.map(s=>[s.page+(s.top?':'+s.top:s.left?':'+s.left:''),s.at||0]); window.__ready=false;
+window.__end=()=>END; window.__times=()=>STOPS.map(s=>[s.page+(s.top?':'+s.top:s.left?':'+s.left:''),s.at||0]); window.__words=()=>STOPS.map(wordsAt); window.__limit=LIMIT; window.__ready=false;
 Promise.all([document.fonts.ready,mount()]).then(()=>setTimeout(()=>{play();window.__ready=true;},400));
 </script>
 </body>
