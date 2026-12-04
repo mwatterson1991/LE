@@ -53,7 +53,7 @@ Then play the plan back in a few lines (the story, the points in order, the endi
 
 ## Mouse (new, all of it)
 24. Show the pointer only when a click is part of the story. Otherwise leave it out.
-25. One pointer through the whole film: the standard arrow, black with a white edge, about 32 pixels tall at 1080p. It becomes a hand over anything clickable.
+25. One pointer through the whole film: the standard arrow, black with a white edge, about 48 pixels tall at 1080p. It becomes a hand over anything clickable.
 26. The pointer never jumps. It starts each move from where it last stopped. Its first entrance is from the bottom-right edge.
 27. It travels on a gentle curve, never a ruler-straight line, easing out of the start and into the stop.
 28. A short move takes 0.4s, a move across the screen 0.7s. Never faster, never slower.
@@ -63,7 +63,7 @@ Then play the plan back in a few lines (the story, the points in order, the endi
 32. After a click the pointer holds still for 0.3s, then moves on or fades out. It never wanders.
 33. The pointer rests below and to the right of what it clicked. It never covers text that is being read.
 34. One click per beat, at least 1.5s apart.
-35. Typing appears at a human pace with a blinking caret, about 45 characters a second, with a pause at commas and full stops.
+35. Typing into a field appears at a human pace with a blinking caret, about 12 characters a second.
 36. A scroll eases, moves one screen at most, and takes 0.6 to 0.8s.
 37. On a phone there is no pointer. A tap is a grey circle about 40 pixels wide at 30% that fades in 0.3s.
 
