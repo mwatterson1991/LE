@@ -2,6 +2,15 @@
 
 Draft for Michael to cut. Built from his feedback on the Jobs, self-paced courses, AI assessment and platform tour films, his Slack brief to Ella and Katie (Dec 2026), and the timings measured off his launch films (data/motion-ref.json). Lines marked (new) are Claude's additions, not his words.
 
+## The real product, always
+A walkthrough is made from the real product. This comes before everything else.
+A. Never draw, approximate or simplify the interface from a description. No grey bars standing in for content.
+B. Before planning the film, open the real product in the person's browser and visit every screen in the story. Take the names, the order and the wording from what is on screen.
+C. If a spec or script disagrees with the product, the product wins. Tell the person what differs before building.
+D. If the product cannot be opened, ask for screenshots or a screen recording of each screen. With neither, stop and say so.
+E. Real people's names, messages, earnings and other private details never appear in a film. Record from a demo account, or swap them for stand-in people from LE.
+F. Inside the product, keep the product's own fonts, colours, icons and spacing. Leonardo's rules govern everything around it: the field, titles and captions.
+
 ## Before making anything, ask
 Ask these in one message. Skip any the person has already answered. Do not start the film until the story and the main points are clear.
 1. Who is the audience?
@@ -9,7 +18,7 @@ Ask these in one message. Skip any the person has already answered. Do not start
 3. What are the 3 to 5 main points? A video hits better with small chapters.
 4. What is the vibe? Exciting and upbeat, or calm and intelligent: how should the viewer feel?
 5. What is the specific language? The call to action at the end, key phrases, and the script.
-6. What should it be made from? Screenshots, a link, a doc. (new)
+6. Which account should the product be recorded from? It must be one with no real client details on screen. (new)
 7. Where will it be watched, and how long should it be? If people watch on mute, every point needs on-screen text. (new)
 
 Then play the plan back in a few lines (the story, the points in order, the ending) and wait for a yes before building.
@@ -27,7 +36,7 @@ Then play the plan back in a few lines (the story, the points in order, the endi
 8. No caption backgrounds, no underline rules, no placeholder labels.
 
 ## Product
-9. Use the real screen, simplified to one small piece that tells one story. Never a full page, never content out of context.
+9. Show the real screen, then move in on the one piece that tells the story. Never content out of context.
 10. Zoom in for each step and give it a small moment.
 11. Navigation stays where it lands. It does not pop in and out.
 12. Real logos and real photo avatars. Never coloured circles.
