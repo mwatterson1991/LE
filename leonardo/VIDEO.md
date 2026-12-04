@@ -6,12 +6,17 @@ Draft for Michael to cut. Built from his feedback on the Jobs, self-paced course
 A walkthrough is made from the real product. This comes before everything else.
 A. Never draw, approximate or simplify the interface from a description. No grey bars standing in for content.
 B. Before planning the film, open the real product in the person's browser and copy the page code and styles of every screen in the story (leonardo/walkthrough/capture.js). Build the film from that code. Never from screenshots: they come out soft.
+B1. Capture at 1280 wide. That is the width that fills the frame, so the camera never moves sideways and no word is cut by an edge.
 B2. Take the names, the order and the wording from what is on screen. Tour in the product's own order: top nav left to right, then left nav top to bottom.
-B3. The interface is small on a video frame. Move the camera in on the part being shown, to about 1.5 times, so its labels can be read.
+B3. The product stays one size for the whole film, filling the frame from the first second. The only camera move allowed is a short vertical one to bring a low item into view.
 C. If a spec or script disagrees with the product, the product wins. Tell the person what differs before building.
 D. If the product cannot be opened, ask for screenshots or a screen recording of each screen. With neither, stop and say so.
 E. Real people's names, messages, earnings and other private details never appear in a film. Record from a demo account. If only a real account is available, blur the content of every private screen. Never save captured screens anywhere shared.
+E1. Blur alone is not enough: the words stay in the file. Before saving a private screen, scramble every word and drop every picture, then blur.
+E2. Clear anything the account owner typed into a field.
 F. Inside the product, keep the product's own fonts, colours, icons and spacing. Leonardo's rules govern everything around it: the field, titles and captions.
+G. Copy each screen's styles whole, per screen. Never merge, shorten or tidy a style file: one lost bracket breaks the fonts and layout of everything after it.
+H. Everything the film shows is inside the file: styles, pictures and the product's own font files. Nothing loads from an outside address.
 
 ## Before making anything, ask
 Ask these in one message. Skip any the person has already answered. Do not start the film until the story and the main points are clear.
@@ -39,7 +44,7 @@ Then play the plan back in a few lines (the story, the points in order, the endi
 
 ## Product
 9. Show the real screen, then move in on the one piece that tells the story. Never content out of context.
-10. Zoom in for each step and give it a small moment.
+10. In a launch film, zoom in for each step and give it a small moment. In a walkthrough the product stays one size (B3).
 11. Navigation stays where it lands. It does not pop in and out.
 12. Real logos and real photo avatars. Never coloured circles.
 
@@ -60,7 +65,7 @@ Then play the plan back in a few lines (the story, the points in order, the endi
 
 ## Finish
 22. No short last lines: 3 words or more. No text overhanging the frame.
-23. Watch it at full speed before sending. (new)
+23. See "Check before sending" at the end. (new)
 
 ## Mouse (new, all of it)
 24. Show the pointer only when a click is part of the story. Otherwise leave it out.
@@ -81,11 +86,26 @@ Then play the plan back in a few lines (the story, the points in order, the endi
 ## Getting from one thing to the next
 38. Move through a product in reading order: top to bottom, left to right. Never jump around.
 39. Something carries across every change: the thing that was just clicked stays on screen and becomes part of what comes next. (new)
-40. When the next thing is on the same screen, move the view to it. Do not cut to it. (new)
+40. When the next thing is on the same screen, the pointer goes to it. Do not cut to it. (new)
 41. Pick one kind of scene change and use it for the whole film. (new)
-42. Outgoing and incoming overlap: the new scene starts arriving before the old one has gone. 0.5 to 0.8s in total. (new)
+42. Titles, captions and the product window overlap as they change: the new one starts arriving before the old one has gone. A click inside the product is different (46). (new)
 43. Each main point opens with its title alone on the field, then the product. (new)
 44. When attention moves, the rest of the screen drops to about 30% opacity. Nothing else changes. (new)
 
 ## How it is delivered
 45. One self-contained HTML file, a 1920 by 1080 stage that scales to the window, plays on load and has a replay control. (new)
+
+## Clicks inside the product (new, from the first platform tour, Dec 3)
+46. A click changes the screen at once, the way the product does. No dissolve between screens. Only a change of focus on the same screen eases, in 0.25s.
+47. Never show a click that changes nothing. If nothing happens in the product, the pointer visits without pressing.
+48. A menu or list the tour opens is captured open, on the screen where it is opened, and is closed again before moving on.
+49. The pointer aims at what is on screen now, never at where a thing will be after the click.
+50. A caption wraps inside 1400 pixels. Never one long line.
+51. No caption over an empty frame: every caption has something on screen to look at. (proposed)
+52. Visit each screen once. (proposed)
+
+## Check before sending (new, Dec 3)
+53. Play it start to finish in real time with the network off, and look at a frame from every second. Jumping to single frames hides timing faults.
+54. Count before sending: pictures that failed to load 0, requests to outside addresses 0, fonts loaded are the product's own.
+55. A hard cut is a 1 millisecond straight fade, never a stepped one: a stepped cut can fail to fire in real playback. Every animation is kept for the whole film so a finished one is never dropped.
+

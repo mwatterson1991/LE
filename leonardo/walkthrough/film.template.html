@@ -12,11 +12,13 @@ html,body{height:100%;background:#000;overflow:hidden}
 #fit{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0}
 #stage{position:absolute;inset:0;overflow:hidden;background:#27425a}
 #water{position:absolute;inset:-60px;background:url(data:image/jpeg;base64,%%WATER%%) center/cover}
-#win{position:absolute;left:60px;top:36px;width:1800px;height:828px;border-radius:20px;overflow:hidden;opacity:0}
-#app{position:absolute;left:0;top:0;width:1440px;height:900px;transform-origin:0 0;transform:translate(237.6px,0) scale(.92);border-radius:20px;overflow:hidden;background:#fff}
-#app iframe{position:absolute;inset:0;width:1440px;height:900px;border:0;opacity:0;pointer-events:none;background:#fff}
-#caps{position:absolute;left:260px;width:1400px;top:890px;height:130px}
-.cap{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;font:500 44px/1.25 'MacanF','Helvetica Neue',sans-serif;text-wrap:balance}
+/* the product window: the real screens, captured 1280 wide, shown at one fixed size so nothing is cropped at the sides */
+#win{position:absolute;left:60px;top:24px;width:1800px;height:852px;border-radius:20px;overflow:hidden;opacity:0;background:#fff}
+#app{position:absolute;left:0;top:0;width:1280px;height:900px;transform-origin:0 0;transform:scale(1.40625)}
+#app iframe{position:absolute;inset:0;width:1280px;height:900px;border:0;opacity:0;pointer-events:none;background:#fff}
+#caps{position:absolute;left:260px;width:1400px;top:900px;height:140px}
+.cap{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font:500 44px/1.25 'MacanF','Helvetica Neue',sans-serif}
+.cap p{max-width:1400px;text-align:center;text-wrap:balance}
 .cap span,.head span{display:inline-block;opacity:0;white-space:pre}
 .head{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'SeasonF',serif;font-weight:500;font-size:132px;letter-spacing:-.03em;color:#fff}
 #intro{position:absolute;left:700px;top:484px;width:520px;clip-path:inset(0 78% 100% 0);translate:204px 0}
@@ -38,35 +40,36 @@ html,body{height:100%;background:#000;overflow:hidden}
 <svg id="ptr" viewBox="0 0 32 32"><path d="M4 3l0 22 6-5.5 4 9.5 4-1.8-4-9.2 8.5-.5z" fill="#010101" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>
 </div></div>
 <button id="replay">Replay</button>
-<script type="application/json" id="pages">%%PAGES%%</script>
-<script type="application/json" id="sitecss">%%CSS%%</script>
+<script type="application/octet-stream" id="payload">%%PAYLOAD%%</script>
+<script type="application/json" id="assets">%%ASSETS%%</script>
 <script>
 const $=s=>document.querySelector(s);
 const E='cubic-bezier(.45,0,.2,1)', OUT='cubic-bezier(.2,.7,.2,1)';
-const PAGES=JSON.parse($('#pages').textContent), CSS=JSON.parse($('#sitecss').textContent);
-const WX=60, WY=36, Z=1.5; let cam={s:.92,x:-258.26,y:0};  // x,y in app pixels; full view centres the app
-const tf=c=>`translate(${-c.x*c.s}px,${-c.y*c.s}px) scale(${c.s})`;
-const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const WX=60, WY=24, Z=1.40625, VIEW_H=852/Z;
+const BLANK='data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
+const LEFT=['Messages','Profile','Offerings','Opportunities','Livestreams','Calendar','Earnings','Reviews','Discount Codes','Analytics','Refer'];
+let PAGES, CSS, ASSETS;
 // The tour, in the product's own order: top nav left to right, then left nav top to bottom.
-// Captions are Ella's lines, only where the product has the thing the line names.
+// Captions are the script's own lines, used only where the product has the thing the line names.
 const STOPS=[
- {page:'expert_dashboard', intro:true, cap:'Welcome to Leland. This is your home base. Everything you need runs from here.'},
- {page:'expert_dashboard', search:true, cap:'Use search to jump anywhere.'},
- {page:'home', top:'For you', cap:'Community is where you post and get seen.'},
- {page:'home', top:'Browse', hover:true},
+ {page:'expert_dashboard', intro:true, cap:''},
+ {page:'search-open', search:true, hover:true, cap:''},
+ {page:'home', top:'For you', cap:''},
+ {page:'browse-open', top:'Browse'},
  {page:'expert_dashboard', top:'My Leland'},
- {page:'livestreams', top:'Livestreams', also:'Leland+', cap:'Livestreams and Leland+ are how you reach clients at scale.'},
+ {page:'livestreams', top:'Livestreams', also:'Leland+', cap:''},
  {page:'jobs', top:'Jobs'},
  {page:'expert_inbox', top:'Messages', blur:true},
- {page:'notifications', top:'Notifications', blur:true, cap:'Check notifications so you never miss a lead.'},
+ {page:'notifications', top:'Notifications', blur:true, cap:''},
  {page:'expert_dashboard', top:'My Leland'},
  {page:'expert_inbox', left:'Messages', blur:true},
  {page:'expert_profile_background', left:'Profile'},
- {page:'expert_profile_background', left:'Offerings', hover:true, cap:'Offerings is what you sell.'},
+ {page:'offerings-open', left:'Offerings', cap:''},
+ {page:'expert_profile_background', left:'Offerings', quick:true},
  {page:'expert_opportunities', left:'Opportunities', blur:true},
  {page:'expert_livestreams', left:'Livestreams'},
- {page:'expert_calendar_appointments_upcoming', left:'Calendar', cap:'Calendar is your availability.'},
- {page:'expert_earnings', left:'Earnings', blur:true, cap:'Earnings is what you’ve made.'},
+ {page:'expert_calendar_appointments_upcoming', left:'Calendar', cap:''},
+ {page:'expert_earnings', left:'Earnings', blur:true, cap:''},
  {page:'expert_reviews', left:'Reviews', blur:true},
  {page:'expert_discount-codes', left:'Discount Codes', blur:true},
  {page:'expert_analytics', left:'Analytics', blur:true},
@@ -75,9 +78,12 @@ const STOPS=[
 let A=[], segs=[], clicks=[], fades=[], T0=0, seekT=null, END=0, px=0, py=0;
 function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080);$('#fit').style.transform=`scale(${s}) translate(-50%,-50%)`;}
 addEventListener('resize',fit);fit();
-function an(el,kf,t,d,ease){A.push(el.animate(kf,{delay:t*1000,duration:Math.max(d,0.001)*1000,easing:ease||E,fill:'forwards'}));}
+// every animation is kept (persist), so a finished one is never dropped by the browser mid-film
+function an(el,kf,t,d,ease){const a=el.animate(kf,{delay:t*1000,duration:Math.max(d,0.001)*1000,easing:ease||E,fill:'forwards'});a.persist();A.push(a);}
+// a hard cut. Linear on purpose: a stepped 1ms animation can round the wrong way in real playback and never fire.
+function cut(el,t){an(el,[{opacity:1,visibility:'visible'},{opacity:0,visibility:'hidden'}],t,0.001,'linear');}
 function words(el,text,t,gap){el.innerHTML='';const ws=text.split(' ');ws.forEach((w,i)=>{const s=document.createElement('span');s.textContent=w+(i<ws.length-1?' ':'');el.appendChild(s);an(s,[{opacity:0,translate:'0 12px',filter:'blur(6px)'},{opacity:1,translate:'0 0',filter:'blur(0)'}],t+i*(gap||0.09),0.3,OUT);});return t+ws.length*(gap||0.09)+0.3;}
-function cap(text,t0,t1){const d=document.createElement('div');d.className='cap';$('#caps').appendChild(d);words(d,text,t0);an(d,[{opacity:1},{opacity:0}],t1-0.3,0.3);}
+function cap(text,t0,t1){const d=document.createElement('div');d.className='cap';const p=document.createElement('p');d.appendChild(p);$('#caps').appendChild(d);words(p,text,t0);an(d,[{opacity:1},{opacity:0}],t1-0.3,0.3);}
 function move(t,x,y){const dist=Math.hypot(x-px,y-py);const d=Math.min(0.7,Math.max(0.4,0.4+0.3*(dist/1200)));segs.push({t,d,x0:px,y0:py,x1:x,y1:y});px=x;py=y;return t+d;}
 function ptrAt(T){
   let x=segs.length?segs[0].x0:0,y=segs.length?segs[0].y0:0;
@@ -91,65 +97,82 @@ function ptrAt(T){
 function tick(){ptrAt(seekT!==null?seekT:(performance.now()-T0)/1000); if(seekT===null) requestAnimationFrame(tick);}
 
 // find the real, visible element for a nav item inside a captured screen
-function find(doc,attr,name){const c=[...doc.querySelectorAll(`[${attr}]`)].filter(e=>e.getAttribute(attr)===name);
-  return c.find(e=>{const r=e.getBoundingClientRect();const h=doc.elementFromPoint(r.x+r.width/2,r.y+r.height/2);return h&&(e===h||e.contains(h));})||c[0];}
-function visible(doc,attr){return [...doc.querySelectorAll(`[${attr}]`)].filter(e=>{const r=e.getBoundingClientRect();if(!r.width)return false;const h=doc.elementFromPoint(r.x+r.width/2,r.y+r.height/2);return h&&(e===h||e.contains(h));});}
+function shown(doc,e){const r=e.getBoundingClientRect(); if(!r.width||!r.height) return false; const h=doc.elementFromPoint(r.x+r.width/2,r.y+r.height/2); return !!h&&(e===h||e.contains(h));}
+function find(doc,attr,name){return [...doc.querySelectorAll(`[${attr}]`)].find(e=>e.getAttribute(attr)===name&&shown(doc,e))||null;}
 function target(st,doc){ if(st.search) return doc.querySelector('[data-le="search"]'); if(st.top) return find(doc,'data-le-top',st.top); if(st.left) return find(doc,'data-le-left',st.left); return null; }
-function camFor(el){const r=el.getBoundingClientRect();return {s:Z,x:clamp(r.x+r.width/2-600,0,240),y:clamp(r.y+r.height/2-380,0,348)};}
-function spot(el,c){const r=el.getBoundingClientRect();return [WX+(r.x+r.width*0.72-c.x)*c.s, WY+(r.y+r.height*0.74-c.y)*c.s];}
+// where the pointer's tip rests: beside the label, never on it
+function spot(el,kind){const r=el.getBoundingClientRect(); let x,y;
+  if(kind==='top'){x=r.x+r.width/2+10;y=r.y+r.height-8;} else if(kind==='left'){x=r.x+r.width-30;y=r.y+r.height*0.62;} else {x=r.x+r.width*0.8;y=r.y+r.height*0.62;}
+  return [WX+x*Z, WY+y*Z];}
+const kindOf=st=>st.search?'search':st.top?'top':'left';
 
-function mount(){
+async function inflate(b64){const bin=atob(b64.trim());const u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
+  return JSON.parse(await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('gzip'))).text());}
+const fill=s=>s.replace(/le-asset:([0-9a-f]{40})/g,(m,id)=>ASSETS[id]||BLANK);
+
+async function mount(){
+  const data=await inflate($('#payload').textContent); PAGES=data.pages; ASSETS=JSON.parse($('#assets').textContent);
+  CSS={}; for(const k in data.css) CSS[k]=fill(data.css[k]);
   const app=$('#app'); app.innerHTML='';
-  return Promise.all(STOPS.map((st,i)=>new Promise(res=>{
-    const p=PAGES[st.page]; const f=document.createElement('iframe'); f.setAttribute('tabindex','-1');
+  await Promise.all(STOPS.map(st=>new Promise(res=>{
+    const p=PAGES[st.page]; const f=document.createElement('iframe'); f.setAttribute('tabindex','-1'); f.setAttribute('aria-hidden','true');
     const at=a=>a.map(([k,v])=>`${k}="${String(v).replace(/"/g,'&quot;')}"`).join(' ');
-    f.srcdoc=`<!doctype html><html ${at(p.h)}><head><meta charset="utf-8"><style>${CSS}</style><style>html,body{overflow:hidden!important}*{caret-color:transparent}[data-dim]{opacity:.3!important}[data-blur]{filter:blur(10px)}</style></head><body ${at(p.b)}>${p.body}</body></html>`;
+    f.srcdoc=`<!doctype html><html ${at(p.h)}><head><meta charset="utf-8"><style>${CSS[p.css]}</style><style>html,body{overflow:hidden!important}*{caret-color:transparent!important;scroll-behavior:auto!important}[data-dim]{opacity:.3!important}[data-blur]{filter:blur(10px)}</style></head><body ${at(p.b)}>${fill(p.body)}</body></html>`;
     f.onload=()=>{const d=f.contentDocument; const keep=new Set([target(st,d), st.also?find(d,'data-le-top',st.also):null]);
-      if(!st.intro){ for(const e of [...visible(d,'data-le-top'),...visible(d,'data-le-left')]) if(!keep.has(e)) e.setAttribute('data-dim',''); const s=d.querySelector('[data-le="search"]'); if(s&&!st.search) s.setAttribute('data-dim',''); }
+      if(!st.intro){ for(const e of d.querySelectorAll('[data-le-top]')) if(shown(d,e)&&!keep.has(e)) e.setAttribute('data-dim','');
+        for(const e of d.querySelectorAll('[data-le-left]')) if(LEFT.includes(e.getAttribute('data-le-left'))&&shown(d,e)&&!keep.has(e)) e.setAttribute('data-dim','');
+        const s=d.querySelector('[data-le="search"]'); if(s&&!st.search) s.setAttribute('data-dim',''); }
       if(st.blur){const m=d.querySelector('[data-le="main"]'); if(m) m.setAttribute('data-blur','');}
-      st.frame=f; res(); };
+      st.frame=f; const fr=d.fonts?d.fonts.ready:Promise.resolve();
+      Promise.all([fr,...[...d.images].map(i=>i.decode?i.decode().catch(()=>{}):0)]).then(res,res); };
     app.appendChild(f);
   })));
 }
 
 function build(){
   A.forEach(a=>a.cancel());A=[];segs=[];clicks=[];fades=[];$('#caps').innerHTML='';$('#replay').style.opacity=0;
-  an($('#water'),[{scale:1.02,translate:'0 0'},{scale:1.1,translate:'-24px -10px'}],0,90,'ease-in-out');
+  an($('#water'),[{scale:1.02,translate:'0 0'},{scale:1.1,translate:'-24px -10px'}],0,100,'ease-in-out');
+  // logo: the mark draws, then the wordmark. It leaves on a hard cut.
   an($('#intro'),[{clipPath:'inset(0 78% 100% 0)',translate:'204px 0'},{clipPath:'inset(0 78% 0% 0)',translate:'204px 0'}],0.2,0.55);
   an($('#intro'),[{clipPath:'inset(0 78% 0 0)',translate:'204px 0'},{clipPath:'inset(0 0% 0 0)',translate:'0 0'}],1.0,0.5);
-  an($('#intro'),[{opacity:1},{opacity:0}],2.5,0.001,'steps(1,end)');
-  words($('#h1'),'Your dashboard',2.6,0.1);
+  cut($('#intro'),2.5);
+  words($('#h1'),'TITLE FROM THE SCRIPT',2.6,0.1);
   an($('#h1'),[{opacity:1,filter:'blur(0)'},{opacity:0,filter:'blur(8px)'}],4.6,0.35);
 
   let t=4.9;
-  cam={s:.92,x:-258.26,y:0};
   an($('#win'),[{opacity:0,translate:'0 40px'},{opacity:1,translate:'0 0'}],t,0.6,OUT);
-  an(STOPS[0].frame,[{opacity:1},{opacity:1}],0,0.001);
+  an(STOPS[0].frame,[{opacity:1},{opacity:1}],0,0.001,'linear');
   cap(STOPS[0].cap,t+0.5,t+5.6); t+=5.4;
   px=1990;py=1150; fades.push({t:t-0.4,to:1});
+  let cam=0;
   for(let i=1;i<STOPS.length;i++){
-    const st=STOPS[i], el=target(st,st.frame.contentDocument); if(!el) continue;
-    const nc=camFor(el); if(nc.x!==cam.x||nc.y!==cam.y||nc.s!==cam.s){an($('#app'),[{transform:tf(cam)},{transform:tf(nc)}],t,0.7);cam=nc;}
-    const [x,y]=spot(el,cam); const arrive=move(t,x,y); let c=Math.max(arrive,t+0.7)+0.18;
-    if(!st.hover) clicks.push(c);
-    an(st.frame,[{opacity:0},{opacity:1}],st.hover?arrive-0.1:c+0.05,0.25);
-    an(STOPS[i-1].frame,[{opacity:1},{opacity:0}],c+0.6,0.001,'steps(1,end)');
-    let hold=1.5;
+    const st=STOPS[i], seen=STOPS[i-1].frame.contentDocument;
+    // the pointer aims at what is on screen now (the previous screen), which is where the click really lands
+    const el=target(st,seen)||target(st,st.frame.contentDocument); if(!el) continue;
+    const r=el.getBoundingClientRect(); const nc=Math.max(0,Math.min(900-VIEW_H, r.bottom+14-VIEW_H));
+    if(nc!==cam){an($('#app'),[{transform:`translate(0,${-cam*Z}px) scale(${Z})`},{transform:`translate(0,${-nc*Z}px) scale(${Z})`}],t,0.7);cam=nc;}
+    let [x,y]=spot(el,kindOf(st)); y-=cam*Z;
+    const arrive=move(t,x,y); const c=arrive+0.18; if(!st.hover) clicks.push(c);
+    // a click changes the screen at once, the way the product does. Only a change of focus on the same screen eases.
+    const same=PAGES[st.page].body===PAGES[STOPS[i-1].page].body||st.hover;
+    an(st.frame,[{opacity:0},{opacity:1}],c+0.05,same?0.25:0.001,'linear');
+    cut(STOPS[i-1].frame,c+(same?0.35:0.06));
+    st.at=c; let hold=st.quick?0.9:1.5;
     if(st.cap){const n=st.cap.split(' ').length; hold=Math.max(3.4,n*0.42+1.2); cap(st.cap,c+0.25,c+hold);}
-    if(st.also){const [x2,y2]=spot(find(st.frame.contentDocument,'data-le-top',st.also),cam); move(c+1.5,x2,y2);}
+    if(st.also){const a2=find(st.frame.contentDocument,'data-le-top',st.also); if(a2){let [x2,y2]=spot(a2,'top'); move(c+1.5,x2,y2-cam*Z);}}
     t=c+hold+0.05;
   }
   fades.push({t:t,to:0});
   an($('#win'),[{opacity:1,scale:1},{opacity:0,scale:.98}],t+0.1,0.5);
-  cap('Get the Leland for Experts app. Turn on push notifications. Fast replies win clients.',t+0.6,t+6.4); t+=6.5;
-  const e=words($('#h2'),'Download the app',t,0.1);
+  // closing line from the script goes here: cap('...',t+0.6,t+6.4); t+=6.5;
+  const e=words($('#h2'),'THE ONE THING TO DO',t,0.1);
   an($('#lock'),[{opacity:0},{opacity:1}],e+0.2,0.3);
   END=e+2.6;
 }
 function play(){build();T0=performance.now();seekT=null;requestAnimationFrame(tick);setTimeout(()=>{$('#replay').style.opacity=1;},END*1000);}
 $('#replay').onclick=play;
 window.__seek=T=>{seekT=T;A.forEach(a=>{a.pause();a.currentTime=T*1000;});ptrAt(T);};
-window.__end=()=>END; window.__ready=false;
+window.__end=()=>END; window.__times=()=>STOPS.map(s=>[s.page+(s.top?':'+s.top:s.left?':'+s.left:''),s.at||0]); window.__ready=false;
 Promise.all([document.fonts.ready,mount()]).then(()=>setTimeout(()=>{play();window.__ready=true;},400));
 </script>
 </body>
