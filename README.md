@@ -25,7 +25,7 @@ A repository of our work and the images people draw from, plus one skill. `/le` 
     data/manifest.json      every asset, the file Claude reads
     data/copy.json          every line with its source, and the voice
     brand/                  board.html · chat-guidelines.html
-    assets/                 kit/ films/ scenes/ audio/ img/ photos/ brand/ graphics/ illustrations/ orgs/ icons/ gifs/ leo/
+    assets/                 kit/ films/ scenes/ audio/ img/ photos/ brand/ graphics/ (src/ rebuilds them) illustrations/ orgs/ icons/ gifs/ leo/ orb/ logo/ (intros and outros; src/ rebuilds them)
     fonts/                  Season Mix, Macan, and Macan with a plain question mark (-Q, built by tools/macan-q.py)
     skills/le/SKILL.md      the skill as a file (same text as the Skill page)
     tools/                  macan-q.py · manifest-nov23.py

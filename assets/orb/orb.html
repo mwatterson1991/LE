@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Leland thinking orb</title>
+<style>
+html,body{height:100%;margin:0;background:#fff}
+body{display:grid;place-items:center}
+body.dark{background:#0f0f10}
+</style>
+</head>
+<body>
+<canvas id="orb"></canvas>
+<script src="orb.js"></script>
+<script>
+/* orb.html?state=think|rest|busy|check|right  &dark=1  &size=120
+   The orb itself is orb.js: Orbs.mount(canvas,{display,ink}) returns {think,busy,glyph,appear,vanish,set}. */
+var q=new URLSearchParams(location.search),state=q.get('state')||'think',dark=q.get('dark')==='1';
+if(dark)document.body.className='dark';
+var size=+q.get('size')||Math.round(Math.min(innerWidth,innerHeight)*.34);
+var o=Orbs.mount(document.getElementById('orb'),dark?{display:size,ink:'#ffffff'}:{display:size});
+o.appear();
+setTimeout(function(){
+  if(state==='think')o.think(true);
+  else if(state==='busy'){o.set('solving');o.busy(true)}
+  else if(state==='check'||state==='right'){o.glyph(state);setInterval(function(){o.glyph(null);setTimeout(function(){o.glyph(state)},1400)},4200)}
+},400);
+</script>
+</body>
+</html>

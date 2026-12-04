@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Leland logo, animating in</title>
+<!-- One page makes every intro and outro: the logo animating in, nothing else.
+     logo.html?field=white|black|<image path>  &mark=1 (the mark alone)
+     seek(t) draws the frame at t seconds; the page plays itself when opened. Timings from data/motion-ref.json (logo.leo). -->
+<style>
+html,body{margin:0;height:100%;overflow:hidden}
+body{display:grid;place-items:center;background:#fff center/cover no-repeat}
+.lock{display:flex;align-items:flex-start;height:168px}
+.lmw{position:relative;width:168px;aspect-ratio:1;flex:none}
+.lmw svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.lmi .ink{fill:#0b0b0b}.white .lmi .ink{fill:#fff}
+.wm{width:0;height:115.8px;margin-top:17.4px;overflow:hidden}
+.wm svg{height:115.8px;width:auto;max-width:none;fill:#010101;display:block}.white .wm svg{fill:#fff}
+.solo .lmw{width:300px}.solo{height:300px}
+</style></head>
+<body>
+<div class="lock" id="lock"><div class="lmw" id="mark"></div><div class="wm" id="wm"></div></div>
+<script src="../../../js/mark.js"></script>
+<script>
+const q=new URLSearchParams(location.search),field=q.get('field')||'white',solo=q.get('mark')==='1';
+const lock=document.getElementById('lock'),mk=document.getElementById('mark'),wm=document.getElementById('wm');
+if(field==='black')document.body.style.background='#000';else if(field!=='white')document.body.style.backgroundImage=`url('${field}')`;
+if(field!=='white')lock.classList.add('white');if(solo)lock.classList.add('solo');
+mk.innerHTML=LM_SVG.replace(/__S/g,'_lg');const api=LelandIntro(mk,'_lg',{phase:'draw'});
+const DUR=3.2,T0=.3,DRAW=.55,HOLD=.25,TYPE=.5,d1=api.T.draw[1]-.5;
+let L=[],W=null,u=1;
+const ease=x=>1-Math.pow(1-x,3);
+function seek(t){
+  api.render(t<T0?0:t<T0+DRAW?d1*(t-T0)/DRAW:d1+.2);
+  if(solo||!W)return;
+  const a=T0+DRAW+HOLD,per=TYPE/L.length,k=Math.max(0,Math.min(L.length,(t-a)/per));
+  L.forEach((l,i)=>l.el.style.opacity=i<Math.floor(k)||k>=L.length?1:0);
+  const n=Math.floor(k),from=n?L[n-1].x1-W.x0:0,to=n<L.length?L[Math.min(n,L.length-1)].x1-W.x0:W.x1-W.x0;
+  wm.style.width=((n>=L.length?W.x1-W.x0:from+(to-from)*0)*u)+'px';
+  wm.style.marginLeft=(n?0:0)+'px';
+}
+(async()=>{
+  if(!solo){const t=await (await fetch('../../brand/logo.svg')).text();const d=[...t.matchAll(/<path d="([^"]+)"/g)].map(m=>m[1]);
+    const NS='http://www.w3.org/2000/svg',s=document.createElementNS(NS,'svg');s.style.cssText='position:absolute;width:0;height:0;visibility:hidden';document.body.appendChild(s);
+    const bb=(d[3]||'').split(/(?=M)/).filter(Boolean).map(p=>{const e=document.createElementNS(NS,'path');e.setAttribute('d',p);s.appendChild(e);const b=e.getBBox();return {p,x0:b.x,x1:b.x+b.width}}).sort((a,b)=>a.x0-b.x0);s.remove();
+    const G=[];bb.forEach(b=>{const c=G[G.length-1];if(c&&b.x0<c.x1-.3){c.p+=b.p;c.x1=Math.max(c.x1,b.x1)}else G.push({...b})});
+    W={x0:G[0].x0,x1:G[G.length-1].x1};wm.innerHTML=`<svg viewBox="${W.x0} 0 ${W.x1-W.x0} 24">${G.map(l=>`<path d="${l.p}"/>`).join('')}</svg>`;
+    u=115.8/24;L=G.map((g,i)=>({...g,el:wm.querySelectorAll('path')[i]}))}
+  window.DUR=DUR;window.seek=seek;seek(0);window.READY=true;
+  if(!q.has('still')){const t0=performance.now();const f=n=>{const t=((n-t0)/1000)%(DUR+.8);seek(Math.min(DUR,t));requestAnimationFrame(f)};requestAnimationFrame(f)}
+})();
+</script></body></html>

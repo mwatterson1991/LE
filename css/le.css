@@ -108,7 +108,8 @@ button.pick:hover .art img,button.pick:focus-visible .art img{transform:scale(1.
 
 /* ===== library: every row has a fixed height, so the grid starts at the same y on every shelf ===== */
 .tabs{display:flex;gap:28px;height:44px;align-items:center}
-.tabs button{font-size:17px;font-weight:500;color:var(--g2);transition:color .15s}
+.tabs button{font-size:17px;font-weight:500;color:var(--g2);transition:color .15s;display:inline-flex;align-items:center;gap:8px}
+.tabs .ti{width:18px;height:18px;flex:none;background:currentColor;-webkit-mask:center/contain no-repeat;mask:center/contain no-repeat}
 .tabs button:hover{color:var(--g1)}.tabs button.on{color:var(--ink)}
 .subs{display:flex;gap:20px;height:36px;align-items:center;margin-bottom:24px;white-space:nowrap}
 .subs button{font-size:14px;font-weight:500;color:var(--g2);transition:color .15s}
@@ -129,6 +130,7 @@ button.pick:hover .art img,button.pick:focus-visible .art img{transform:scale(1.
 .card .th img{width:100%;height:100%;object-fit:cover}
 /* graphics, gifs, films: a hairline, because their own field is white */
 .card .th.contain{aspect-ratio:4/3;background:#fff;border:1px solid var(--line);padding:22px}.card .th.contain img{object-fit:contain}
+.card .th.contain.flush{padding:0}
 .card .th.contain.dark{background:var(--ink);border-color:var(--ink)}
 .card.gif .th,.card.vid .th,.card.pack .th{background-color:#fff;border:1px solid var(--line)}
 .card .th.icon{aspect-ratio:1;background:none;padding:30%}.card .th.icon img{object-fit:contain}

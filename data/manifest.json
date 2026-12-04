@@ -306,7 +306,7 @@
    "sub": "Your next move starts here. Real people, MBA, careers, and the network you're joining.",
    "ratio": "16/9",
    "src": "assets/kit/video/your-next-move.mp4",
-   "poster": "assets/kit/video/your-next-move.jpg",
+   "poster": "assets/films/posters/v-your-next-move.jpg",
    "tags": [
     "launch",
     "community"
@@ -321,7 +321,7 @@
    "sub": "The brand spot. Wherever you're going, Leland helps you get there, with people who've been there. With sound.",
    "ratio": "16/9",
    "src": "assets/kit/video/wherever-youre-going.mp4",
-   "poster": "assets/kit/video/wherever-youre-going.jpg",
+   "poster": "assets/films/posters/v-wherever.jpg",
    "tags": [
     "launch",
     "community"
@@ -336,7 +336,7 @@
    "sub": "The same tour for builders: AI Builder posts, projects shipped, live sessions.",
    "ratio": "16/9",
    "src": "assets/kit/video/level-up-with-ai-tour.mp4",
-   "poster": "assets/kit/video/level-up-with-ai-tour.jpg",
+   "poster": "assets/films/posters/v-ai-tour.jpg",
    "tags": [
     "launch",
     "community",
@@ -352,7 +352,7 @@
    "sub": "Questions answered by experts",
    "ratio": "10/9",
    "src": "assets/kit/video/learn-real-answers.mp4",
-   "poster": "assets/kit/video/learn-real-answers.jpg",
+   "poster": "assets/films/posters/video-learn.jpg",
    "tags": [
     "launch",
     "community"
@@ -367,7 +367,7 @@
    "sub": "People sharing wins. \"Win the day.\"",
    "ratio": "5/4",
    "src": "assets/kit/video/momentum-win-the-day.mp4",
-   "poster": "assets/kit/video/momentum-win-the-day.jpg",
+   "poster": "assets/films/posters/video-momentum.jpg",
    "tags": [
     "launch",
     "community"
@@ -382,7 +382,7 @@
    "sub": "Expert profiles from Google, Meta, Columbia, Michigan",
    "ratio": "4/5",
    "src": "assets/kit/video/people.mp4",
-   "poster": "assets/kit/video/people.jpg",
+   "poster": "assets/films/posters/video-people.jpg",
    "tags": [
     "launch",
     "community"
@@ -549,7 +549,8 @@
     "aibp",
     "dark"
    ],
-   "best": "Idea 10"
+   "best": "Idea 10",
+   "ai": true
   },
   {
    "id": "aibp-learn",
@@ -567,7 +568,8 @@
     "aibp",
     "dark"
    ],
-   "best": "Idea 10"
+   "best": "Idea 10",
+   "ai": true
   },
   {
    "id": "aibp-builders",
@@ -585,7 +587,8 @@
     "aibp",
     "dark"
    ],
-   "best": "Idea 12"
+   "best": "Idea 12",
+   "ai": true
   },
   {
    "id": "aibp-win",
@@ -603,7 +606,8 @@
     "aibp",
     "dark"
    ],
-   "best": "Idea 12"
+   "best": "Idea 12",
+   "ai": true
   },
   {
    "id": "aibp-show",
@@ -621,7 +625,8 @@
     "aibp",
     "dark"
    ],
-   "best": "Idea 11"
+   "best": "Idea 11",
+   "ai": true
   },
   {
    "id": "mh-people",
@@ -857,7 +862,8 @@
     "aibp",
     "dark"
    ],
-   "best": ""
+   "best": "",
+   "ai": true
   },
   {
    "id": "ai-tom",
@@ -875,7 +881,8 @@
     "aibp",
     "dark"
    ],
-   "best": ""
+   "best": "",
+   "ai": true
   },
   {
    "id": "ai-marcus",
@@ -893,7 +900,8 @@
     "aibp",
     "dark"
    ],
-   "best": ""
+   "best": "",
+   "ai": true
   },
   {
    "id": "ai-nina",
@@ -911,7 +919,8 @@
     "aibp",
     "dark"
    ],
-   "best": ""
+   "best": "",
+   "ai": true
   },
   {
    "id": "ai-andre",
@@ -929,7 +938,8 @@
     "aibp",
     "dark"
    ],
-   "best": ""
+   "best": "",
+   "ai": true
   },
   {
    "id": "ai-daniel",
@@ -947,7 +957,8 @@
     "aibp",
     "dark"
    ],
-   "best": ""
+   "best": "",
+   "ai": true
   },
   {
    "id": "ai-hannah",
@@ -965,7 +976,8 @@
     "aibp",
     "dark"
    ],
-   "best": ""
+   "best": "",
+   "ai": true
   },
   {
    "id": "ai-owen",
@@ -983,7 +995,8 @@
     "aibp",
     "dark"
    ],
-   "best": ""
+   "best": "",
+   "ai": true
   },
   {
    "id": "ai-camila",
@@ -1001,7 +1014,8 @@
     "aibp",
     "dark"
    ],
-   "best": ""
+   "best": "",
+   "ai": true
   },
   {
    "id": "film-leland-ai-assessment",
@@ -1010,7 +1024,7 @@
    "title": "AI assessment launch film",
    "ratio": "16/9",
    "src": "assets/films/leland-ai-assessment.mp4",
-   "poster": "assets/films/leland-ai-assessment.jpg",
+   "poster": "assets/films/posters/film-leland-ai-assessment.jpg",
    "duration": 57,
    "tags": [
     "launch",
@@ -1027,7 +1041,7 @@
    "sub": "Your next job is already looking for you.",
    "ratio": "16/9",
    "src": "assets/films/leland-jobs-film-v31.mp4",
-   "poster": "assets/films/leland-jobs-film-v31.jpg",
+   "poster": "assets/films/posters/film-leland-jobs-film-v31.jpg",
    "duration": 42,
    "tags": [
     "launch",
@@ -1043,7 +1057,7 @@
    "sub": "Increase your reach, with Clips.",
    "ratio": "16/9",
    "src": "assets/films/leland-clips-launch-film-v8.mp4",
-   "poster": "assets/films/leland-clips-launch-film-v8.jpg",
+   "poster": "assets/films/posters/film-leland-clips-launch-film-v8.jpg",
    "duration": 28,
    "tags": [
     "launch",
@@ -1088,7 +1102,7 @@
    "sub": "One conversation could open the door.",
    "ratio": "16/9",
    "src": "assets/films/onconversation.mp4",
-   "poster": "assets/films/onconversation.jpg",
+   "poster": "assets/films/posters/film-onconversation.jpg",
    "duration": 27,
    "tags": [
     "launch",
@@ -1119,7 +1133,7 @@
    "sub": "Get there, with the people who\u2019ve been there.",
    "ratio": "16/9",
    "src": "assets/films/get-there-with-the-people-whove-been-there.mp4",
-   "poster": "assets/films/get-there-with-the-people-whove-been-there.jpg",
+   "poster": "assets/films/posters/film-get-there-with-the-people-whove-been-there.jpg",
    "duration": 49,
    "tags": [
     "launch",
@@ -1150,7 +1164,7 @@
    "sub": "The home for ambition.",
    "ratio": "16/9",
    "src": "assets/films/community-outcomes-v4-preview.mp4",
-   "poster": "assets/films/community-outcomes-v4-preview.jpg",
+   "poster": "assets/films/posters/film-community-outcomes-v4-preview.jpg",
    "duration": 43,
    "tags": [
     "launch",
@@ -1233,25 +1247,6 @@
    "w": 1200,
    "h": 675,
    "ratio": "1200/675"
-  },
-  {
-   "id": "photo-board-9",
-   "type": "image",
-   "group": "background",
-   "title": "Trees in motion",
-   "src": "assets/brand/board-9.webp",
-   "thumb": "assets/brand/board-9.webp",
-   "tags": [
-    "background",
-    "brand board",
-    "leland 2.0",
-    "trees",
-    "motion"
-   ],
-   "from": "brand/board.html",
-   "w": 586,
-   "h": 878,
-   "ratio": "586/878"
   },
   {
    "id": "photo-nature-wheat",
@@ -1370,22 +1365,6 @@
    "light": false
   },
   {
-   "id": "bg-grass",
-   "type": "image",
-   "group": "background",
-   "title": "Grass in motion",
-   "ratio": "16/9",
-   "src": "assets/img/grass.jpg",
-   "thumb": "assets/img/xs/grass.jpg",
-   "tags": [
-    "background",
-    "nature",
-    "motion",
-    "green"
-   ],
-   "light": false
-  },
-  {
    "id": "bg-sky-1",
    "type": "image",
    "group": "background",
@@ -1431,23 +1410,8 @@
     "dark",
     "light"
    ],
-   "light": false
-  },
-  {
-   "id": "bg-blur",
-   "type": "image",
-   "group": "background",
-   "title": "Color blur",
-   "ratio": "16/9",
-   "src": "assets/img/blur.jpg",
-   "thumb": "assets/img/xs/blur.jpg",
-   "tags": [
-    "background",
-    "abstract",
-    "color",
-    "warm"
-   ],
-   "light": false
+   "light": false,
+   "ai": true
   },
   {
    "id": "bg-halftone",
@@ -1480,7 +1444,8 @@
     "gradient",
     "dark"
    ],
-   "light": false
+   "light": false,
+   "ai": true
   },
   {
    "id": "bg-godrays-03",
@@ -1497,7 +1462,8 @@
     "gradient",
     "dark"
    ],
-   "light": false
+   "light": false,
+   "ai": true
   },
   {
    "id": "bg-godrays-04",
@@ -1514,7 +1480,8 @@
     "gradient",
     "dark"
    ],
-   "light": false
+   "light": false,
+   "ai": true
   },
   {
    "id": "bg-godrays-05",
@@ -1531,7 +1498,8 @@
     "gradient",
     "dark"
    ],
-   "light": false
+   "light": false,
+   "ai": true
   },
   {
    "id": "bg-godrays-07",
@@ -1548,7 +1516,8 @@
     "gradient",
     "dark"
    ],
-   "light": false
+   "light": false,
+   "ai": true
   },
   {
    "id": "bg-godrays-09",
@@ -1565,7 +1534,8 @@
     "gradient",
     "dark"
    ],
-   "light": false
+   "light": false,
+   "ai": true
   },
   {
    "id": "bg-godrays-11",
@@ -1582,7 +1552,8 @@
     "gradient",
     "dark"
    ],
-   "light": false
+   "light": false,
+   "ai": true
   },
   {
    "id": "bg-godrays-12",
@@ -1599,7 +1570,8 @@
     "gradient",
     "dark"
    ],
-   "light": false
+   "light": false,
+   "ai": true
   },
   {
    "id": "photo-african-american-female-call-agent-microphone",
@@ -2744,7 +2716,10 @@
     "graphic",
     "expert",
     "available"
-   ]
+   ],
+   "w": 2400,
+   "h": 1800,
+   "thumb": "assets/graphics/thumbs/coach-available.webp"
   },
   {
    "id": "gfx-coach-videos",
@@ -2756,7 +2731,10 @@
     "graphic",
     "expert",
     "videos"
-   ]
+   ],
+   "w": 2400,
+   "h": 1800,
+   "thumb": "assets/graphics/thumbs/coach-videos.webp"
   },
   {
    "id": "gfx-coaching-relationship",
@@ -2768,7 +2746,10 @@
     "graphic",
     "coaching",
     "relationship"
-   ]
+   ],
+   "w": 2400,
+   "h": 1800,
+   "thumb": "assets/graphics/thumbs/coaching-relationship.webp"
   },
   {
    "id": "gfx-company-deep-dives",
@@ -2781,7 +2762,10 @@
     "company",
     "deep",
     "dives"
-   ]
+   ],
+   "w": 2400,
+   "h": 1800,
+   "thumb": "assets/graphics/thumbs/company-deep-dives.webp"
   },
   {
    "id": "gfx-example-resumes-main",
@@ -2793,7 +2777,10 @@
     "graphic",
     "example",
     "resumes"
-   ]
+   ],
+   "w": 2400,
+   "h": 1800,
+   "thumb": "assets/graphics/thumbs/example-resumes-main.webp"
   },
   {
    "id": "gfx-goal-success",
@@ -2805,7 +2792,10 @@
     "graphic",
     "goal",
     "success"
-   ]
+   ],
+   "w": 2400,
+   "h": 1800,
+   "thumb": "assets/graphics/thumbs/goal-success.webp"
   },
   {
    "id": "gfx-magnifying-glass-avatars",
@@ -2818,7 +2808,10 @@
     "magnifying",
     "glass",
     "avatars"
-   ]
+   ],
+   "w": 2400,
+   "h": 1800,
+   "thumb": "assets/graphics/thumbs/magnifying-glass-avatars.webp"
   },
   {
    "id": "gfx-video-cal",
@@ -2830,7 +2823,10 @@
     "graphic",
     "video",
     "cal"
-   ]
+   ],
+   "w": 2400,
+   "h": 1800,
+   "thumb": "assets/graphics/thumbs/video-cal.webp"
   },
   {
    "id": "icon-achievements",
@@ -5644,25 +5640,6 @@
    "mono": {
     "black": "assets/orgs/mono/Datadog-black.png",
     "white": "assets/orgs/mono/Datadog-white.png"
-   }
-  },
-  {
-   "id": "org-DeepMind",
-   "type": "image",
-   "group": "org",
-   "title": "DeepMind",
-   "src": "assets/orgs/DeepMind.png",
-   "tags": [
-    "logo",
-    "org",
-    "company",
-    "deepmind"
-   ],
-   "kind": "company",
-   "sub": "Company",
-   "mono": {
-    "black": "assets/orgs/mono/DeepMind-black.png",
-    "white": "assets/orgs/mono/DeepMind-white.png"
    }
   },
   {
@@ -12927,6 +12904,102 @@
    ]
   },
   {
+   "id": "io-logo-white",
+   "type": "video",
+   "group": "logo",
+   "title": "Logo on white",
+   "src": "assets/logo/logo-white.mp4",
+   "poster": "assets/logo/logo-white.jpg",
+   "duration": 3.2,
+   "ratio": "16/9",
+   "tags": [
+    "intro",
+    "outro",
+    "logo",
+    "animation"
+   ]
+  },
+  {
+   "id": "io-logo-black",
+   "type": "video",
+   "group": "logo",
+   "title": "Logo on black",
+   "src": "assets/logo/logo-black.mp4",
+   "poster": "assets/logo/logo-black.jpg",
+   "duration": 3.2,
+   "ratio": "16/9",
+   "tags": [
+    "intro",
+    "outro",
+    "logo",
+    "animation"
+   ]
+  },
+  {
+   "id": "io-logo-sky",
+   "type": "video",
+   "group": "logo",
+   "title": "Logo on sky",
+   "src": "assets/logo/logo-sky.mp4",
+   "poster": "assets/logo/logo-sky.jpg",
+   "duration": 3.2,
+   "ratio": "16/9",
+   "tags": [
+    "intro",
+    "outro",
+    "logo",
+    "animation"
+   ]
+  },
+  {
+   "id": "io-logo-water",
+   "type": "video",
+   "group": "logo",
+   "title": "Logo on water",
+   "src": "assets/logo/logo-water.mp4",
+   "poster": "assets/logo/logo-water.jpg",
+   "duration": 3.2,
+   "ratio": "16/9",
+   "tags": [
+    "intro",
+    "outro",
+    "logo",
+    "animation"
+   ]
+  },
+  {
+   "id": "io-mark-white",
+   "type": "video",
+   "group": "logo",
+   "title": "Mark on white",
+   "src": "assets/logo/mark-white.mp4",
+   "poster": "assets/logo/mark-white.jpg",
+   "duration": 3.2,
+   "ratio": "16/9",
+   "tags": [
+    "intro",
+    "outro",
+    "logo",
+    "animation"
+   ]
+  },
+  {
+   "id": "io-mark-black",
+   "type": "video",
+   "group": "logo",
+   "title": "Mark on black",
+   "src": "assets/logo/mark-black.mp4",
+   "poster": "assets/logo/mark-black.jpg",
+   "duration": 3.2,
+   "ratio": "16/9",
+   "tags": [
+    "intro",
+    "outro",
+    "logo",
+    "animation"
+   ]
+  },
+  {
    "id": "scene-leland-ai-assessment-1",
    "type": "video",
    "group": "scene",
@@ -14040,7 +14113,7 @@
   {
    "id": "pack-leo",
    "type": "pack",
-   "group": "pack",
+   "group": "leo",
    "title": "Leo, the animated face",
    "src": "assets/leo/leo-pack.zip",
    "preview": "assets/leo/leo.html",
@@ -14055,6 +14128,82 @@
     "animated",
     "logo",
     "pack"
+   ]
+  },
+  {
+   "id": "orb-think",
+   "type": "pack",
+   "group": "orb",
+   "title": "Thinking orb, thinking",
+   "src": "assets/orb/orb-pack.zip",
+   "preview": "assets/orb/orb.html?state=think",
+   "files": [
+    "assets/orb/orb.html",
+    "assets/orb/orb.js"
+   ],
+   "tags": [
+    "orb",
+    "thinking",
+    "loader",
+    "animated",
+    "mascot"
+   ]
+  },
+  {
+   "id": "orb-rest",
+   "type": "pack",
+   "group": "orb",
+   "title": "Thinking orb, at rest",
+   "src": "assets/orb/orb-pack.zip",
+   "preview": "assets/orb/orb.html?state=rest",
+   "files": [
+    "assets/orb/orb.html",
+    "assets/orb/orb.js"
+   ],
+   "tags": [
+    "orb",
+    "thinking",
+    "loader",
+    "animated",
+    "mascot"
+   ]
+  },
+  {
+   "id": "orb-busy",
+   "type": "pack",
+   "group": "orb",
+   "title": "Thinking orb, busy",
+   "src": "assets/orb/orb-pack.zip",
+   "preview": "assets/orb/orb.html?state=busy",
+   "files": [
+    "assets/orb/orb.html",
+    "assets/orb/orb.js"
+   ],
+   "tags": [
+    "orb",
+    "thinking",
+    "loader",
+    "animated",
+    "mascot"
+   ]
+  },
+  {
+   "id": "orb-check",
+   "type": "pack",
+   "group": "orb",
+   "title": "Thinking orb, correct",
+   "src": "assets/orb/orb-pack.zip",
+   "preview": "assets/orb/orb.html?state=check",
+   "files": [
+    "assets/orb/orb.html",
+    "assets/orb/orb.js"
+   ],
+   "tags": [
+    "orb",
+    "thinking",
+    "loader",
+    "animated",
+    "mascot"
    ]
   },
   {

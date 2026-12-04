@@ -140,26 +140,28 @@ function pickAsset(id){if(state.kind==='image'){setField(dkey,id)}else if(state.
 
 /* ---------- library: shelves, sub-shelves beneath. Nothing carries a count; nothing moves when you switch. ---------- */
 const LIB=[
- ['images','Images',[['kit','Launch kit',['hero','header','card','aibp','aipost']],['bg','Backgrounds',['background']],['photo','Photos',['photo']],['expert','Experts',['expert']],['flat','Illustrations',['flat']],['illustration','Line illustrations',['illustration']],['graphic','Graphics',['graphic']],['org','Logos',['org']],['icon','Icons',['icon']]]],
- ['gifs','GIFs',[['gif','Sales and marketing',['gif']],['leo','Leo',['pack']]]],
- ['videos','Videos',[['film','Films',['film','kit']],['io','Intros and outros',['scene'],a=>a.style==='intro'||a.style==='outro'],['scene','Scenes',['scene']],['music','Music',['music']]]],
- ['copy','Copy',[['tagline','Taglines',[]],['voice','Voice',[]],['post','Posts',[]]]],
- ['fonts','Fonts',[['font','Fonts',['font']]]]];
+ ['images','Images',[['kit','Launch kit',['hero','header','card']],['bg','Backgrounds',['background'],a=>!a.ai],['photo','Photos',['photo']],['expert','Experts',['expert']],['flat','Illustrations',['flat']],['illustration','Line illustrations',['illustration']],['graphic','Graphics',['graphic']],['org','Logos',['org']],['icon','Icons',['icon']],['ai','AI',['background','aibp','aipost'],a=>a.ai]],'image'],
+ ['gifs','GIFs',[['gif','Sales and marketing',['gif']]],'recurring'],
+ ['videos','Videos',[['film','Films',['film','kit']],['io','Intros and outros',['logo']],['scene','Scenes',['scene']],['music','Music',['music']]],'video'],
+ ['mascot','Mascot',[['leo','Leo',['leo']],['orb','Thinking orb',['orb']]],'mark'],
+ ['copy','Copy',[['tagline','Taglines',[]],['voice','Voice',[]],['post','Posts',[]]],'quote'],
+ ['fonts','Fonts',[['font','Fonts',['font']]],'text']];
+/* the fifth entry is the shelf's icon: a file in assets/icons, or 'mark' for the Leland mark (the mascot is the mark come alive) */
+const tabIcon=k=>{const u=`url('${k==='mark'?'assets/brand/mark.svg':'assets/icons/'+k+'.svg'}')`;return `<i class="ti" style="-webkit-mask-image:${u};mask-image:${u}"></i>`};
 const COPY_SHOWN=['tagline','post'];                    // the rest of data/copy.json stays in the file, off the shelves
 /* what a shelf holds, in shelf order: films before the kit's cuts (newest film first in the manifest); openings before closings */
 function shelfItems(s){let l=COPY_SHOWN.includes(s[0])?copyItems(s[0]):byGroup(...s[2]);if(s[3])l=l.filter(s[3]);
   if(s[0]==='film')l=[...l].sort((a,b)=>s[2].indexOf(a.group)-s[2].indexOf(b.group));
-  if(s[0]==='io')l=[...l].sort((a,b)=>(a.style==='outro')-(b.style==='outro'));
-  return l}
+    return l}
 const subOf=k=>{for(const t of LIB)for(const s of t[2])if(s[0]===k)return {tab:t,sub:s};return {tab:LIB[0],sub:LIB[0][2][0]}};
-const CHIPS={io:[['all','All'],['intro','Intros'],['outro','Outros']],scene:[['all','All'],['intro','Intros'],['text','Text'],['product','Product'],['outro','Outros']],org:[['all','All'],['school','Schools'],['company','Companies']],illustration:[['all','All'],['social','Communication'],['work','Work'],['growth','Growth']],post:[['all','All'],['community','Community'],['aibp','AI Builder'],['coaching','Coaching'],['jobs','Jobs']]};
-function renderTabs(){const cur=state.q?null:subOf(state.tab).tab[0];$('tabs').innerHTML=LIB.map(([k,n,subs])=>`<button class="${cur===k?'on':''}" onclick="go('lib','${subs[0][0]}')">${n}</button>`).join('')}
+const CHIPS={ai:[['all','All'],['bg','Backgrounds'],['kit','Launch kit']],scene:[['all','All'],['intro','Intros'],['text','Text'],['product','Product'],['outro','Outros']],org:[['all','All'],['school','Schools'],['company','Companies']],illustration:[['all','All'],['social','Communication'],['work','Work'],['growth','Growth']],post:[['all','All'],['community','Community'],['aibp','AI Builder'],['coaching','Coaching'],['jobs','Jobs']]};
+function renderTabs(){const cur=state.q?null:subOf(state.tab).tab[0];$('tabs').innerHTML=LIB.map(([k,n,subs,ic])=>`<button class="${cur===k?'on':''}" onclick="go('lib','${subs[0][0]}')">${tabIcon(ic)}${n}</button>`).join('')}
 function renderChips(){const {tab,sub}=subOf(state.tab);const el=$('chips');if(state.q){el.innerHTML='';return}
   let h=tab[2].length>1?tab[2].map(s=>`<button class="${s[0]===sub[0]?'on':''}" onclick="go('lib','${s[0]}')">${s[1]}</button>`).join(''):'';
   const c=CHIPS[sub[0]];if(c)h+=`<span class="filters">${c.map(([k,n])=>`<button class="${state.chip===k?'on':''}" onclick="state.chip='${k}';renderLib()">${n}</button>`).join('')}</span>`;
   el.innerHTML=h}
 const hay=a=>((a.title||'')+' '+(a.tags||[]).join(' ')+' '+(a.text||'')).toLowerCase();
-function chipMatch(a){const c=state.chip;if(!c||c==='all')return true;if(a.group==='scene')return a.style===c;if(a.group==='org')return a.kind===c;if(a.group==='illustration')return a.set===c;if(a.group==='copy')return a.for===c;return true}
+function chipMatch(a){const c=state.chip;if(!c||c==='all')return true;if(a.group==='scene')return a.style===c;if(a.group==='org')return a.kind===c;if(a.group==='illustration')return a.set===c;if(a.group==='copy')return a.for===c;if(a.ai)return (c==='bg')===(a.group==='background');return true}
 const tip=a=>`title="${esc(plain(a.title))}"`;
 /* a card is the thing itself. A name sits under it only where the picture cannot identify it: logos, people, music. */
 function card(a,act){
@@ -173,7 +175,7 @@ function card(a,act){
   if(a.type==='icon')return `<div class="card" ${on}><div class="th icon"><img loading="lazy" src="${a.src}" alt=""></div></div>`;
   if(a.group==='org')return `<div class="card org" ${on}><div class="th"><img loading="lazy" src="${a.src}" alt=""></div><div class="t">${esc(a.title)}</div></div>`;
   if(a.group==='illustration')return `<div class="card" ${on}><div class="th ill"><img loading="lazy" src="${a.src}" alt=""></div></div>`;
-  if(a.group==='graphic')return `<div class="card" ${on}><div class="th contain ${a.dark?'dark':''}"><img loading="lazy" src="${a.src}" alt=""></div></div>`;
+  if(a.group==='graphic')return `<div class="card" ${on}><div class="th contain flush ${a.dark?'dark':''}"><img loading="lazy" src="${a.thumb||a.src}" alt=""></div></div>`;
   if(a.group==='expert')return `<div class="card" ${on}><div class="th sq" style="background-image:url('${a.thumb}')"></div><div class="t">${esc(a.title)}</div></div>`;
   return `<div class="card" ${on}><div class="th ${a.group==='photo'?'r32':''}" style="background-image:url('${a.thumb||a.src}')"></div></div>`}
 /* photos at their true shape: rows of three, every photo in a row the same height, nothing cropped */
@@ -200,7 +202,7 @@ function renderLib(){
   if(t==='voice'){g.className='voice';g.innerHTML=voiceHTML();return}
   const items=shelfItems(sub).filter(chipMatch);
   if(t==='photo'||t==='flat'){g.className='rows';g.innerHTML=photoRows(items);return}
-  g.className=({icon:'grid icons',film:'grid video',io:'grid three',scene:'grid three',gif:'grid three',leo:'grid three',graphic:'grid three',org:'grid orgs',illustration:'grid ills',expert:'grid people',tagline:'lines',post:'posts',font:'fonts'})[t]||'grid';
+  g.className=({icon:'grid icons',film:'grid three',io:'grid three',scene:'grid three',gif:'grid three',leo:'grid three',orb:'grid three',graphic:'grid three',org:'grid orgs',illustration:'grid ills',expert:'grid people',tagline:'lines',post:'posts',font:'fonts'})[t]||'grid';
   g.innerHTML=items.map(a=>card(a)).join('')||'<div class="empty">Nothing matches.</div>'}
 
 /* ---------- search: a typed-through placeholder, suggestions as you type ---------- */
@@ -222,7 +224,7 @@ function suggest(raw){const q=raw.trim().toLowerCase();if(!q){closeSugg();return
   const groups=[];const shelves=[];
   LIB.forEach(t=>t[2].forEach(s=>{const name=t[2].length>1?s[1]:t[1];if(name.toLowerCase().includes(q)||(t[1].toLowerCase().startsWith(q)&&s===t[2][0]))shelves.push({shelf:s[0],title:name})}));
   if(shelves.length)groups.push(['Library',shelves.slice(0,3),-1]);
-  LIB.forEach(t=>t[2].forEach(s=>{if(s[0]==='voice'||s[0]==='io')return;const hits=shelfItems(s).filter(a=>hay(a).includes(q)).sort((a,b)=>rank(a)-rank(b));if(hits.length)groups.push([s[1],hits.slice(0,3),rank(hits[0])])}));
+  LIB.forEach(t=>t[2].forEach(s=>{if(s[0]==='voice')return;const hits=shelfItems(s).filter(a=>hay(a).includes(q)).sort((a,b)=>rank(a)-rank(b));if(hits.length)groups.push([s[1],hits.slice(0,3),rank(hits[0])])}));
   const top=groups.sort((a,b)=>a[2]-b[2]).slice(0,5);
   sg=[];sgi=-1;const el=$('sugg');
   el.innerHTML=top.map(([name,items])=>`<div class="sgroup"><h4>${name}</h4>${items.map(a=>{const i=sg.push(a)-1;const im=a.shelf||a.type==='copy'||a.type==='font'||a.type==='pack'?'':`<img src="${a.poster||a.thumb||a.src}" alt="">`;return `<button data-i="${i}" onmousedown="event.preventDefault()" onclick="pickSugg(${i})">${im}<span>${esc(plain(a.title))}</span></button>`}).join('')}</div>`).join('')||'<div class="none">Nothing matches.</div>';
@@ -467,7 +469,7 @@ Example: the ask is "a photo of someone on stairs" → group \`photo\`, title "$
 | scene | single scenes cut from the films | ${n('scene')} | style (intro, text, product, outro), from, poster |
 | music | film soundtracks | ${n('music')} | duration |
 | font | Season Mix and Macan (woff2) | ${n('font')} | family, weight, plainQuestionMark |
-| pack | Leo, the animated face (zip) | ${n('pack')} | preview, files |
+| leo, orb | the mascot: Leo, the animated face, and the thinking orb (zips) | ${n('leo')+n('orb')} | preview, files |
 
 Photo titles describe the scene or the action. Never describe a person by race or ethnicity when choosing, captioning or tagging a photo.
 

@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Leland product graphics</title>
+<!-- The eight product graphics, built from the library's own photos, expert headshots and logos so they stay sharp at any size.
+     Each <section> is one graphic, 1600x1200. build.py renders them to ../<id>.png on a transparent field. Names and labels are the ones on the original site graphics. -->
+<style>
+@font-face{font-family:Macan;src:url(../../../fonts/Macan-Book.woff2);font-weight:400}
+@font-face{font-family:Macan;src:url(../../../fonts/Macan-Medium.woff2);font-weight:500}
+*{box-sizing:border-box;margin:0}
+body{background:#ddd;font-family:Macan,system-ui,sans-serif;color:#111;display:grid;gap:40px;padding:40px;justify-content:center}
+body.shot{background:transparent;padding:0;gap:0}
+.g{width:1600px;height:1200px;position:relative;overflow:hidden;background:#fff}
+body.shot .g{background:transparent}
+.num{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif}
+.card{background:#fff;border:1px solid #e7e7e7;border-radius:28px;box-shadow:0 30px 80px rgba(0,0,0,.10),0 4px 14px rgba(0,0,0,.05)}
+.ph{background:#eee center/cover no-repeat}
+.abs{position:absolute}
+.blue{color:#4362D0}
+.sk{height:14px;border-radius:7px;background:#ececec}
+
+/* 1 expert available */
+#coach-available .wall{position:absolute;inset:60px 80px;display:grid;grid-template-columns:repeat(7,1fr);gap:22px;-webkit-mask:radial-gradient(ellipse at center,#000 35%,transparent 78%);mask:radial-gradient(ellipse at center,#000 35%,transparent 78%)}
+#coach-available .wall i{border-radius:20px;filter:grayscale(1);opacity:.5;aspect-ratio:1/1.18}
+#coach-available .card{left:270px;top:470px;width:1060px;height:260px;display:flex;align-items:center;padding:0 64px;gap:40px}
+#coach-available .av{width:140px;height:140px;border-radius:50%;flex:none}
+#coach-available b{font-weight:500;font-size:52px;letter-spacing:-.02em;display:block}
+#coach-available span{font-size:36px;color:#767676}
+#coach-available em{margin-left:auto;font-style:normal;font-size:36px;font-weight:500;display:flex;align-items:center;gap:16px}
+#coach-available em:before{content:'';width:16px;height:16px;border-radius:50%;background:#4362D0}
+
+/* 2 expert videos */
+#coach-videos .v{left:200px;top:240px;width:1200px;height:720px;border-radius:28px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.16)}
+#coach-videos .v:after{content:'';position:absolute;inset:auto 0 0 0;height:220px;background:linear-gradient(transparent,rgba(0,0,0,.6))}
+#coach-videos .play{left:50%;top:50%;width:150px;height:150px;margin:-75px;border-radius:50%;background:#fff;display:grid;place-items:center;z-index:2}
+#coach-videos .play:after{content:'';border-left:46px solid #111;border-top:29px solid transparent;border-bottom:29px solid transparent;margin-left:12px}
+#coach-videos .bar{left:56px;right:56px;bottom:84px;height:6px;border-radius:3px;background:rgba(255,255,255,.35);z-index:2}
+#coach-videos .bar i{display:block;width:40.4%;height:100%;border-radius:3px;background:#fff}
+#coach-videos .time{left:56px;bottom:30px;color:#fff;font-size:28px;z-index:2}
+
+/* 3 coaching relationship */
+#coaching-relationship .t{border-radius:32px;box-shadow:0 30px 80px rgba(0,0,0,.14)}
+#coaching-relationship .a{left:190px;top:520px;width:480px;height:480px}
+#coaching-relationship .b{left:880px;top:200px;width:520px;height:520px}
+#coaching-relationship .lg{width:150px;height:150px;border-radius:50%;background:#fff;border:1px solid #e7e7e7;box-shadow:0 14px 40px rgba(0,0,0,.12);display:grid;place-items:center}
+#coaching-relationship .lg img{width:86px;height:86px;object-fit:contain}
+#coaching-relationship svg{position:absolute;inset:0}
+
+/* 4 company deep dives */
+#company-deep-dives .card{left:260px;top:170px;width:1080px;padding:20px 0}
+#company-deep-dives .r{display:flex;align-items:center;gap:36px;height:160px;padding:0 56px;font-size:44px;font-weight:500;letter-spacing:-.01em;position:relative}
+#company-deep-dives .r+.r{border-top:1px solid #eee}
+#company-deep-dives .r img{width:84px;height:84px;object-fit:contain}
+#company-deep-dives .r.on:before{content:'';position:absolute;left:0;top:34px;bottom:34px;width:8px;background:#4362D0}
+#company-deep-dives .r svg{margin-left:auto;width:36px;height:36px;stroke:#b5b5b5;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+
+/* 5 example resumes */
+#example-resumes-main .p{width:560px;height:760px;border-radius:18px;padding:64px 60px;top:240px}
+#example-resumes-main .p img{width:96px;height:96px;object-fit:contain;display:block;margin-bottom:56px}
+#example-resumes-main .p .sk{margin-bottom:26px}
+#example-resumes-main .l{left:170px;transform:rotate(-8deg);top:300px}
+#example-resumes-main .r{left:870px;transform:rotate(8deg);top:300px}#example-resumes-main .r img{margin-left:auto}
+#example-resumes-main .c{left:520px;top:200px;z-index:2}
+
+/* 6 goal success */
+#goal-success .c{width:500px;height:640px;border-radius:24px;overflow:hidden;padding:0}
+#goal-success .c .ph{height:470px}
+#goal-success .c b{display:block;font-weight:500;font-size:38px;margin:34px 0 10px;text-align:center;letter-spacing:-.01em}
+#goal-success .c p{font-size:29px;color:#555;text-align:center}
+#goal-success .l{left:90px;top:330px;transform:rotate(-5deg)}
+#goal-success .r{left:1010px;top:330px;transform:rotate(5deg)}
+#goal-success .m{left:550px;top:230px;z-index:2}
+
+/* 7 search */
+#magnifying-glass-avatars .o{border-radius:50%;filter:grayscale(1);opacity:.55}
+#magnifying-glass-avatars .in{filter:none;opacity:1}
+#magnifying-glass-avatars .ring{left:480px;top:250px;width:640px;height:640px;border-radius:50%;border:22px solid #4362D0;z-index:3}
+#magnifying-glass-avatars .lens{left:502px;top:272px;width:596px;height:596px;border-radius:50%;background:#fff;overflow:hidden;z-index:2}
+#magnifying-glass-avatars .h{left:980px;top:775px;width:70px;height:300px;border-radius:35px;background:#111;transform-origin:50% 0;transform:rotate(-45deg);z-index:1}
+
+/* 8 video call */
+#video-cal .main{left:250px;top:170px;width:1100px;height:640px;border-radius:28px;box-shadow:0 30px 80px rgba(0,0,0,.16)}
+#video-cal .cam{left:200px;top:120px;width:150px;height:150px;border-radius:50%;background:#4362D0;display:grid;place-items:center;z-index:2}
+#video-cal .cam svg{width:72px;height:72px;stroke:#fff;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+#video-cal .strip{left:250px;top:870px;width:1100px;display:grid;grid-template-columns:repeat(6,1fr);gap:20px}
+#video-cal .strip i{aspect-ratio:1;border-radius:18px}
+</style></head>
+<body>
+<script>
+const E='../../experts/',P='../../photos/',O='../../orgs/',B='../../brand/';
+const ex=['ade-d','alessandro-v','alex-h','anant-s','ava-b','braden-a','claudia-p','dionysis-s','emily-t','gregory-g','isabela-u','jiali-y','joscha-b','laura-b','meghna-s','mia-t','nneoma-u','ryan-p','soven-b','spencer-s','steven-l','susan-l','theo-m'];
+const ph=(src,cls,st)=>`<i class="ph ${cls||''}" style="background-image:url('${src}');${st||''}"></i>`;
+const sk=w=>`<div class="sk" style="width:${w}%"></div>`;
+const chev='<svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>';
+const G={
+'coach-available':`<div class="wall">${Array.from({length:35},(_,i)=>ph(E+ex[(i*5+3)%ex.length]+'.jpg')).join('')}</div>
+  <div class="card abs">${ph(B+'board-12.webp','av')}<div><b>Jonas T.</b><span>Consulting expert</span></div><em>Available today</em></div>`,
+'coach-videos':`<div class="v abs ph" style="background-image:url('${P}businesswoman-working-office.jpg')"><div class="play abs"></div><div class="bar abs"><i></i></div><div class="time abs num">1:14 / 3:03</div></div>`,
+'coaching-relationship':`<svg viewBox="0 0 1600 1200"><path d="M670 760 C 820 760, 760 460, 880 460" fill="none" stroke="#4362D0" stroke-width="5" stroke-dasharray="4 16" stroke-linecap="round"/></svg>
+  ${ph(P+'woman-smiling-waving-video-call-laptop.jpg','t a abs')}${ph(P+'man-glasses-video-call-home.jpg','t b abs','background-position:70% center')}
+  <div class="lg abs" style="left:115px;top:445px"><img src="${O}Cornell_University.png"></div><div class="lg abs" style="left:1325px;top:125px"><img src="${O}Google.png"></div>`,
+'company-deep-dives':`<div class="card abs">${[['Google','Google'],['Stripe','Stripe'],['Airbnb','Airbnb'],['Boston_Consulting_Group','Boston Consulting Group'],['Goldman_Sachs','Goldman Sachs']].map(([f,n],i)=>`<div class="r ${i?'':'on'}"><img src="${O}${f}.png">${n}${chev}</div>`).join('')}</div>`,
+'example-resumes-main':[['l','Google'],['r','LinkedIn'],['c','Airbnb']].map(([c,f])=>`<div class="card p abs ${c}"><img src="${O}${f}.png">${[46,0,100,92,97,64,0,100,88,95,71,0,100,90,58].map(w=>w?sk(w):'<div style="height:30px"></div>').join('')}</div>`).join(''),
+'goal-success':[['l','female-student-college-campus-backpack-outdoor.jpg','Cassie L.','Scored 740 on the <span class="blue">GMAT</span>','background-position:62% center'],['r','student-backpack-books-outdoor.jpg','Jane S.','Admitted to <span class="blue">Stanford</span>','background-position:60% center'],['m','smiling-black-male-designer-creative-office-startup.jpg','Gage B.','Landed a role at <span class="blue">Stripe</span>','background-position:62% center']]
+  .map(([c,f,n,t,st])=>`<div class="card c abs ${c}">${ph(P+f,'','display:block;'+st)}<b>${n}</b><p>${t.replace(/(\d+)/,'<span class="num">$1</span>')}</p></div>`).join(''),
+'magnifying-glass-avatars':[[150,210,190,0],[300,640,150,1],[1180,180,170,2],[1240,520,210,5],[230,900,130,7],[700,60,130,8],[1330,880,120,9],[90,520,110,11],[980,990,110,12]].map(([x,y,s,i])=>ph(E+ex[i]+'.jpg','o abs',`left:${x}px;top:${y}px;width:${s}px;height:${s}px`)).join('')
+  +`<div class="h abs"></div><div class="lens abs">${[[40,60,290,4],[300,150,270,6],[130,330,260,10]].map(([x,y,s,i])=>ph(E+ex[i]+'.jpg','o in abs',`left:${x}px;top:${y}px;width:${s}px;height:${s}px`)).join('')}</div><div class="ring abs"></div>`,
+'video-cal':`<div class="cam abs"><svg viewBox="0 0 24 24"><rect x="3" y="6.5" width="12" height="11" rx="2.5"/><path d="M15 10.5l5.5-3v9l-5.500-3z"/></svg></div>${ph(P+'man-video-call-home-office.jpg','main abs')}
+  <div class="strip abs">${[13,1,16,5,14,22].map(i=>ph(E+ex[i]+'.jpg')).join('')}</div>`};
+if(new URLSearchParams(location.search).has('shot'))document.body.className='shot';
+document.body.insertAdjacentHTML('beforeend',Object.entries(G).map(([id,h])=>`<section class="g" id="${id}">${h}</section>`).join(''));
+Promise.all([document.fonts.ready,...[...document.images].map(i=>i.decode().catch(()=>{}))]).then(()=>window.READY=true);
+</script>
+</body></html>
