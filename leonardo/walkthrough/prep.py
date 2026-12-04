@@ -9,6 +9,8 @@ S='/home/claude/snap2/'; A='/home/claude/snap/assets/'
 MAP=json.load(open(S+'map.json'))
 # pictures that are mostly words (a screenshot of text in someone's post). Listed by the maker after looking at the frames.
 WORDY=json.load(open('wordy.json')) if os.path.exists('wordy.json') else {}
+# the few labels on each screen that say what the screen is for, in order of importance. Picked by the maker, screen by screen.
+KEEP=json.load(open('keep.json')) if os.path.exists('keep.json') else {}
 PRIVATE={'expert_inbox','notifications','expert_opportunities','expert_earnings','expert_reviews','expert_discount-codes','expert_analytics','expert_referrals'}
 def sha(u): return hashlib.sha1(u.encode()).hexdigest()
 EXT=json.load(open('exts.json'))
@@ -28,7 +30,7 @@ def html_local(h):
         l=local(m.group(2)); return m.group(1)+(l or m.group(2))
     return re.sub(r'(url\((?:&quot;|["\'])?)(https?://[^)"\'&]+(?:&amp;[^)"\'&]+)*)',bg,h)
 JS=r'''
-([priv,name,wordy,open]) => {
+([priv,name,wordy,open,keepList]) => {
   const R=e=>e.getBoundingClientRect(); const BLANK='data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
   const hit=e=>{const r=R(e); if(!r.width||!r.height) return false; const h=document.elementFromPoint(Math.min(innerWidth-1,r.x+r.width/2),r.y+r.height/2); return h&&(e===h||e.contains(h)||h.contains(e));};
   const info={top:[],left:[]};
@@ -78,6 +80,7 @@ JS=r'''
     else if(l){sp.setAttribute('data-nav','left');sp.setAttribute('data-item',l.getAttribute('data-le-left'));keep=true;}
     else if(head&&head.contains(p)){sp.setAttribute('data-h','');keep=true;}
     else if(menu&&menu.contains(p)){const r=R(p); if(r.width&&r.x<mr.x+mr.width/2){sp.setAttribute('data-menu','a');keep=true;} }
+    else if(page&&page.contains(p)){ const k=keepList.indexOf(n.nodeValue.trim().replace(/\s+/g,' ')); if(k>=0&&R(p).width>0){sp.setAttribute('data-keep',k);keep=true;info.labels=(info.labels||0)+1;} }
     if(keep) kept++; else { n.nodeValue=scramble(n.nodeValue); scrubbed++; }
     n.parentNode.insertBefore(sp,n); sp.appendChild(n); wrapped++; }
   info.wrapped=wrapped; info.kept=kept; info.scrubbed=scrubbed;
@@ -128,16 +131,17 @@ with sync_playwright() as p:
         h=html_local(raw).replace('<head>','<head><meta charset="utf-8"><style>'+css.replace('</','<\\/')+'</style>',1)
         open(S+n+'.view.html','w').write('<!doctype html>'+h)
         pg.goto('file://'+S+n+'.view.html',wait_until='load'); pg.wait_for_timeout(900)
-        info=pg.evaluate(JS, [n in PRIVATE, n, WORDY.get(n,[]), sorted(OPEN)])
+        info=pg.evaluate(JS, [n in PRIVATE, n, WORDY.get(n,[]), sorted(OPEN), KEEP.get(n,[])])
         body=re.sub(r'file:///home/claude/snap/assets/([0-9a-f]{40})\.[a-z0-9]+',r'le-asset:\1',info.pop('body'))
         if n not in PRIVATE: OPEN|=set(re.findall(r'<img[^>]*le-asset:([0-9a-f]{40})',body))
         out[n]={'h':info['h'],'b':info['b'],'body':body,'css':cssid}
         report[n]={k:info[k] for k in info if k not in('h','b')}
-        print(n.ljust(40),len(body)//1024,'KB | top',len(info['top']),'left',len(info['left']),'| bar removed',info['bar'],info.get('gap',''),'| heading',repr(info.get('head')),'| text',info['wrapped'],'kept',info['kept'],'| fields',info['fields'],'| plain shapes',info['plain'],'| broken',info['broken'])
+        print(n.ljust(40),len(body)//1024,'KB | top',len(info['top']),'left',len(info['left']),'| bar removed',info['bar'],info.get('gap',''),'| heading',repr(info.get('head')),'| text',info['wrapped'],'kept',info['kept'],'| labels kept',info.get('labels',0),'of',len(KEEP.get(n,[])),'| fields',info['fields'],'| plain shapes',info['plain'],'| broken',info['broken'])
     br.close()
 names=sorted(set(sum([r.get('names',[]) for r in report.values()],[])))
 owners={r.get('owner','') for r in report.values()}
-leaks=[(n,k) for n in names if n not in owners for k,v in out.items() if n in v['body']]
+approved=' | '.join(sum(KEEP.values(),[]))   # a label the maker approved by hand is not a private name, even if it looks like one
+leaks=[(n,k) for n in names if n not in owners and n not in approved for k,v in out.items() if n in v['body']]
 print('names seen on private screens:',len(names),'| still present somewhere in the film:',leaks if leaks else 'none')
 assert not leaks, 'private names left in the film'
 json.dump(out,open('pages.json','w')); json.dump(report,open('report.json','w'))

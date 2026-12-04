@@ -25,7 +25,15 @@ html,body{height:100%;background:#000;overflow:hidden}
 #intro svg,#lock svg{display:block;width:100%;height:auto}
 #lock{position:absolute;left:96px;bottom:96px;width:224px;opacity:0}
 #ptr{position:absolute;left:0;top:0;width:48px;height:48px;opacity:0;transform-origin:6px 4px;pointer-events:none}
-#replay{position:fixed;right:28px;bottom:22px;color:#fff;font:500 16px 'MacanF','Helvetica Neue',sans-serif;background:none;border:0;cursor:pointer;opacity:0;text-decoration:underline;text-underline-offset:4px}
+/* the player. Plain system type on purpose: it is the player, not the film. */
+#bar{position:fixed;left:0;right:0;bottom:0;height:52px;display:flex;align-items:center;gap:22px;padding:0 28px;color:#fff;font:500 14px/1 -apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif;font-variant-numeric:tabular-nums;opacity:0;transition:opacity .2s;-webkit-user-select:none;user-select:none}
+#bar.on{opacity:1}
+#pp{width:54px;text-align:left;background:none;border:0;color:inherit;font:inherit;cursor:pointer;padding:0;outline:0}
+#track{flex:1;height:32px;position:relative;cursor:pointer;touch-action:none}
+#track::before{content:'';position:absolute;left:0;right:0;top:15px;height:2px;background:rgba(255,255,255,.35)}
+#fill{position:absolute;left:0;top:15px;height:2px;width:0;background:#fff}
+#knob{position:absolute;left:0;top:8px;width:2px;height:16px;background:#fff}
+#time{min-width:96px;text-align:right}
 </style>
 </head>
 <body>
@@ -39,7 +47,7 @@ html,body{height:100%;background:#000;overflow:hidden}
 <div id="lock">%%LOGO%%</div>
 <svg id="ptr" viewBox="0 0 32 32"><path d="M4 3l0 22 6-5.5 4 9.5 4-1.8-4-9.2 8.5-.5z" fill="#010101" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>
 </div></div>
-<button id="replay">Replay</button>
+<div id="bar"><button id="pp">Pause</button><div id="track"><div id="fill"></div><div id="knob"></div></div><div id="time"></div></div>
 <script type="application/octet-stream" id="payload">%%PAYLOAD%%</script>
 <script type="application/json" id="assets">%%ASSETS%%</script>
 <script>
@@ -52,7 +60,7 @@ let PAGES, CSS, ASSETS;
 // The tour, in the product's own order: top nav left to right, then left nav top to bottom.
 // Captions are the script's own lines, used only where the product has the thing the line names.
 // Only LIMIT words can be read on screen at once, caption included. Every other word in the product is drawn as a line.
-const LIMIT=25;
+const LIMIT=30;
 const STOPS=[
  {page:'expert_dashboard', intro:true, cap:''},
  {page:'search-open', search:true, hover:true, cap:''},
@@ -77,11 +85,11 @@ const STOPS=[
  {page:'expert_analytics', left:'Analytics'},
  {page:'expert_referrals', left:'Refer'},
 ];
-let A=[], segs=[], clicks=[], fades=[], T0=0, seekT=null, END=0, px=0, py=0;
+let A=[], segs=[], clicks=[], fades=[], T0=0, T=0, playing=false, END=0, px=0, py=0;
 function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080);$('#fit').style.transform=`scale(${s}) translate(-50%,-50%)`;}
 addEventListener('resize',fit);fit();
 // every animation is kept (persist), so a finished one is never dropped by the browser mid-film
-function an(el,kf,t,d,ease){const a=el.animate(kf,{delay:t*1000,duration:Math.max(d,0.001)*1000,easing:ease||E,fill:'forwards'});a.persist();A.push(a);}
+function an(el,kf,t,d,ease){const a=el.animate(kf,{delay:t*1000,duration:Math.max(d,0.001)*1000,easing:ease||E,fill:'forwards'});a.persist();a.pause();a.endsAt=(t+Math.max(d,0.001))*1000;A.push(a);}
 // a hard cut. Linear on purpose: a stepped 1ms animation can round the wrong way in real playback and never fire.
 function cut(el,t){an(el,[{opacity:1,visibility:'visible'},{opacity:0,visibility:'hidden'}],t,0.001,'linear');}
 function words(el,text,t,gap){el.innerHTML='';const ws=text.split(' ');ws.forEach((w,i)=>{const s=document.createElement('span');s.textContent=w+(i<ws.length-1?' ':'');el.appendChild(s);an(s,[{opacity:0,translate:'0 12px',filter:'blur(6px)'},{opacity:1,translate:'0 0',filter:'blur(0)'}],t+i*(gap||0.09),0.3,OUT);});return t+ws.length*(gap||0.09)+0.3;}
@@ -96,7 +104,29 @@ function ptrAt(T){
   let o=0; for(const f of fades){ if(T>=f.t){const q=Math.min(1,(T-f.t)/0.25); o=f.to===1?q:1-q;} }
   const p=$('#ptr'); p.style.transform=`translate(${x-6}px,${y-4}px) scale(${sc})`; p.style.opacity=o;
 }
-function tick(){ptrAt(seekT!==null?seekT:(performance.now()-T0)/1000); if(seekT===null) requestAnimationFrame(tick);}
+// The player. One clock (T, in seconds) drives every animation and the pointer, so pause, the slider and replay all land on the same frame.
+const mmss=x=>{x=Math.max(0,Math.floor(x+1e-6));return Math.floor(x/60)+':'+String(x%60).padStart(2,'0');};
+function paint(){const p=END?T/END:0; $('#fill').style.width=(p*100)+'%'; $('#knob').style.left=`calc(${p*100}% - 1px)`; $('#time').textContent=mmss(T)+' / '+mmss(END); $('#pp').textContent=playing?'Pause':(T>=END-0.01?'Replay':'Play');}
+function setTime(t,run){T=Math.max(0,Math.min(END,t)); const ms=T*1000;
+  for(const a of A){a.pause(); a.currentTime=ms; if(run&&ms<a.endsAt) a.play();}   // a finished animation is left alone: play() would rewind it
+  T0=performance.now()-ms; ptrAt(T); paint();}
+function tick(){ if(!playing) return; T=(performance.now()-T0)/1000; if(T>=END){playing=false; setTime(END,false); wake(); return;} ptrAt(T); paint(); requestAnimationFrame(tick);}
+function resume(){ if(T>=END-0.01) T=0; playing=true; setTime(T,true); requestAnimationFrame(tick);}
+function pause(){ playing=false; setTime(T,false);}
+function toggle(){ playing?pause():resume(); wake();}
+// the player shows when the mouse moves or the film is paused. While the film plays untouched it goes away, and so does the real cursor, so only the film's pointer is on screen.
+let hideT=0, dragging=false;
+function wake(){ $('#bar').classList.add('on'); document.documentElement.style.cursor=''; clearTimeout(hideT); if(playing) hideT=setTimeout(()=>{ if(playing&&!dragging){$('#bar').classList.remove('on'); document.documentElement.style.cursor='none';} },2500);}
+addEventListener('mousemove',wake);
+$('#fit').addEventListener('click',toggle); $('#pp').addEventListener('click',e=>{toggle(); e.currentTarget.blur();});
+{ const tr=$('#track'); let was=false; const at=e=>{const r=tr.getBoundingClientRect(); setTime(END*Math.max(0,Math.min(1,(e.clientX-r.left)/r.width)),false);};
+  tr.addEventListener('pointerdown',e=>{tr.setPointerCapture(e.pointerId); dragging=true; was=playing; playing=false; at(e); wake();});
+  tr.addEventListener('pointermove',e=>{ if(dragging) at(e); });
+  const up=()=>{ if(!dragging) return; dragging=false; if(was&&T<END-0.01) resume(); wake(); }; tr.addEventListener('pointerup',up); tr.addEventListener('pointercancel',up); }
+addEventListener('keydown',e=>{ if(e.metaKey||e.ctrlKey||e.altKey) return;
+  if(e.code==='Space'||e.key==='k'){e.preventDefault(); toggle();}
+  else if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault(); const step=(e.shiftKey?0.1:1)*(e.key==='ArrowLeft'?-1:1); const run=playing&&T+step<END; if(!run) playing=false; setTime(T+step,run); if(run) requestAnimationFrame(()=>{}); wake();} });
+
 
 // find the real, visible element for a nav item inside a captured screen
 function shown(doc,e){const r=e.getBoundingClientRect(); if(!r.width||!r.height) return false; const h=doc.elementFromPoint(r.x+r.width/2,r.y+r.height/2); return !!h&&(e===h||e.contains(h));}
@@ -126,6 +156,9 @@ function light(st,d){
   // lists (an open menu, an opened nav group): item by item from the top, for as long as they fit
   const items=[]; for(const s of [...sub,...(st.menu?d.querySelectorAll(`.le-t[data-menu="${st.menu}"]`):[])]){const key=s.closest('a,button,li')||s.parentElement; let it=items.find(i=>i.key===key); if(!it){it={key,spans:[]};items.push(it);} it.spans.push(s);}
   for(const it of items){const w=sum(it.spans); if(n+w>LIMIT) break; on(it.spans); n+=w;}
+  // then the screen's own labels, the ones that say what it is for, most important first
+  const labels={}; for(const s of d.querySelectorAll('.le-t[data-keep]')) (labels[s.getAttribute('data-keep')]=labels[s.getAttribute('data-keep')]||[]).push(s);
+  for(const k of Object.keys(labels).sort((x,y)=>x-y)){const w=sum(labels[k]); if(n+w>LIMIT) break; on(labels[k]); n+=w;}
   // a cut-off label keeps its three dots only when it is shown as words
   for(const s of d.querySelectorAll('.le-t[data-on]')){let a=s.parentElement; for(let k=0;k<4&&a&&a!==d.body;k++,a=a.parentElement){const cs=d.defaultView.getComputedStyle(a); if(cs.textOverflow==='ellipsis'||(cs.webkitLineClamp&&cs.webkitLineClamp!=='none')){a.setAttribute('data-fill','');break;}}}
   // in the nav being toured, the labels not in focus go quiet
@@ -159,7 +192,7 @@ async function mount(){
 }
 
 function build(){
-  A.forEach(a=>a.cancel());A=[];segs=[];clicks=[];fades=[];$('#caps').innerHTML='';$('#replay').style.opacity=0;
+  A.forEach(a=>a.cancel());A=[];segs=[];clicks=[];fades=[];$('#caps').innerHTML='';
   an($('#water'),[{scale:1.02,translate:'0 0'},{scale:1.1,translate:'-24px -10px'}],0,100,'ease-in-out');
   // logo: the mark draws, then the wordmark. It leaves on a hard cut.
   an($('#intro'),[{clipPath:'inset(0 78% 100% 0)',translate:'204px 0'},{clipPath:'inset(0 78% 0% 0)',translate:'204px 0'}],0.2,0.55);
@@ -198,9 +231,9 @@ function build(){
   an($('#lock'),[{opacity:0},{opacity:1}],e+0.2,0.3);
   END=e+2.6;
 }
-function play(){build();T0=performance.now();seekT=null;requestAnimationFrame(tick);setTimeout(()=>{$('#replay').style.opacity=1;},END*1000);}
-$('#replay').onclick=play;
-window.__seek=T=>{seekT=T;A.forEach(a=>{a.pause();a.currentTime=T*1000;});ptrAt(T);};
+function play(){build();T=0;resume();}
+window.__seek=t=>{playing=false;setTime(t,false);};
+window.__state=()=>({t:T,playing,end:END,bar:$('#bar').classList.contains('on'),label:$('#pp').textContent,time:$('#time').textContent});
 window.__end=()=>END; window.__times=()=>STOPS.map(s=>[s.page+(s.top?':'+s.top:s.left?':'+s.left:''),s.at||0]); window.__words=()=>STOPS.map(wordsAt); window.__limit=LIMIT; window.__ready=false;
 Promise.all([document.fonts.ready,mount()]).then(()=>setTimeout(()=>{play();window.__ready=true;},400));
 </script>
