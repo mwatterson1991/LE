@@ -16,14 +16,14 @@ async function fromLE(base: string, path: string): Promise<string> {
 }
 
 async function sources(base: string) {
-	const [rules, brief, deck] = await Promise.all([fromLE(base, "leonardo/RULES.md"), fromLE(base, "BRAND-BRIEF.md"), fromLE(base, "SALES-DECK.md")]);
-	return { rules, brief, deck };
+	const [rules, brief, deck, video] = await Promise.all([fromLE(base, "leonardo/RULES.md"), fromLE(base, "BRAND-BRIEF.md"), fromLE(base, "SALES-DECK.md"), fromLE(base, "leonardo/VIDEO.md")]);
+	return { rules, brief, deck, video };
 }
 
 // A short fingerprint of the rules. It changes whenever a rules file in LE changes.
 export async function version(base: string) {
 	const s = await sources(base);
-	const hash = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s.rules + "\n" + s.brief + "\n" + s.deck));
+	const hash = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s.rules + "\n" + s.brief + "\n" + s.deck + "\n" + s.video));
 	return [...new Uint8Array(hash).slice(0, 4)].map((b) => b.toString(16).padStart(2, "0")).join("");
 }
 
@@ -57,7 +57,7 @@ ${checkins}
 - These addresses belong to one person. Do not show them, share them or put them in anything you make.
 
 ## 2. Rules
-Read \`rules.md\` in this skill and follow it exactly. \`brand-brief.md\` has the palette, type and lockups. For a deck, also read \`sales-deck.md\`. Where they disagree, \`rules.md\` wins. Do not take colours, fonts or logos from any older Leonardo skill.
+Read \`rules.md\` in this skill and follow it exactly. \`brand-brief.md\` has the palette, type and lockups. For a deck, also read \`sales-deck.md\`. For a video, read \`video.md\` first and ask its questions before making anything. Where they disagree, \`rules.md\` wins. Do not take colours, fonts or logos from any older Leonardo skill.
 
 ## 3. Assets
 \`assets.tsv\` lists every approved asset in LE: group, title, tags, file. Search it for what you need; the full address of an asset is ${base} followed by its file. Never invent an asset or an address.
@@ -70,6 +70,7 @@ Logo: ${base}assets/brand/logo.svg, logo-white.svg, mark.svg, mark-white.svg.
 		{ name: "leonardo/rules.md", text: s.rules },
 		{ name: "leonardo/brand-brief.md", text: s.brief },
 		{ name: "leonardo/sales-deck.md", text: s.deck },
+		{ name: "leonardo/video.md", text: s.video },
 		{ name: "leonardo/assets.tsv", text: assets },
 	]);
 }

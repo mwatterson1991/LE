@@ -9,7 +9,7 @@ The piece that makes Leonardo yours: a Leland sign-in, a personal `/leonardo` sk
 Files
 - `src/index.ts` the three addresses above
 - `src/auth.ts` Google sign-in. Only verified accounts on HOSTED_DOMAIN get in
-- `src/skill.ts` builds each person's skill file from LE: `leonardo/RULES.md`, `BRAND-BRIEF.md`, `SALES-DECK.md` and the asset list
+- `src/skill.ts` builds each person's skill file from LE: `leonardo/RULES.md`, `leonardo/VIDEO.md`, `BRAND-BRIEF.md`, `SALES-DECK.md` and the asset list
 - `src/log.ts` the people list and the run log
 - `src/pages.ts` the download page and the count page
 - `wrangler.jsonc` settings
