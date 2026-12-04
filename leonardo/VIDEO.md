@@ -15,9 +15,9 @@ Ask these in one message. Skip any the person has already answered. Do not start
 Then play the plan back in a few lines (the story, the points in order, the ending) and wait for a yes before building.
 
 ## Story
-1. One takeaway, three points, a little information at a time.
+1. One takeaway, three to five points, a little information at a time.
 2. Words come from the source the person gave.
-3. 30 to 45 seconds. Up to 60 only when the story needs proof. (new)
+3. A launch film runs 30 to 45 seconds. A tour or walkthrough runs as long as the person asked for.
 
 ## Frame
 4. White field for launch films. The motion-blue water for tours. Never beige, never a primary brand colour as the background.
