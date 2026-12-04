@@ -14,6 +14,7 @@ D. If the product cannot be opened, ask for screenshots or a screen recording of
 E. Real people's names, messages, earnings and other private details never appear in a film. Record from a demo account. If only a real account is available, blur the content of every private screen. Never save captured screens anywhere shared.
 E1. Blur alone is not enough: the words stay in the file. Before saving a private screen, scramble every word and drop every picture, then blur.
 E2. Clear anything the account owner typed into a field.
+E3. Cut everything below what the film can show. Then check that no name from a private screen is left anywhere in the file, and stop if one is.
 F. Inside the product, keep the product's own fonts, colours, icons and spacing. Leonardo's rules govern everything around it: the field, titles and captions.
 G. Copy each screen's styles whole, per screen. Never merge, shorten or tidy a style file: one lost bracket breaks the fonts and layout of everything after it.
 H. Everything the film shows is inside the file: styles, pictures and the product's own font files. Nothing loads from an outside address.

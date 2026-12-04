@@ -36,8 +36,9 @@ JS=r'''
   const hasLeft=info.left.length>3; let m=document.elementFromPoint(hasLeft?700:640,360);
   while(m&&m.parentElement&&m.parentElement!==document.body){const pr=R(m.parentElement); if(pr.y<60||(hasLeft&&pr.x<200)) break; m=m.parentElement;}
   if(m){m.setAttribute('data-le','main');const r=R(m);info.main=[Math.round(r.x),Math.round(r.y),Math.round(r.width)];}
-  let cut=0; const walk=el=>{for(const c of [...el.children]){const r=R(c); if(r.height>0&&r.top>1150){c.remove();cut++;} else walk(c);}}; walk(document.body);
-  if(priv&&m){ // nothing private is kept: every word becomes random letters, every picture is dropped
+  let cut=0; const walk=el=>{for(const c of [...el.children]){const r=R(c); if(r.height>0&&r.top>700){c.remove();cut++;} else walk(c);}}; walk(document.body);
+  if(priv&&m){ info.names=[...new Set([...m.querySelectorAll('img[alt],[aria-label]')].map(e=>(e.getAttribute('alt')||e.getAttribute('aria-label')||'').replace(/^(Message|View|Open) /,'').replace(/'s profile$/,'').trim()).filter(t=>/^[A-Z][a-z]+ [A-Z]/.test(t)&&t.length<40))];
+    // nothing private is kept: every word becomes random letters, every picture is dropped
     const L='etaoinshrdlucmfwyp'; const rnd=()=>L[Math.floor(Math.random()*L.length)];
     const tw=document.createTreeWalker(m,NodeFilter.SHOW_TEXT); const nodes=[]; while(tw.nextNode()) nodes.push(tw.currentNode);
     for(const n of nodes) n.nodeValue=n.nodeValue.replace(/[A-Za-z]/g,c=>c===c.toUpperCase()?rnd().toUpperCase():rnd()).replace(/[0-9]/g,()=>String(Math.floor(Math.random()*10)));
@@ -52,6 +53,7 @@ JS=r'''
   const fonts={}; const tw2=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT); let n; while(n=tw2.nextNode()){ if(!n.nodeValue.trim()||!n.parentElement) continue; const r=R(n.parentElement); if(!r.width||r.top>900) continue; const cs=getComputedStyle(n.parentElement); const k=cs.fontFamily.split(',')[0].replace(/"/g,'')+' '+cs.fontWeight; fonts[k]=(fonts[k]||0)+1; }
   info.fonts=fonts; info.loaded=[...document.fonts].filter(f=>f.status==='loaded').map(f=>f.family.replace(/"/g,'')+' '+f.weight);
   info.broken=[...document.images].filter(i=>hit(i)&&(!i.complete||!i.naturalWidth)&&!/^data:image\/gif/.test(i.src)).length;
+  const me=[...document.images].find(i=>R(i).y<72&&R(i).x>innerWidth-140&&R(i).width>0); info.owner=me?(me.getAttribute('alt')||''):'';
   info.cut=cut; info.h=[...document.documentElement.attributes].map(a=>[a.name,a.value]); info.b=[...document.body.attributes].map(a=>[a.name,a.value]);
   info.body=document.body.innerHTML; return info;
 }'''
@@ -76,6 +78,11 @@ with sync_playwright() as p:
         report[n]={k:info[k] for k in info if k not in('h','b')}
         print(n,len(body)//1024,'KB | top',len(info['top']),info['top'],'| left',len(info['left']),'| search',info.get('search'),'| main',info.get('main'),'| broken imgs',info['broken'],'| scrubbed',info.get('scrubbed','-'),'| fields cleared',info.get('cleared','-'))
     br.close()
+names=sorted(set(sum([r.get('names',[]) for r in report.values()],[])))
+owners={r.get('owner','') for r in report.values()}
+leaks=[(n,k) for n in names if n not in owners for k,v in out.items() if n in v['body']]
+print('names seen on private screens:',len(names),'| still present somewhere in the film:',leaks if leaks else 'none')
+assert not leaks, 'private names left in the film'
 json.dump(out,open('pages.json','w')); json.dump(report,open('report.json','w'))
 allf={}; 
 for r in report.values():
