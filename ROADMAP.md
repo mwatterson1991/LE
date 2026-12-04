@@ -130,3 +130,4 @@ Still open
 - Photo ids and file names keep the old stock-library words (the paths were kept on purpose; decks reference the ids). Rename files and ids together when there is time.
 - brand/chat-guidelines.html names tree green #79A360 for the chat input; BRAND-BRIEF.md says no green in marketing assets. Both are shown as written.
 - Macan-*-Q.woff2 uses Arimo's question mark (OFL). If Helvetica Neue's exact glyph is wanted in the font file, it needs a licensed source.
+- GIFs remade (all 25): built from library photos, expert headshots, logos and the flat illustrations, moved with GSAP. One page makes them all: assets/gifs/src/gif.html?g=<name>, scenes in scenes.js, build.py films them.

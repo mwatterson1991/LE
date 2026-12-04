@@ -250,7 +250,7 @@ function showPreview(id){
   const useIn=(tid,key,label)=>`<button class="btn black" onclick="closePreview(true);startImage('${tid}');setField('${key}','${a.id}')">${label}</button>`;
   const down=(src,label,black)=>`<a class="btn ${black?'black':''}" href="${src}" download>${label||'Download'}</a>`;
   let actions;
-  if(a.type==='gif')actions=down(a.src,'Download GIF',1)+down(a.mp4,'Download MP4')+`<a class="btn" href="${base()}assets/gifs/src/${a.src.split('/').pop().replace('.gif','.html')}" target="_blank">Open the source</a>`;
+  if(a.type==='gif')actions=down(a.src,'Download GIF',1)+down(a.mp4,'Download MP4')+`<a class="btn" href="${base()}assets/gifs/src/gif.html?g=${a.src.split('/').pop().replace('.gif','')}" target="_blank">Open the source</a>`;
   else if(a.type==='pack')actions=down(a.src,'Download the pack',1)+(a.files||[]).map(f=>down(f,f.split('/').pop())).join('');
   else if(a.type==='icon')actions=`<button class="btn black" onclick="copySvg('${a.src}')">Copy SVG</button>`+down(a.src);
   else if(a.group==='org')actions=down(a.src,'Download color',1)+(a.mono?`<div class="two">${down(a.mono.black,'Black')}${down(a.mono.white,'White')}</div>`:'');
