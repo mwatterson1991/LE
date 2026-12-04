@@ -83,3 +83,10 @@ These are Michael's rules, in his words where possible. Follow them exactly. Whe
 56. A loop ends on the frame it started on.
 57. Nothing flashes more than 3 times a second.
 58. 30 frames a second or more. 1080p or more.
+
+## Cleaning (how these rules grow)
+When the person pastes a screenshot of Leland work and asks what is off:
+59. Name each thing that breaks a rule above, with the rule's number.
+60. For anything that looks off and no rule covers, draft one new rule in the same style: one line, with a number in it where a number fits.
+61. Show the drafted rules. Add only the ones the person approves, with the date, to this file in LE.
+62. If a new rule would contradict an existing one, say so and ask which one stays.

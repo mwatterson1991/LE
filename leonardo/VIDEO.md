@@ -5,10 +5,12 @@ Draft for Michael to cut. Built from his feedback on the Jobs, self-paced course
 ## The real product, always
 A walkthrough is made from the real product. This comes before everything else.
 A. Never draw, approximate or simplify the interface from a description. No grey bars standing in for content.
-B. Before planning the film, open the real product in the person's browser and visit every screen in the story. Take the names, the order and the wording from what is on screen.
+B. Before planning the film, open the real product in the person's browser and copy the page code and styles of every screen in the story (leonardo/walkthrough/capture.js). Build the film from that code. Never from screenshots: they come out soft.
+B2. Take the names, the order and the wording from what is on screen. Tour in the product's own order: top nav left to right, then left nav top to bottom.
+B3. The interface is small on a video frame. Move the camera in on the part being shown, to about 1.5 times, so its labels can be read.
 C. If a spec or script disagrees with the product, the product wins. Tell the person what differs before building.
 D. If the product cannot be opened, ask for screenshots or a screen recording of each screen. With neither, stop and say so.
-E. Real people's names, messages, earnings and other private details never appear in a film. Record from a demo account, or swap them for stand-in people from LE.
+E. Real people's names, messages, earnings and other private details never appear in a film. Record from a demo account. If only a real account is available, blur the content of every private screen. Never save captured screens anywhere shared.
 F. Inside the product, keep the product's own fonts, colours, icons and spacing. Leonardo's rules govern everything around it: the field, titles and captions.
 
 ## Before making anything, ask
