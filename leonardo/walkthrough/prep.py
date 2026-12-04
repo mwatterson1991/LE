@@ -11,6 +11,8 @@ MAP=json.load(open(S+'map.json'))
 WORDY=json.load(open('wordy.json')) if os.path.exists('wordy.json') else {}
 # the few labels on each screen that say what the screen is for, in order of importance. Picked by the maker, screen by screen.
 KEEP=json.load(open('keep.json')) if os.path.exists('keep.json') else {}
+# empty areas to fill with plain shapes (rows of a circle, two lines and a small box), or a real row to repeat. Listed by the maker.
+FILL=json.load(open('fill.json')) if os.path.exists('fill.json') else {}
 PRIVATE={'expert_inbox','notifications','expert_opportunities','expert_earnings','expert_reviews','expert_discount-codes','expert_analytics','expert_referrals'}
 def sha(u): return hashlib.sha1(u.encode()).hexdigest()
 EXT=json.load(open('exts.json'))
@@ -30,7 +32,7 @@ def html_local(h):
         l=local(m.group(2)); return m.group(1)+(l or m.group(2))
     return re.sub(r'(url\((?:&quot;|["\'])?)(https?://[^)"\'&]+(?:&amp;[^)"\'&]+)*)',bg,h)
 JS=r'''
-([priv,name,wordy,open,keepList]) => {
+([priv,name,wordy,open,keepList,fills]) => {
   const R=e=>e.getBoundingClientRect(); const BLANK='data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
   const hit=e=>{const r=R(e); if(!r.width||!r.height) return false; const h=document.elementFromPoint(Math.min(innerWidth-1,r.x+r.width/2),r.y+r.height/2); return h&&(e===h||e.contains(h)||h.contains(e));};
   const info={top:[],left:[]};
@@ -55,6 +57,22 @@ JS=r'''
             const tall=[p,...p.querySelectorAll('*')].filter(e=>getComputedStyle(e).position==='static'&&Math.abs(R(e).height-(72+gap))<1.5);
             if(tall.length){ for(const e of tall.reverse()){e.style.height='72px';e.style.minHeight='0';} fixed=true; } p=p.previousElementSibling; } } }
       info.gap=[gap,Math.round(R(page).top)]; } }
+  // 2b. an empty area gets plain shapes in the pattern a full list has: a circle, two lines, a short line and a small box per row.
+  //     Shapes only. No made-up words, names or numbers. A list that has one real row repeats that row instead.
+  info.fills=0;
+  { const se=document.querySelector('[class*="border-leland-gray-stroke"]'); const stroke=se?getComputedStyle(se).borderTopColor:'#e5e5e5';
+    const A=[168,132,188,150], B=[104,148,92,124], C=[72,56,88,64];
+    const bar=w=>`<i style="display:block;height:6px;width:${w}px;max-width:100%;background:rgba(34,34,34,.24)"></i>`;
+    const row=(k,last)=>`<div style="display:flex;align-items:center;gap:16px;padding:18px 0;${last?'':'border-bottom:1px solid '+stroke}"><span style="width:40px;height:40px;border-radius:50%;background:#e3e3e6;flex:none"></span><span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:10px">${bar(A[k%4])}${bar(B[k%4])}</span><span style="margin-right:56px">${bar(C[k%4])}</span><span style="width:84px;height:32px;border-radius:8px;border:1px solid ${stroke};flex:none"></span></div>`;
+    for(const f of fills){
+      if(f.repeat){ const src=document.querySelector(f.repeat); if(!src) continue; let after=src;
+        for(let k=0;k<f.times;k++){ const c=src.cloneNode(true); const tw=document.createTreeWalker(c,NodeFilter.SHOW_TEXT); let n,i=0;
+          while(n=tw.nextNode()){ const t=n.nodeValue.trim(); if(t.length>3){ const L=Math.max(3,Math.round(t.length*[0.72,1.18,0.86,1.3][(i+k)%4])); n.nodeValue=(t+' '+t).slice(0,L); } i++; }
+          after.after(c); after=c; info.fills++; } continue; }
+      const tw=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT); let n,el=null; while(n=tw.nextNode()){ if(n.nodeValue.trim().startsWith(f.find)&&R(n.parentElement).width>0){el=n.parentElement;break;} }
+      if(!el) continue; for(let k=0;k<(f.up||0);k++) el=el.parentElement;
+      const box=document.createElement('div'); box.setAttribute('data-le-fill',''); if(f.box) box.style.cssText=`border:1px solid ${stroke};border-radius:12px;padding:2px 24px;background:#fff`;
+      box.innerHTML=Array.from({length:f.rows},(_,k)=>row(k,k===f.rows-1)).join(''); el.replaceWith(box); info.fills++; } }
   // 3. nothing far below the fold is kept
   let cut=0; const walk=el=>{for(const c of [...el.children]){const r=R(c); if(r.height>0&&r.top>700){c.remove();cut++;} else walk(c);}}; walk(document.body);
   // 4. the page's own heading, when it is short enough to read at a glance
@@ -131,12 +149,12 @@ with sync_playwright() as p:
         h=html_local(raw).replace('<head>','<head><meta charset="utf-8"><style>'+css.replace('</','<\\/')+'</style>',1)
         open(S+n+'.view.html','w').write('<!doctype html>'+h)
         pg.goto('file://'+S+n+'.view.html',wait_until='load'); pg.wait_for_timeout(900)
-        info=pg.evaluate(JS, [n in PRIVATE, n, WORDY.get(n,[]), sorted(OPEN), KEEP.get(n,[])])
+        info=pg.evaluate(JS, [n in PRIVATE, n, WORDY.get(n,[]), sorted(OPEN), KEEP.get(n,[]), FILL.get(n,[])])
         body=re.sub(r'file:///home/claude/snap/assets/([0-9a-f]{40})\.[a-z0-9]+',r'le-asset:\1',info.pop('body'))
         if n not in PRIVATE: OPEN|=set(re.findall(r'<img[^>]*le-asset:([0-9a-f]{40})',body))
         out[n]={'h':info['h'],'b':info['b'],'body':body,'css':cssid}
         report[n]={k:info[k] for k in info if k not in('h','b')}
-        print(n.ljust(40),len(body)//1024,'KB | top',len(info['top']),'left',len(info['left']),'| bar removed',info['bar'],info.get('gap',''),'| heading',repr(info.get('head')),'| text',info['wrapped'],'kept',info['kept'],'| labels kept',info.get('labels',0),'of',len(KEEP.get(n,[])),'| fields',info['fields'],'| plain shapes',info['plain'],'| broken',info['broken'])
+        print(n.ljust(40),len(body)//1024,'KB | top',len(info['top']),'left',len(info['left']),'| bar removed',info['bar'],info.get('gap',''),'| heading',repr(info.get('head')),'| text',info['wrapped'],'kept',info['kept'],'| labels kept',info.get('labels',0),'of',len(KEEP.get(n,[])),'| areas filled',info['fills'],'| fields',info['fields'],'| plain shapes',info['plain'],'| broken',info['broken'])
     br.close()
 names=sorted(set(sum([r.get('names',[]) for r in report.values()],[])))
 owners={r.get('owner','') for r in report.values()}

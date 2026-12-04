@@ -1,6 +1,6 @@
 # Leonardo video rules
 
-Draft for Michael to cut. The general rules are 1 to 60 in RULES.md. These carry on from 61, numbered straight through. Built from his feedback on the Jobs, self-paced courses, AI assessment and platform tour films, his Slack brief to Ella and Katie (Dec 2026), and the timings measured off his launch films (data/motion-ref.json). Lines marked (new) or (proposed) are Claude's additions, not his words.
+Draft for Michael to cut. The general rules are 1 to 60 in RULES.md. These carry on from 61. A rule keeps its number for good: a new rule takes the next free number, wherever it sits. Built from his feedback on the Jobs, self-paced courses, AI assessment and platform tour films, his Slack brief to Ella and Katie (Dec 2026), and the timings measured off his launch films (data/motion-ref.json). Lines marked (new) or (proposed) are Claude's additions, not his words.
 
 ## Before making a video
 61. Ask these in one message before making anything. Skip any the person has already answered. Do not start until the story and the main points are clear.
@@ -15,7 +15,7 @@ Draft for Michael to cut. The general rules are 1 to 60 in RULES.md. These carry
 
 ## The real product, always
 A walkthrough is made from the real product. This comes before everything else.
-63. Never draw or approximate the interface from a description. The film is built from the real screens. Words on those screens may become lines (see "Words on screen"), but the screen itself is always the real one.
+63. Never draw or approximate the interface from a description. The film is built from the real screens. Words on those screens may become lines (see "Words on screen"), and an empty area may be filled with plain shapes (rules 144 to 147), but the screen itself is always the real one.
 64. Before planning the film, open the real product in the person's browser and copy the page code and styles of every screen in the story (leonardo/walkthrough/capture.js). Build the film from that code. Never from screenshots: they come out soft.
 65. Capture at 1280 wide. That is the width that fills the frame, so the camera never moves sideways and no word is cut by an edge.
 66. Take the names, the order and the wording from what is on screen. Tour in the product's own order: top nav left to right, then left nav top to bottom.
@@ -25,7 +25,7 @@ A walkthrough is made from the real product. This comes before everything else.
 70. Inside the product, keep the product's own fonts, colours, icons and spacing. Leonardo's rules govern everything around it: the field, titles and captions.
 71. Copy each screen's styles whole, per screen. Never merge, shorten or tidy a style file: one lost bracket breaks the fonts and layout of everything after it.
 72. Everything the film shows is inside the file: styles, pictures and the product's own font files. Nothing loads from an outside address.
-73. Record from an account that has things in it: sessions, earnings, reviews, messages. An empty account makes empty screens, and no rule can fix that. (new, Dec 4)
+73. Record from an account that has things in it: sessions, earnings, reviews, messages. Where a screen is still empty, fill it with shapes (rule 144). (new, Dec 4)
 
 ## Private details
 74. Real people's names, messages, earnings and other private details never appear in a film. Record from a demo account. If only a real account is available, private words become lines. Never save captured screens anywhere shared.
@@ -123,3 +123,9 @@ A person can only take in so much at a time. A real screen holds hundreds of wor
 141. Play it start to finish in real time with the network off, and look at a frame from every second. Jumping to single frames hides timing faults.
 142. Count before sending: pictures that failed to load 0, requests to outside addresses 0, fonts loaded are the product's own, words on screen at or under the limit on every stop (leonardo/walkthrough/check.py prints all four).
 143. A hard cut is a 1 millisecond straight fade, never a stepped one: a stepped cut can fail to fire in real playback. Every animation is kept for the whole film so a finished one is never dropped.
+
+## Empty screens (Michael, Dec 4)
+144. Where a screen is empty, fill the empty area with plain shapes in the pattern a full page has. The result sits in between an empty page and a fully filled one.
+145. The shapes: a circle for a person, lines for words, a small box for a button. A list row is a circle, two lines, one short line and a box. Three or four rows, never a full page. No made-up words, names or numbers. (new)
+146. If a list has one real row, repeat that row instead of drawing a new one. (new)
+147. Shapes go only where the real screen is empty. Never over real content, and never as a chart or panel the product does not have. (new)
