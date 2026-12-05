@@ -1,4 +1,4 @@
-# Leonardo 3.0 rules
+# Leonardo 3 rules
 
 These are Michael's rules, in his words where possible. Follow them exactly. Rules are numbered straight through: 1 to 60 here, and the video rules carry on from 61 in VIDEO.md. Where the brand brief disagrees with a rule here, the rule here wins. Do not take colours, fonts or logos from older Leonardo skill files: they carry the dead green (#15B078), Calibre and the compass logo.
 

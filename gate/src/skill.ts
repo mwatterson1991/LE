@@ -45,7 +45,7 @@ export async function build(env: Env, origin: string, token: string): Promise<Ui
 name: leonardo
 description: Leonardo makes Leland-branded visuals — pages, decks, posts, images, videos, case studies. Use whenever someone types /leonardo, asks to "lelandify" something, wants it on brand, or shares a rough prototype to polish.
 ---
-# Leonardo 3.0
+# Leonardo 3
 
 ## 1. Check in
 Before anything else, fetch the one address below that matches what is being made (use the web fetch tool; the address must be used exactly as written). Do this once per request.
