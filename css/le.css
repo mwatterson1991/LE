@@ -344,3 +344,13 @@ h2+.rules,.lead+.rules{margin-top:0}
 
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media(max-width:1000px){.side{display:none}.logo{width:auto;padding:0 0 0 20px}.search{margin-left:16px;flex:1;width:auto!important;margin-right:20px}:root{--gut:20px}.egrid{grid-template-columns:1fr}.picks{flex-wrap:wrap;gap:40px}.types,.pgrid,.grid,.grid.three,.grid.video{grid-template-columns:1fr 1fr}.posts{columns:1}.pv .box{grid-template-columns:1fr}.drawer{left:0}.opts,.macts{width:100%}.mtime{grid-template-columns:1fr}.doc .sw,.lockups,.typebox{grid-template-columns:1fr 1fr}.illrow{grid-template-columns:repeat(4,1fr)}.line.tagline{font-size:30px}}
+
+/* ---------- usage (only on the signed-in Cloudflare copy, only for admins) ---------- */
+.urange{display:flex;gap:18px;font-family:var(--helv);font-size:14px}
+.urange button{color:var(--g2)}.urange button.on{color:var(--ink)}
+.utbl{border-collapse:collapse;width:100%;font-size:15px;margin:0 0 56px}
+.utbl th{text-align:left;font-weight:500;color:var(--g2);padding:8px 16px 8px 0;white-space:nowrap}
+.utbl td{border-top:1px solid var(--line);padding:10px 16px 10px 0}
+.utbl .n{font-family:var(--helv);text-align:right;font-variant-numeric:tabular-nums}
+.utbl td.g{color:var(--g2)}
+#usage h2{font-size:22px;font-weight:500;letter-spacing:-.02em;margin:0 0 14px}
