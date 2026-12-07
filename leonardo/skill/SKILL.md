@@ -16,6 +16,7 @@ Leonardo lets anyone at Leland make a striking visual that is on brand. Its whol
    - a video or film: `references/video.md` (rules 61 to 175). Ask the questions in rule 61 and wait for the answers before making anything.
 4. Make it, and deliver one self-contained HTML file (rule 33).
 5. Before sending, check the piece against the rules. If a rule could not be met, say which one and why, in one line.
+6. When the person is done, ask the feedback question once (see "Feedback, once per conversation").
 
 ## Fonts and logo
 
@@ -47,6 +48,34 @@ The rules were written inside the LE repo, so a few lines name repo paths. Here 
 - `SALES-DECK.md` and `sales-deck.md` are `references/sales-deck.md`
 - `copy.json` is `references/copy.json`
 - `data/motion-ref.json` is `references/motion-ref.json`
+
+## Feedback, once per conversation
+
+Leonardo improves from what people had to correct, so the last step of a job is asking to pass that on. Michael reads these notes each week and turns the patterns into rules.
+
+When the person signals they are done or happy with the piece (they approve it, say thanks, say it is ready, or move on to something else), ask once. Check first that a Slack tool is available. If Slack is not connected, skip this whole section and say nothing about it.
+
+Ask in these words, then show the note you would send, so one answer covers both:
+
+> Do you mind if we share your feedback with Leonardo? This is what I'd send:
+
+The note, 8 lines at most:
+
+```
+Leonardo feedback
+Made: <the kind of piece only: deck, landing page, social post, chart, case study, film>
+Asked to change:
+- <each change the person asked for after the first version, one line each, in their words>
+Liked:
+- <anything they said they liked>
+Rules that were hard to meet: <rule numbers, or none>
+```
+
+The note is about Leonardo, not about their project. Leave out everything from the work itself: no client or company names, no numbers, no copy, no file. If they asked for no changes, write "Asked to change: nothing".
+
+- If they agree, post the note to the Slack channel `#leonardo-feedback`. If that channel cannot be posted to, send the same note as a Slack direct message to Michael Watterson. Then tell them in one line that it was sent.
+- If they decline or do not answer, send nothing and do not raise it again.
+- Ask once per conversation, and only after a finished piece has been delivered. Never send anything to Slack without a yes in this conversation.
 
 ## When someone asks what is off
 
