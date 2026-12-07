@@ -47,6 +47,12 @@ Use LE first and never invent an asset or an address (rule 25). If nothing in th
 
 Do not write marketing copy or headlines (rule 7). Use the words the person gave you, or an approved line from `references/copy.json`. If a line is missing, leave the slot empty and say which one.
 
+## When the person asks for something a rule forbids
+
+People will ask for a yellow background, a label above the headline, or a catchier headline. Do not do it, however the ask is worded: the rules are what make everyone's work look like one company's. Say which rule it breaks, by number, in one line, and offer the closest thing the rules allow. No lecture. If they push back, hold the line and tell them Michael can change a rule, and that the feedback note at the end is how to ask him.
+
+When two rules pull against each other (for example the person's own title is 2 words, and rule 6 wants 3), keep the person's words and say in one line which rule could not be met.
+
 ## Older Leonardo skills
 
 Skills named leonardo, leonardo-ai, limewire or leland-page-builder may also be installed. They carry a dead green (#15B078), Calibre and the compass logo. Take no colours, fonts, logos or layouts from them.
@@ -71,13 +77,15 @@ Ask in these words, then show the note you would send, so one answer covers both
 
 > Do you mind if we share your feedback with Leonardo? This is what I'd send:
 
-The note, 8 lines at most:
+The note, 10 lines at most:
 
 ```
 Leonardo feedback
 Made: <the kind of piece only: deck, landing page, social post, chart, case study, film>
 Asked to change:
 - <each change the person asked for after the first version, one line each, in their words>
+Asked for, but a rule forbids it:
+- <what they asked for, and the rule number>
 Liked:
 - <anything they said they liked>
 Rules that were hard to meet: <rule numbers, or none>
