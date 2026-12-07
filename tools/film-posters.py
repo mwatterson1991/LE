@@ -1,43 +1,37 @@
 #!/usr/bin/env python3
-"""Film thumbnails: the film's name in Season on a brand photograph, one photograph per film. Usage: python3 tools/film-posters.py
-Writes assets/films/posters/<id>.jpg (1920x1080) and points each film's poster at it in data/manifest.json."""
-import json, os, subprocess, socket, sys, time
-from playwright.sync_api import sync_playwright
+"""Film thumbnails: one hand-picked frame from each film. Usage: python3 tools/film-posters.py
+Writes assets/films/posters/<id>.jpg (1920x1080) and sets each film's poster and `at` (the frame's time, where the hover preview starts) in data/manifest.json.
+A film that is not 16:9 is cropped to 16:9 around FOCUS (0 = top of the frame, 1 = bottom); the hover preview is cropped the same way."""
+import json, os, subprocess
+from PIL import Image
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..')); P = f'{ROOT}/data/manifest.json'
-# name on the card (the film's own name, without "film"/"video"), and the photograph behind it
-POSTERS = {
- 'film-leland-ai-assessment': ('AI assessment', 'assets/img/godrays-07.jpg'),
- 'film-leland-jobs-film-v31': ('Jobs', 'assets/img/traveler.jpg'),
- 'film-leland-clips-launch-film-v8': ('Clips', 'assets/brand/nature-clay.jpg'),
- 'film-onconversation': ('One conversation', 'assets/brand/nature-water.jpg'),
- 'film-get-there-with-the-people-whove-been-there': ('Get there', 'assets/img/crosswalk.jpg'),
- 'film-community-outcomes-v4-preview': ('Community outcomes', 'assets/brand/nature-wheat.jpg'),
- 'v-your-next-move': ('Your next move', 'assets/img/sky-2.jpg'),
- 'v-wherever': ('Wherever you’re going', 'assets/brand/board-1.webp'),
- 'v-ai-tour': ('Level up with AI', 'assets/img/godrays-03.jpg'),
- 'video-learn': ('Learn', 'assets/brand/nature-trees.jpg'),
- 'video-momentum': ('Momentum', 'assets/img/streaks.jpg'),
- 'video-people': ('People', 'assets/brand/nature-flowers.jpg'),
+# film id -> where in the film the frame is taken, as a share of its length
+PICKS = {
+ 'film-leland-ai-assessment': 7.5 / 12,                         # the score on the laptop
+ 'film-leland-jobs-film-v31': 3.5 / 12,                         # the curated job list
+ 'film-leland-clips-launch-film-v8': 8.5 / 12,                  # the wall of clips
+ 'film-onconversation': 4.5 / 12,                               # the expert about to reply
+ 'film-get-there-with-the-people-whove-been-there': 0.5 / 12,   # walking up to the court
+ 'film-community-outcomes-v4-preview': 2.5 / 12,                # the video post in the feed
+ 'v-your-next-move': 6.5 / 12,                                  # MBA, ringed by school marks
+ 'v-wherever': 7.5 / 12,                                        # two hands reaching
+ 'v-ai-tour': 10.5 / 12,                                        # Level up with AI
+ 'video-learn': 5.5 / 12,                                       # the question
+ 'video-momentum': 3.5 / 12,                                    # the signed offer
+ 'video-people': 0.5 / 12,                                      # the first expert card
 }
-HTML = """<!doctype html><meta charset=utf-8><style>
-@font-face{font-family:Season;src:url(/fonts/SeasonMix-Medium.woff2)}
-html,body{margin:0;height:100%}body{display:grid;place-items:center;background:#000 url('/%PHOTO') center/cover}
-body:before{content:'';position:fixed;inset:0;background:rgba(0,0,0,.18)}
-h1{position:relative;margin:0;font:500 150px/1 Season;letter-spacing:-.035em;color:#fff;text-align:center}
-</style><h1>%NAME</h1>"""
-s = socket.socket(); s.bind(('127.0.0.1', 0)); port = s.getsockname()[1]; s.close()
-srv = subprocess.Popen([sys.executable, '-m', 'http.server', str(port), '--bind', '127.0.0.1'], cwd=ROOT, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); time.sleep(.8)
-m = json.load(open(P))
-try:
-    with sync_playwright() as p:
-        b = p.chromium.launch(); pg = b.new_page(viewport={'width': 1920, 'height': 1080})
-        for a in m['assets']:
-            if a['id'] not in POSTERS: continue
-            name, photo = POSTERS[a['id']]; out = f"assets/films/posters/{a['id']}.jpg"
-            open(f'{ROOT}/assets/films/posters/_p.html', 'w').write(HTML.replace('%PHOTO', photo).replace('%NAME', name))
-            pg.goto(f'http://127.0.0.1:{port}/assets/films/posters/_p.html?' + a['id']); pg.evaluate('document.fonts.ready'); pg.wait_for_timeout(300)
-            pg.screenshot(path=f'{ROOT}/{out}', type='jpeg', quality=88); a['poster'] = out; print(out)
-        b.close()
-finally:
-    srv.terminate(); os.remove(f'{ROOT}/assets/films/posters/_p.html')
+FOCUS = {'video-people': .18}
+W, H = 1920, 1080
+m = json.load(open(P)); os.makedirs(f'{ROOT}/assets/films/posters', exist_ok=True)
+for a in m['assets']:
+    if a['id'] not in PICKS: continue
+    src = f"{ROOT}/{a['src']}"
+    d = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', src], capture_output=True, text=True).stdout.strip())
+    t = round(d * PICKS[a['id']], 2); tmp = f'{ROOT}/assets/films/posters/_f.png'
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-ss', str(t), '-i', src, '-frames:v', '1', tmp], check=True)
+    f = Image.open(tmp).convert('RGB'); r = f.width / f.height
+    s_ = max(W / f.width, H / f.height); big = f.resize((round(f.width * s_), round(f.height * s_)), Image.LANCZOS); fy = FOCUS.get(a['id'], .5)
+    x0 = (big.width - W) // 2; y0 = round((big.height - H) * fy); out = big.crop((x0, y0, x0 + W, y0 + H))
+    rel = f"assets/films/posters/{a['id']}.jpg"; out.save(f'{ROOT}/{rel}', quality=88); os.remove(tmp)
+    a['poster'] = rel; a['at'] = t; a.pop('fit', None); a['focus'] = round(fy * 100); print(rel, t)
 json.dump(m, open(P, 'w'), indent=1, ensure_ascii=True)

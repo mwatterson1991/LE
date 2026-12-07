@@ -173,7 +173,7 @@ function card(a,act){
   if(a.type==='copy')return `<button class="line ${a.kind}" onclick="copyText(${js(a.text)},'Copied')">${esc(plain(a.text))}</button>`;
   if(a.type==='font')return fontRow(a);
   if(a.type==='pack')return `<div class="card pack" ${on}><div class="th"><iframe src="${a.preview}" title="" tabindex="-1" loading="lazy"></iframe></div></div>`;
-  if(a.type==='video')return `<div class="card vid" ${on} onmouseenter="hoverPlay(this,1)" onmouseleave="hoverPlay(this,0)"><div class="th" style="background-image:url('${a.poster}')"><video muted loop playsinline preload="none" poster="${a.poster}" data-src="${a.src}"></video></div></div>`;
+  if(a.type==='video')return `<div class="card vid" ${on} onmouseenter="hoverPlay(this,1)" onmouseleave="hoverPlay(this,0)"><div class="th" style="background-image:url('${a.poster}')"><video muted loop playsinline preload="none" data-src="${a.src}" data-at="${a.at||0}" style="object-position:50% ${a.focus==null?50:a.focus}%"></video></div></div>`;
   if(a.type==='gif')return `<div class="card gif" ${on} onmouseenter="this.querySelector('img').src='${a.src}'" onmouseleave="this.querySelector('img').src='${a.poster}'"><div class="th"><img loading="lazy" src="${a.poster}" alt=""></div></div>`;
   if(a.type==='audio')return `<div class="card" ${on}><div class="th" style="background-image:url('${a.thumb}')"></div><div class="t">${esc(a.title)}</div></div>`;
   if(a.type==='icon')return `<div class="card" ${on}><div class="th icon"><img loading="lazy" src="${a.src}" alt=""></div></div>`;
@@ -186,7 +186,7 @@ function card(a,act){
 function photoRows(items,per=3,act){let h='';for(let i=0;i<items.length;i+=per){const row=items.slice(i,i+per);const ars=row.map(a=>(a.w&&a.h)?a.w/a.h:1.5);
     const fill=row.length<per?`<i style="flex:${(ars.reduce((s,v)=>s+v,0)/row.length*(per-row.length)).toFixed(3)} 1 0"></i>`:'';
     h+=`<div class="prow">${row.map((a,k)=>`<div class="card" onclick="${act?act(a):`openAsset('${a.id}')`}" ${tip(a)} style="flex:${ars[k].toFixed(4)} 1 0;aspect-ratio:${ars[k].toFixed(4)}"><img loading="lazy" src="${a.thumb||a.src}" alt=""></div>`).join('')}${fill}</div>`}return h}
-function hoverPlay(el,on){const v=el.querySelector('video');if(!v)return;if(on){if(!v.src)v.src=v.dataset.src;v.currentTime=0;v.play().catch(()=>{})}else{v.pause()}}
+function hoverPlay(el,on){const v=el.querySelector('video');if(!v)return;if(on){if(!v.src)v.src=v.dataset.src;v.currentTime=+v.dataset.at||0;v.play().catch(()=>{})}else{v.pause()}} /* the preview picks up at the thumbnail's own frame */
 function copyItems(kind){const items=(COPY.items||[]).filter(c=>COPY_SHOWN.includes(c.kind)).map(c=>({id:c.id,type:'copy',group:'copy',kind:c.kind,for:c.for,title:c.kind==='post'?c.text.split('\n')[0].slice(0,60):plain(c.text),text:c.text,tags:[c.kind,c.for]}));
   const tags=(M.brand.taglines||[]).map((t,i)=>({id:'tag-'+i,type:'copy',group:'copy',kind:'tagline',for:'brand',title:t,text:t,tags:['tagline']}));
   const norm=s=>plain(s).replace(/’/g,"'");
