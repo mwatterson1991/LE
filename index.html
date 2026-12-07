@@ -10,7 +10,7 @@
 <body>
 
 <header class="top">
-  <a class="logo" href="#make" aria-label="LE"><span class="lmw" id="lemark"></span><span class="le">LE</span></a>
+  <a class="logo" href="#lib" aria-label="LE"><span class="lmw" id="lemark"></span><span class="le">LE</span></a>
   <div class="search" id="search">
     <svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
     <input id="q" aria-label="Search" autocomplete="off" spellcheck="false">
@@ -21,9 +21,7 @@
 
 <div class="app">
   <nav class="side">
-    <a id="s-make" class="on" href="#make">Make</a>
-    <a id="s-lib" href="#lib">Library</a>
-    <a id="s-projects" href="#projects">Projects</a>
+    <div id="navlib"></div>
     <a id="s-skill" href="#skill">Skill</a>
     <a id="s-motion" href="#motion">Motion</a>
     <a id="s-brand" href="#brand">Brand</a>
@@ -48,8 +46,7 @@
 
     <section id="lib" class="screen">
       <div class="wrap">
-        <h1>Library</h1>
-        <div class="tabs" id="tabs"></div>
+        <h1 id="libh"></h1>
         <div class="subs" id="chips"></div>
         <div id="grid"></div>
       </div>

@@ -27,14 +27,15 @@ document.addEventListener('DOMContentLoaded',boot);
 /* ---------- routing (hash = back button works everywhere) ---------- */
 const once={};
 function route(){
-  const h=location.hash.slice(1)||'make';const [scr,arg]=h.split('/');
+  const h=location.hash.slice(1)||'lib';const [scr,arg]=h.split('/');
+  if(['make','pick','editor','projects'].includes(scr)){location.replace('#lib');return} /* Make and Projects are retired: LE is the library and the rules */
   if(scr==='asset'&&arg){showPreview(arg,true);return}
   if(scr==='present'&&window.openPresent){openPresent(arg);return}
   if(window.closePresent)closePresent(true);
   closePreview(true);
-  const id=SCREENS.includes(scr)?scr:'make';
+  const id=SCREENS.includes(scr)?scr:'lib';
   document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));
-  document.querySelectorAll('.side a').forEach(a=>a.classList.toggle('on',a.id==='s-'+(id==='pick'||id==='editor'?'make':id)));
+  document.querySelectorAll('.side>a').forEach(a=>a.classList.toggle('on',a.id==='s-'+id));renderTabs();
   $('main').scrollTop=0;
   if(id==='lib'){if(arg){state.tab=arg;state.chip='all';state.q='';$('q').value='';$('search').classList.remove('has')}renderLib()}
   if(id==='pick')renderPick(arg);
@@ -155,7 +156,10 @@ function shelfItems(s){let l=COPY_SHOWN.includes(s[0])?copyItems(s[0]):byGroup(.
     return l}
 const subOf=k=>{for(const t of LIB)for(const s of t[2])if(s[0]===k)return {tab:t,sub:s};return {tab:LIB[0],sub:LIB[0][2][0]}};
 const CHIPS={ai:[['all','All'],['bg','Backgrounds'],['kit','Launch kit']],scene:[['all','All'],['intro','Intros'],['text','Text'],['product','Product'],['outro','Outros']],org:[['all','All'],['school','Schools'],['company','Companies']],illustration:[['all','All'],['social','Communication'],['work','Work'],['growth','Growth']],post:[['all','All'],['community','Community'],['aibp','AI Builder'],['coaching','Coaching'],['jobs','Jobs']]};
-function renderTabs(){const cur=state.q?null:subOf(state.tab).tab[0];$('tabs').innerHTML=LIB.map(([k,n,subs,ic])=>`<button class="${cur===k?'on':''}" onclick="go('lib','${subs[0][0]}')">${tabIcon(ic)}${n}</button>`).join('')}
+function renderTabs(){const on=isOn('lib'),cur=state.q||!on?null:subOf(state.tab).tab[0];
+  /* the library's sections are the left-hand menu */
+  $('navlib').innerHTML=LIB.map(([k,n,subs,ic])=>`<a class="${cur===k?'on':''}" href="#lib/${subs[0][0]}">${tabIcon(ic)}${n}</a>`).join('');
+  $('libh').textContent=state.q?'Search':subOf(state.tab).tab[1]}
 function renderChips(){const {tab,sub}=subOf(state.tab);const el=$('chips');if(state.q){el.innerHTML='';return}
   let h=tab[2].length>1?tab[2].map(s=>`<button class="${s[0]===sub[0]?'on':''}" onclick="go('lib','${s[0]}')">${s[1]}</button>`).join(''):'';
   const c=CHIPS[sub[0]];if(c)h+=`<span class="filters">${c.map(([k,n])=>`<button class="${state.chip===k?'on':''}" onclick="state.chip='${k}';renderLib()">${n}</button>`).join('')}</span>`;
@@ -247,7 +251,7 @@ function showPreview(id){
   else if(a.group==='org')st.innerHTML=`<div class="logo3"><div><img src="${a.src}" alt=""></div><div><img src="${a.mono?a.mono.black:a.src}" alt=""></div><div class="dark"><img src="${a.mono?a.mono.white:a.src}" alt=""></div></div>`;
   else if(a.group==='illustration'){st.classList.add('ill');st.innerHTML=`<img src="${a.src}" alt="">`}
   else{if(a.dark)st.classList.add('dark');st.innerHTML=`<img src="${a.src}" alt="">`}
-  const useIn=(tid,key,label)=>`<button class="btn black" onclick="closePreview(true);startImage('${tid}');setField('${key}','${a.id}')">${label}</button>`;
+  const useIn=()=>'';
   const down=(src,label,black)=>`<a class="btn ${black?'black':''}" href="${src}" download>${label||'Download'}</a>`;
   let actions;
   if(a.type==='gif')actions=down(a.src,'Download GIF',1)+down(a.mp4,'Download MP4')+`<a class="btn" href="${base()}assets/gifs/src/gif.html?g=${a.src.split('/').pop().replace('.gif','')}" target="_blank">Open the source</a>`;

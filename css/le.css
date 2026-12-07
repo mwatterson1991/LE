@@ -72,7 +72,9 @@ h3{font-size:14px;font-weight:500}
 
 .app{display:flex;height:calc(100% - 72px)}
 .side{width:var(--navw);flex:none;padding:20px 0 0 36px;display:flex;flex-direction:column;gap:9px;font-family:var(--helv);font-size:14px}
-.side a{color:var(--g2);text-decoration:none;transition:color .2s;align-self:flex-start}
+.side a{color:var(--g2);text-decoration:none;transition:color .2s;align-self:flex-start;display:flex;align-items:center;gap:9px}
+#navlib{display:flex;flex-direction:column;gap:9px;margin-bottom:22px}
+.side .ti{width:15px;height:15px;flex:none;background:currentColor;-webkit-mask:center/contain no-repeat;mask:center/contain no-repeat}
 .side a:hover{color:var(--g1)}.side a.on{color:var(--ink)}
 /* the gutter is always reserved, so a short shelf and a long one start at the same x */
 .main{flex:1;min-width:0;overflow-y:auto;overflow-x:hidden;scrollbar-gutter:stable;position:relative}
