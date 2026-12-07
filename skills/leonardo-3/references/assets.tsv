@@ -1,0 +1,914 @@
+group	title	tags	file
+hero	Learn from people who've done it	launch, community, hero	assets/kit/hero-learn.jpg
+hero	Ask anything. Get real answers.	launch, community, hero	assets/kit/hero-ask.jpg
+hero	Your next move starts here.	launch, community, hero	assets/kit/hero-next.jpg
+hero	Accomplish your goals, together.	launch, community, hero	assets/kit/hero-accomplish.jpg
+hero	Find your people.	launch, community, hero	assets/kit/hero-people.jpg
+hero	Launch announcement image	launch, community, hero	assets/kit/hero-announce.jpg
+kit	Your next move	launch, community	assets/kit/video/your-next-move.mp4
+kit	Wherever you're going	launch, community	assets/kit/video/wherever-youre-going.mp4
+kit	Level up with AI	launch, community, aibp	assets/kit/video/level-up-with-ai-tour.mp4
+kit	Learn video	launch, community	assets/kit/video/learn-real-answers.mp4
+kit	Momentum video	launch, community	assets/kit/video/momentum-win-the-day.mp4
+kit	People video	launch, community	assets/kit/video/people.mp4
+card	Kevin Zhou	launch, community, card	assets/kit/card-kevin.jpg
+card	Marcus Bell	launch, community, card	assets/kit/card-marcus.jpg
+card	Amara Okafor	launch, community, card	assets/kit/card-amara.jpg
+card	Alex Rivera	launch, community, card	assets/kit/card-alex.jpg
+card	Sofia Navarro	launch, community, card	assets/kit/card-sofia.jpg
+card	James	launch, community, card	assets/kit/card-james.jpg
+card	Ben Carter	launch, community, card	assets/kit/card-ben.jpg
+card	Maya Chen	launch, community, card	assets/kit/card-maya.jpg
+card	Dana Lakra	launch, community, card	assets/kit/card-dana.jpg
+aibp	Your AI builder community.	launch, community, aibp, aibp, dark	assets/kit/aibp-community.jpg
+aibp	Learn it. Build it. Share it.	launch, community, aibp, aibp, dark	assets/kit/aibp-learn.jpg
+aibp	Builders share what they ship.	launch, community, aibp, aibp, dark	assets/kit/aibp-builders.jpg
+aibp	From course project to company win.	launch, community, aibp, aibp, dark	assets/kit/aibp-win.jpg
+aibp	Built something with AI? Show us.	launch, community, aibp, aibp, dark	assets/kit/aibp-show.jpg
+header	Find your people.	launch, community, header	assets/kit/mh-people.jpg
+header	Learn from people who've done it	launch, community, header	assets/kit/mh-learn.jpg
+header	Ask anything. Get real answers.	launch, community, header	assets/kit/mh-ask.jpg
+header	Your next move starts here.	launch, community, header	assets/kit/mh-next.jpg
+header	Accomplish your goals, together.	launch, community, header	assets/kit/mh-accomplish.jpg
+header	Answers come to you.	launch, community, header	assets/kit/mh-answers.jpg
+header	One question. Real answers.	launch, community, header	assets/kit/mh-question.jpg
+header	Thousands of people who've done it.	launch, community, header	assets/kit/mh-thousands.jpg
+header	Built something with AI? Show us.	launch, community, header, aibp, dark	assets/kit/mh-show.jpg
+header	Learn it. Build it. Share it.	launch, community, header, aibp, dark	assets/kit/mh-lbs.jpg
+header	Builders share what they ship.	launch, community, header, aibp, dark	assets/kit/mh-builders.jpg
+header	From course project to company win.	launch, community, header, aibp, dark	assets/kit/mh-win.jpg
+header	Your AI builder community.	launch, community, header, aibp, dark	assets/kit/mh-community.jpg
+aipost	Priya Nair	launch, community, aipost, aibp, dark	assets/kit/ai-priya.jpg
+aipost	Tom Becker	launch, community, aipost, aibp, dark	assets/kit/ai-tom.jpg
+aipost	Marcus Bell	launch, community, aipost, aibp, dark	assets/kit/ai-marcus.jpg
+aipost	Nina Patel	launch, community, aipost, aibp, dark	assets/kit/ai-nina.jpg
+aipost	Andre Lewis	launch, community, aipost, aibp, dark	assets/kit/ai-andre.jpg
+aipost	Daniel Park	launch, community, aipost, aibp, dark	assets/kit/ai-daniel.jpg
+aipost	Hannah Berg	launch, community, aipost, aibp, dark	assets/kit/ai-hannah.jpg
+aipost	Owen Hart	launch, community, aipost, aibp, dark	assets/kit/ai-owen.jpg
+aipost	Camila Reyes	launch, community, aipost, aibp, dark	assets/kit/ai-camila.jpg
+film	AI assessment launch film	launch, film, ai, assessment	assets/films/leland-ai-assessment.mp4
+film	Jobs launch film	launch, film, jobs	assets/films/leland-jobs-film-v31.mp4
+film	Clips launch film	launch, film, clips	assets/films/leland-clips-launch-film-v8.mp4
+music	Clips launch film	music, clips	assets/audio/leland-clips-launch-film-v8.mp3
+music	Jobs launch film	music, jobs	assets/audio/leland-jobs-film-v13.mp3
+film	One conversation	launch, film, community	assets/films/onconversation.mp4
+music	One conversation	music, community	assets/audio/onconversation.mp3
+film	Get there	launch, film, community	assets/films/get-there-with-the-people-whove-been-there.mp4
+music	Get there	music, community	assets/audio/get-there-with-the-people-whove-been-there.mp3
+film	Community outcomes	launch, film, community	assets/films/community-outcomes-v4-preview.mp4
+music	Community outcomes	music, community	assets/audio/community-outcomes-v4-preview.mp3
+background	Clouds	background, nature, motion, blur, grain, clouds, chat interface guidelines	assets/brand/nature-clouds.jpg
+background	Sky with clouds	background, brand board, leland 2.0, sky, clouds	assets/brand/board-1.webp
+background	Trees	background, nature, motion, blur, grain, trees, chat interface guidelines	assets/brand/nature-trees.jpg
+background	Wheat	background, nature, motion, blur, grain, wheat, chat interface guidelines	assets/brand/nature-wheat.jpg
+background	Water	background, nature, motion, blur, grain, water, chat interface guidelines	assets/brand/nature-water.jpg
+background	Flowers	background, nature, motion, blur, grain, flowers, chat interface guidelines	assets/brand/nature-flowers.jpg
+background	Clay	background, nature, motion, blur, grain, clay, chat interface guidelines	assets/brand/nature-clay.jpg
+background	Crosswalk at dusk	background, city, walk, night	assets/img/crosswalk.jpg
+background	Traveler in motion	background, person, travel, motion	assets/img/traveler.jpg
+background	Sky, clouds	background, sky, clouds, blue	assets/img/sky-1.jpg
+background	Sky, wide	background, sky, blue, open	assets/img/sky-2.jpg
+background	Light streaks	background, abstract, dark, light	assets/img/streaks.jpg
+background	Halftone grain	background, texture, grain, paper	assets/img/halftone.jpg
+background	Godrays 01	background, aibp, godrays, gradient, dark	assets/img/godrays-01.jpg
+background	Godrays 03	background, aibp, godrays, gradient, dark	assets/img/godrays-03.jpg
+background	Godrays 04	background, aibp, godrays, gradient, dark	assets/img/godrays-04.jpg
+background	Godrays 05	background, aibp, godrays, gradient, dark	assets/img/godrays-05.jpg
+background	Godrays 07	background, aibp, godrays, gradient, dark	assets/img/godrays-07.jpg
+background	Godrays 09	background, aibp, godrays, gradient, dark	assets/img/godrays-09.jpg
+background	Godrays 11	background, aibp, godrays, gradient, dark	assets/img/godrays-11.jpg
+background	Godrays 12	background, aibp, godrays, gradient, dark	assets/img/godrays-12.jpg
+photo	Support agent with headset and tablet	photo, support, agent, headset, tablet, call, microphone	assets/photos/african-american-female-call-agent-microphone.jpg
+photo	Student with backpack	photo, student, backpack, smiling	assets/photos/african-american-male-backpack-smiling.jpg
+photo	Professional holding a tablet in an office	photo, professional, holding, tablet, office, entrepreneur	assets/photos/african-american-professional-woman-entrepreneur.jpg
+photo	Presenting a chart to the team	photo, presenting, chart, team, analyzing, profit, margins, business	assets/photos/analyzing-profit-margins-business.jpg
+photo	Hands at a laptop with notes	photo, hands, laptop, notes, college, student, online, course	assets/photos/asian-college-student-laptop-online-course.jpg
+photo	Job interview, smiling	photo, job, interview, smiling, office	assets/photos/asian-woman-job-interview-diverse-office.jpg
+photo	Student with headphones on a laptop	photo, student, headphones, laptop, online, learning, video, call	assets/photos/black-student-online-learning-video-call.jpg
+photo	Team around a conference table	photo, team, around, conference, table, business, people, room	assets/photos/business-people-conference-room.jpg
+photo	Looking up at skyscrapers	photo, looking, skyscrapers, outdoors, city	assets/photos/businesswoman-outdoors-city-skyscrapers.jpg
+photo	Smiling at a laptop in an office	photo, smiling, laptop, office, working	assets/photos/businesswoman-working-office.jpg
+photo	Two colleagues talking in a meeting room	photo, two, colleagues, talking, meeting, room, discussion, modern, office, plants	assets/photos/colleagues-discussion-modern-office-plants.jpg
+photo	Students talking in a hallway	photo, students, talking, hallway, college, friends	assets/photos/college-friends-talking-hallway.jpg
+photo	Students taking a test, from above	photo, students, taking, test, above, college, classroom	assets/photos/college-students-taking-test-classroom.jpg
+photo	At a desk with a phone and laptop	photo, desk, phone, laptop, confident, entrepreneur, office	assets/photos/confident-businesswoman-entrepreneur-office.jpg
+photo	Standing in an office, team behind	photo, standing, office, team, behind, consultant, business	assets/photos/consultant-business-man-in-office-with-team.jpg
+photo	Team brainstorming at a table	photo, team, brainstorming, table, professionals, session	assets/photos/diverse-professionals-brainstorming-session.jpg
+photo	Meeting, seen from behind the speaker	photo, meeting, seen, behind, speaker, professionals, collaborating, modern, office	assets/photos/diverse-professionals-collaborating-modern-office.jpg
+photo	Group standing at a conference	photo, group, standing, conference, professionals, meeting	assets/photos/diverse-professionals-conference-meeting.jpg
+photo	Looking up from a laptop, thinking	photo, looking, laptop, thinking, draftsman, daydreaming, workplace	assets/photos/draftsman-daydreaming-workplace.jpg
+photo	Smiling outside an office building	photo, smiling, outside, office, building, entrepreneur, modern	assets/photos/entrepreneur-woman-modern-office.jpg
+photo	Student on campus with backpack and books	photo, student, campus, backpack, books, college, outdoor	assets/photos/female-student-college-campus-backpack-outdoor.jpg
+photo	Writing notes beside a laptop	photo, writing, notes, beside, laptop, focused, modern, spaceman, pencil	assets/photos/focused-asian-man-in-modern-spaceman-with-laptop-and-pencil.jpg
+photo	Graduation caps at commencement	photo, graduation, caps, commencement, hats, university	assets/photos/graduation-hats-university-commencement.jpg
+photo	Hands writing in a notebook	photo, hands, writing, notebook, startup, planning	assets/photos/hands-writing-notebook-startup-planning.jpg
+photo	Empty desk with a laptop	photo, empty, desk, laptop, home, office, plants, paperwork	assets/photos/home-office-laptop-plants-paperwork.jpg
+photo	Working on a laptop on a sofa	photo, working, laptop, sofa, blazer, home	assets/photos/man-blazer-working-laptop-home.jpg
+photo	Waving on a video call	photo, waving, video, call, glasses, home	assets/photos/man-glasses-video-call-home.jpg
+photo	Writing at a coffee table	photo, writing, coffee, table, tracking, finances, budget	assets/photos/man-tracking-finances-budget.jpg
+photo	Waving on a video call at a desk	photo, waving, video, call, desk, home, office	assets/photos/man-video-call-home-office.jpg
+photo	Professional holding a tablet	photo, professional, holding, tablet, workplace	assets/photos/mixed-ethnicity-woman-professional-workplace.jpg
+photo	Modern school building	photo, modern, school, building	assets/photos/modern-school-building.jpg
+photo	Graduates in caps and gowns outdoors	photo, graduates, caps, gowns, outdoors, college, garden	assets/photos/multiracial-graduates-college-garden.jpg
+photo	Taking notes on a video call, from above	photo, taking, notes, video, call, above, person, home, desk	assets/photos/person-taking-notes-video-call-home-desk.jpg
+photo	Resumes on a desk	photo, resumes, desk, resume, table, office	assets/photos/resume-on-table-office.jpg
+photo	Smiling in a creative office	photo, smiling, creative, office, designer, startup	assets/photos/smiling-black-male-designer-creative-office-startup.jpg
+photo	Student on campus steps with notebooks	photo, student, campus, steps, notebooks, smiling, graduate	assets/photos/smiling-male-graduate-student-campus-steps.jpg
+photo	Student with backpack and books outdoors	photo, student, backpack, books, outdoors, outdoor	assets/photos/student-backpack-books-outdoor.jpg
+photo	Writing notes in a cafe	photo, writing, notes, cafe, blazer	assets/photos/woman-blazer-writing-notes-cafe.jpg
+photo	Studying with headphones at a desk	photo, studying, headphones, desk, laptop	assets/photos/woman-headphones-studying-laptop-desk.jpg
+photo	Video call at a home desk	photo, video, call, home, desk, office, plants	assets/photos/woman-home-office-video-call-plants.jpg
+photo	Video call in a sunny home office	photo, video, call, sunny, home, office, remote, work	assets/photos/woman-remote-work-sunny-home-office.jpg
+photo	Waving at a laptop	photo, waving, laptop, smiling, video, call	assets/photos/woman-smiling-waving-video-call-laptop.jpg
+photo	Laptop on a sofa, over the shoulder	photo, laptop, sofa, over, shoulder, working, home	assets/photos/woman-working-from-home-laptop.jpg
+photo	Two people talking in a cafe	photo, two, people, talking, cafe, smiling, recruiter, meeting	assets/photos/women-smiling-cafe-recruiter-meeting.jpg
+photo	Two colleagues at a screen	photo, two, colleagues, screen, young, business, team, startup, project	assets/photos/young-business-team-startup-project.jpg
+photo	Smiling at a phone at a table	photo, smiling, phone, table, young, smartphone	assets/photos/young-businesswoman-smartphone.jpg
+photo	Working at a laptop by a window	photo, working, laptop, window, young, home, studying	assets/photos/young-woman-working-from-home-on-laptop-studying.jpg
+photo	Climbing wide stairs in a yellow coat	photo, brand board, leland 2.0, climbing, wide, stairs, yellow, coat	assets/brand/board-2.webp
+photo	Looking up against a blue sky	photo, brand board, leland 2.0, looking, against, blue, sky	assets/brand/board-3.webp
+photo	Mid-stride up city steps	photo, brand board, leland 2.0, mid, stride, city, steps	assets/brand/board-4.webp
+photo	Opening an envelope beside a laptop	photo, brand board, leland 2.0, opening, envelope, beside, laptop	assets/brand/board-5.webp
+photo	Crossing a city street	photo, brand board, leland 2.0, crossing, city, street	assets/brand/board-6.webp
+photo	Yellow walls and light	photo, brand board, leland 2.0, yellow, walls, light	assets/brand/board-7.webp
+photo	Smiling, holding a phone, outdoors	photo, brand board, leland 2.0, smiling, holding, phone, outdoors	assets/brand/board-8.webp
+photo	Crowd on a crosswalk, in motion	photo, brand board, leland 2.0, crowd, crosswalk, motion	assets/brand/board-10.webp
+photo	Portrait, smiling	photo, brand board, leland 2.0, portrait, smiling	assets/brand/board-11.webp
+photo	Portrait, smiling, checked shirt	photo, brand board, leland 2.0, portrait, smiling, checked, shirt	assets/brand/board-12.webp
+graphic	Expert available	graphic, expert, available	assets/graphics/coach-available.png
+graphic	Expert videos	graphic, expert, videos	assets/graphics/coach-videos.png
+graphic	Coaching relationship	graphic, coaching, relationship	assets/graphics/coaching-relationship.png
+graphic	Company deep dives	graphic, company, deep, dives	assets/graphics/company-deep-dives.png
+graphic	Example resumes	graphic, example, resumes	assets/graphics/example-resumes-main.png
+graphic	Goal success	graphic, goal, success	assets/graphics/goal-success.png
+graphic	Magnifying glass avatars	graphic, magnifying, glass, avatars	assets/graphics/magnifying-glass-avatars.png
+graphic	Video cal	graphic, video, cal	assets/graphics/video-cal.png
+icon	achievements	icon, achievements	assets/icons/achievements.svg
+icon	activity	icon, activity	assets/icons/activity.svg
+icon	add	icon, add	assets/icons/add.svg
+icon	add plus	icon, add, plus	assets/icons/add-plus.svg
+icon	ai generate	icon, ai, generate	assets/icons/ai-generate.svg
+icon	airplane	icon, airplane	assets/icons/airplane.svg
+icon	application edit	icon, application, edit	assets/icons/application-edit.svg
+icon	archive	icon, archive	assets/icons/archive.svg
+icon	arrow double	icon, arrow, double	assets/icons/arrow-double.svg
+icon	arrow down	icon, arrow, down	assets/icons/arrow-down.svg
+icon	arrow left	icon, arrow, left	assets/icons/arrow-left.svg
+icon	arrow right	icon, arrow, right	assets/icons/arrow-right.svg
+icon	arrow round	icon, arrow, round	assets/icons/arrow-round.svg
+icon	arrow up	icon, arrow, up	assets/icons/arrow-up.svg
+icon	attachment	icon, attachment	assets/icons/attachment.svg
+icon	audio mute	icon, audio, mute	assets/icons/audio-mute.svg
+icon	audio volume	icon, audio, volume	assets/icons/audio-volume.svg
+icon	bar chart	icon, bar, chart	assets/icons/bar-chart.svg
+icon	bell	icon, bell	assets/icons/bell.svg
+icon	bell warning	icon, bell, warning	assets/icons/bell-warning.svg
+icon	book closed	icon, book, closed	assets/icons/book-closed.svg
+icon	books	icon, books	assets/icons/books.svg
+icon	briefcase	icon, briefcase	assets/icons/briefcase.svg
+icon	build your career	icon, build, your, career	assets/icons/build-your-career.svg
+icon	burst	icon, burst	assets/icons/burst.svg
+icon	business chart	icon, business, chart	assets/icons/business-chart.svg
+icon	calendar	icon, calendar	assets/icons/calendar.svg
+icon	calendar alt	icon, calendar, alt	assets/icons/calendar-alt.svg
+icon	calendar arrow	icon, calendar, arrow	assets/icons/calendar-arrow.svg
+icon	calendar check	icon, calendar, check	assets/icons/calendar-check.svg
+icon	cancel	icon, cancel	assets/icons/cancel.svg
+icon	casper test	icon, casper, test	assets/icons/casper-test.svg
+icon	certificate	icon, certificate	assets/icons/certificate.svg
+icon	chat	icon, chat	assets/icons/chat.svg
+icon	chat bubbles	icon, chat, bubbles	assets/icons/chat-bubbles.svg
+icon	check	icon, check	assets/icons/check.svg
+icon	checkmark	icon, checkmark	assets/icons/checkmark.svg
+icon	checkmark badge	icon, checkmark, badge	assets/icons/checkmark-badge.svg
+icon	chevron double	icon, chevron, double	assets/icons/chevron-double.svg
+icon	chevron down	icon, chevron, down	assets/icons/chevron-down.svg
+icon	chevron left	icon, chevron, left	assets/icons/chevron-left.svg
+icon	chevron right	icon, chevron, right	assets/icons/chevron-right.svg
+icon	chevron up	icon, chevron, up	assets/icons/chevron-up.svg
+icon	clipboard	icon, clipboard	assets/icons/clipboard.svg
+icon	clock	icon, clock	assets/icons/clock.svg
+icon	clock alt	icon, clock, alt	assets/icons/clock-alt.svg
+icon	code	icon, code	assets/icons/code.svg
+icon	copy	icon, copy	assets/icons/copy.svg
+icon	deal execution	icon, deal, execution	assets/icons/deal-execution.svg
+icon	discount	icon, discount	assets/icons/discount.svg
+icon	document	icon, document	assets/icons/document.svg
+icon	document cut	icon, document, cut	assets/icons/document-cut.svg
+icon	dots horizontal	icon, dots, horizontal	assets/icons/dots-horizontal.svg
+icon	dots vertical	icon, dots, vertical	assets/icons/dots-vertical.svg
+icon	download	icon, download	assets/icons/download.svg
+icon	earnings	icon, earnings	assets/icons/earnings.svg
+icon	editing	icon, editing	assets/icons/editing.svg
+icon	ellipse	icon, ellipse	assets/icons/ellipse.svg
+icon	email	icon, email	assets/icons/email.svg
+icon	employee badge	icon, employee, badge	assets/icons/employee-badge.svg
+icon	entertainment	icon, entertainment	assets/icons/entertainment.svg
+icon	expand	icon, expand	assets/icons/expand.svg
+icon	experiences	icon, experiences	assets/icons/experiences.svg
+icon	eye closed	icon, eye, closed	assets/icons/eye-closed.svg
+icon	eye open	icon, eye, open	assets/icons/eye-open.svg
+icon	filter	icon, filter	assets/icons/filter.svg
+icon	filter levels	icon, filter, levels	assets/icons/filter-levels.svg
+icon	folder plus	icon, folder, plus	assets/icons/folder-plus.svg
+icon	gift	icon, gift	assets/icons/gift.svg
+icon	globe	icon, globe	assets/icons/globe.svg
+icon	globe lock	icon, globe, lock	assets/icons/globe-lock.svg
+icon	graduate hat	icon, graduate, hat	assets/icons/graduate-hat.svg
+icon	group	icon, group	assets/icons/group.svg
+icon	headset	icon, headset	assets/icons/headset.svg
+icon	heart	icon, heart	assets/icons/heart.svg
+icon	heart filled	icon, heart, filled	assets/icons/heart-filled.svg
+icon	help	icon, help	assets/icons/help.svg
+icon	home	icon, home	assets/icons/home.svg
+icon	home thin	icon, home, thin	assets/icons/home-thin.svg
+icon	image	icon, image	assets/icons/image.svg
+icon	inbox	icon, inbox	assets/icons/inbox.svg
+icon	info	icon, info	assets/icons/info.svg
+icon	info filled	icon, info, filled	assets/icons/info-filled.svg
+icon	item search	icon, item, search	assets/icons/item-search.svg
+icon	laurel left	icon, laurel, left	assets/icons/laurel-left.svg
+icon	laurel right	icon, laurel, right	assets/icons/laurel-right.svg
+icon	layers	icon, layers	assets/icons/layers.svg
+icon	letters of evaluation	icon, letters, of, evaluation	assets/icons/letters-of-evaluation.svg
+icon	light bulb	icon, light, bulb	assets/icons/light-bulb.svg
+icon	lightning	icon, lightning	assets/icons/lightning.svg
+icon	lightning filled	icon, lightning, filled	assets/icons/lightning-filled.svg
+icon	lines horizontal	icon, lines, horizontal	assets/icons/lines-horizontal.svg
+icon	link	icon, link	assets/icons/link.svg
+icon	link external	icon, link, external	assets/icons/link-external.svg
+icon	loader	icon, loader	assets/icons/loader.svg
+icon	location	icon, location	assets/icons/location.svg
+icon	lock	icon, lock	assets/icons/lock.svg
+icon	lock filled	icon, lock, filled	assets/icons/lock-filled.svg
+icon	md phd essay	icon, md, phd, essay	assets/icons/md-phd-essay.svg
+icon	medical cross	icon, medical, cross	assets/icons/medical-cross.svg
+icon	megaphone	icon, megaphone	assets/icons/megaphone.svg
+icon	menu burger	icon, menu, burger	assets/icons/menu-burger.svg
+icon	microphone	icon, microphone	assets/icons/microphone.svg
+icon	money	icon, money	assets/icons/money.svg
+icon	money chat	icon, money, chat	assets/icons/money-chat.svg
+icon	move copy	icon, move, copy	assets/icons/move-copy.svg
+icon	onboarding	icon, onboarding	assets/icons/onboarding.svg
+icon	ops tools	icon, ops, tools	assets/icons/ops-tools.svg
+icon	package	icon, package	assets/icons/package.svg
+icon	pencil	icon, pencil	assets/icons/pencil.svg
+icon	phone	icon, phone	assets/icons/phone.svg
+icon	pie graph	icon, pie, graph	assets/icons/pie-graph.svg
+icon	pin	icon, pin	assets/icons/pin.svg
+icon	play triangle	icon, play, triangle	assets/icons/play-triangle.svg
+icon	profile	icon, profile	assets/icons/profile.svg
+icon	promotion	icon, promotion	assets/icons/promotion.svg
+icon	question	icon, question	assets/icons/question.svg
+icon	quote	icon, quote	assets/icons/quote.svg
+icon	recurring	icon, recurring	assets/icons/recurring.svg
+icon	refresh	icon, refresh	assets/icons/refresh.svg
+icon	refund	icon, refund	assets/icons/refund.svg
+icon	save	icon, save	assets/icons/save.svg
+icon	save success	icon, save, success	assets/icons/save-success.svg
+icon	school	icon, school	assets/icons/school.svg
+icon	search	icon, search	assets/icons/search.svg
+icon	settings	icon, settings	assets/icons/settings.svg
+icon	shapes	icon, shapes	assets/icons/shapes.svg
+icon	share	icon, share	assets/icons/share.svg
+icon	sheet	icon, sheet	assets/icons/sheet.svg
+icon	shield	icon, shield	assets/icons/shield.svg
+icon	sign out	icon, sign, out	assets/icons/sign-out.svg
+icon	sort	icon, sort	assets/icons/sort.svg
+icon	sparkle	icon, sparkle	assets/icons/sparkle.svg
+icon	specialization strategy	icon, specialization, strategy	assets/icons/specialization-strategy.svg
+icon	star	icon, star	assets/icons/star.svg
+icon	star half	icon, star, half	assets/icons/star-half.svg
+icon	star outline	icon, star, outline	assets/icons/star-outline.svg
+icon	star remove	icon, star, remove	assets/icons/star-remove.svg
+icon	stop octagon minus	icon, stop, octagon, minus	assets/icons/stop-octagon-minus.svg
+icon	store	icon, store	assets/icons/store.svg
+icon	super coach	icon, super, coach	assets/icons/super-coach.svg
+icon	switch	icon, switch	assets/icons/switch.svg
+icon	template	icon, template	assets/icons/template.svg
+icon	test	icon, test	assets/icons/test.svg
+icon	text	icon, text	assets/icons/text.svg
+icon	thumbs down	icon, thumbs, down	assets/icons/thumbs-down.svg
+icon	thumbs down filled	icon, thumbs, down, filled	assets/icons/thumbs-down-filled.svg
+icon	thumbs up	icon, thumbs, up	assets/icons/thumbs-up.svg
+icon	thumbs up plain	icon, thumbs, up, plain	assets/icons/thumbs-up-plain.svg
+icon	thumbs up plain filled	icon, thumbs, up, plain, filled	assets/icons/thumbs-up-plain-filled.svg
+icon	tools	icon, tools	assets/icons/tools.svg
+icon	trash	icon, trash	assets/icons/trash.svg
+icon	trash alt	icon, trash, alt	assets/icons/trash-alt.svg
+icon	upload	icon, upload	assets/icons/upload.svg
+icon	user	icon, user	assets/icons/user.svg
+icon	user add	icon, user, add	assets/icons/user-add.svg
+icon	user group	icon, user, group	assets/icons/user-group.svg
+icon	user profile group	icon, user, profile, group	assets/icons/user-profile-group.svg
+icon	video	icon, video	assets/icons/video.svg
+icon	video async	icon, video, async	assets/icons/video-async.svg
+icon	waitlist	icon, waitlist	assets/icons/waitlist.svg
+icon	warning	icon, warning	assets/icons/warning.svg
+icon	warning triangle	icon, warning, triangle	assets/icons/warning-triangle.svg
+icon	write	icon, write	assets/icons/write.svg
+icon	x	icon, x	assets/icons/x.svg
+org	500 Global	logo, org, company, 500 global	assets/orgs/500_Global.png
+org	Accel	logo, org, company, accel	assets/orgs/Accel.png
+org	Accenture	logo, org, company, accenture	assets/orgs/Accenture.png
+org	Adobe	logo, org, company, adobe	assets/orgs/Adobe.png
+org	Advent International	logo, org, company, advent international	assets/orgs/Advent_International.png
+org	Airbnb	logo, org, company, airbnb	assets/orgs/Airbnb.png
+org	Airtable	logo, org, company, airtable	assets/orgs/Airtable.png
+org	Alumni Ventures	logo, org, company, alumni ventures	assets/orgs/Alumni_Ventures.png
+org	Amazon AWS	logo, org, company, amazon aws	assets/orgs/Amazon_AWS.png
+org	American Express	logo, org, company, american express	assets/orgs/American_Express.png
+org	Amplitude	logo, org, company, amplitude	assets/orgs/Amplitude.png
+org	Andreessen Horowitz (a16z)	logo, org, company, andreessen horowitz (a16z)	assets/orgs/Andreessen_Horowitz_(a16z).png
+org	Anthropic	logo, org, company, anthropic	assets/orgs/Anthropic.png
+org	Apple	logo, org, company, apple	assets/orgs/Apple.png
+org	Atlassian	logo, org, company, atlassian	assets/orgs/Atlassian.png
+org	Bain Capital	logo, org, company, bain capital	assets/orgs/Bain_Capital.png
+org	Bain Capital Ventures	logo, org, company, bain capital ventures	assets/orgs/Bain_Capital_Ventures.png
+org	Bank of America	logo, org, company, bank of america	assets/orgs/Bank_of_America.png
+org	Battery Ventures	logo, org, company, battery ventures	assets/orgs/Battery_Ventures.png
+org	Benchmark	logo, org, company, benchmark	assets/orgs/Benchmark.png
+org	Bessemer Venture Partners	logo, org, company, bessemer venture partners	assets/orgs/Bessemer_Venture_Partners.png
+org	Blackstone	logo, org, company, blackstone	assets/orgs/Blackstone.png
+org	Boston Consulting Group	logo, org, company, boston consulting group	assets/orgs/Boston_Consulting_Group.png
+org	Brex	logo, org, company, brex	assets/orgs/Brex.png
+org	Brigham Young University	logo, org, school, brigham young university	assets/orgs/Brigham_Young_University.png
+org	C3 AI	logo, org, company, c3 ai	assets/orgs/C3_AI.png
+org	Canva	logo, org, company, canva	assets/orgs/Canva.png
+org	Capital One	logo, org, company, capital one	assets/orgs/Capital_One.png
+org	Centerbridge Partners	logo, org, company, centerbridge partners	assets/orgs/Centerbridge_Partners.png
+org	Character.AI	logo, org, company, character.ai	assets/orgs/Character.AI.png
+org	Chime	logo, org, company, chime	assets/orgs/Chime.png
+org	Citigroup	logo, org, company, citigroup	assets/orgs/Citigroup.png
+org	Cloudflare	logo, org, company, cloudflare	assets/orgs/Cloudflare.png
+org	Coatue Management	logo, org, company, coatue management	assets/orgs/Coatue_Management.png
+org	Coca Cola	logo, org, company, coca cola	assets/orgs/Coca-Cola.png
+org	Cohere	logo, org, company, cohere	assets/orgs/Cohere.png
+org	Coinbase	logo, org, company, coinbase	assets/orgs/Coinbase.png
+org	Columbia Business School	logo, org, school, columbia business school	assets/orgs/Columbia_Business_School.png
+org	Columbia Law School	logo, org, school, columbia law school	assets/orgs/Columbia_Law_School.png
+org	Columbia SIPA	logo, org, school, columbia sipa	assets/orgs/Columbia_SIPA.png
+org	Columbia University College of Dental Medicine	logo, org, school, columbia university college of dental medicine	assets/orgs/Columbia_University_College_of_Dental_Medicine.png
+org	Columbia University Vagelos College of Physicians	logo, org, school, columbia university vagelos college of physicians	assets/orgs/Columbia_University_Vagelos_College_of_Physicians.png
+org	Cornell University	logo, org, school, cornell university	assets/orgs/Cornell_University.png
+org	Cursor	logo, org, company, cursor	assets/orgs/Cursor.png
+org	Darden School of Business (UVA)	logo, org, school, darden school of business (uva)	assets/orgs/Darden_School_of_Business_(UVA).png
+org	Dartmouth Tuck School of Business	logo, org, school, dartmouth tuck school of business	assets/orgs/Dartmouth_Tuck_School_of_Business.png
+org	Databricks	logo, org, company, databricks	assets/orgs/Databricks.png
+org	Datadog	logo, org, company, datadog	assets/orgs/Datadog.png
+org	Deloitte	logo, org, company, deloitte	assets/orgs/Deloitte.png
+org	Deutsche Bank	logo, org, company, deutsche bank	assets/orgs/Deutsche_Bank.png
+org	Duke Fuqua School of Business	logo, org, school, duke fuqua school of business	assets/orgs/Duke_Fuqua_School_of_Business.png
+org	Duke University School of Law	logo, org, school, duke university school of law	assets/orgs/Duke_University_School_of_Law.png
+org	Duke University School of Medicine	logo, org, school, duke university school of medicine	assets/orgs/Duke_University_School_of_Medicine.png
+org	EY Parthenon	logo, org, company, ey parthenon	assets/orgs/EY-Parthenon.png
+org	Eli Lilly	logo, org, company, eli lilly	assets/orgs/Eli_Lilly.png
+org	Evercore	logo, org, company, evercore	assets/orgs/Evercore.png
+org	Figma	logo, org, company, figma	assets/orgs/Figma.png
+org	Financial Technology Partners	logo, org, company, financial technology partners	assets/orgs/Financial_Technology_Partners.png
+org	First Round Capital	logo, org, company, first round capital	assets/orgs/First_Round_Capital.png
+org	Ford Motor Company	logo, org, company, ford motor company	assets/orgs/Ford_Motor_Company.png
+org	Founders Fund	logo, org, company, founders fund	assets/orgs/Founders_Fund.png
+org	Gartner	logo, org, company, gartner	assets/orgs/Gartner.png
+org	Genentech	logo, org, company, genentech	assets/orgs/Genentech.png
+org	General Catalyst	logo, org, company, general catalyst	assets/orgs/General_Catalyst.png
+org	Georgetown McCourt School of Public Policy	logo, org, school, georgetown mccourt school of public policy	assets/orgs/Georgetown_McCourt_School_of_Public_Policy.png
+org	Georgetown University Law Center	logo, org, school, georgetown university law center	assets/orgs/Georgetown_University_Law_Center.png
+org	Glean	logo, org, company, glean	assets/orgs/Glean.png
+org	Goldman Sachs	logo, org, company, goldman sachs	assets/orgs/Goldman_Sachs.png
+org	Google	logo, org, company, google	assets/orgs/Google.png
+org	Google DeepMind	logo, org, company, google deepmind	assets/orgs/Google_DeepMind.png
+org	Greycroft	logo, org, company, greycroft	assets/orgs/Greycroft.png
+org	Greylock	logo, org, company, greylock	assets/orgs/Greylock.png
+org	HEC Paris	logo, org, school, hec paris	assets/orgs/HEC_Paris.png
+org	HSBC	logo, org, company, hsbc	assets/orgs/HSBC.png
+org	Haas School of Business (UC Berkeley)	logo, org, school, haas school of business (uc berkeley)	assets/orgs/Haas_School_of_Business_(UC_Berkeley).png
+org	Harvard Business School (HBS)	logo, org, school, harvard business school (hbs)	assets/orgs/Harvard_Business_School_(HBS).png
+org	Harvard Law School	logo, org, school, harvard law school	assets/orgs/Harvard_Law_School.png
+org	Harvard Medical School	logo, org, school, harvard medical school	assets/orgs/Harvard_Medical_School.png
+org	Harvard School of Dental Medicine	logo, org, school, harvard school of dental medicine	assets/orgs/Harvard_School_of_Dental_Medicine.png
+org	Harvard University	logo, org, school, harvard university	assets/orgs/Harvard_University.png
+org	Harvey AI	logo, org, company, harvey ai	assets/orgs/Harvey_AI.png
+org	Hugging Face	logo, org, company, hugging face	assets/orgs/Hugging_Face.png
+org	IBM	logo, org, company, ibm	assets/orgs/IBM.png
+org	INSEAD	logo, org, school, insead	assets/orgs/INSEAD.png
+org	Indiana University Kelley School of Business	logo, org, school, indiana university kelley school of business	assets/orgs/Indiana_University_Kelley_School_of_Business.png
+org	Instacart	logo, org, company, instacart	assets/orgs/Instacart.png
+org	Jefferies	logo, org, company, jefferies	assets/orgs/Jefferies.png
+org	Johns Hopkins School of Medicine	logo, org, school, johns hopkins school of medicine	assets/orgs/Johns_Hopkins_School_of_Medicine.png
+org	Kearney	logo, org, company, kearney	assets/orgs/Kearney.png
+org	Kellogg School of Management	logo, org, school, kellogg school of management	assets/orgs/Kellogg_School_of_Management.png
+org	Klaviyo	logo, org, company, klaviyo	assets/orgs/Klaviyo.png
+org	Kleiner Perkins	logo, org, company, kleiner perkins	assets/orgs/Kleiner_Perkins.png
+org	L.E.K. Consulting	logo, org, company, l.e.k. consulting	assets/orgs/L.E.K._Consulting.png
+org	Lazard	logo, org, company, lazard	assets/orgs/Lazard.png
+org	Leland	logo, org, company, leland	assets/orgs/Leland.png
+org	Lightspeed Venture Partners	logo, org, company, lightspeed venture partners	assets/orgs/Lightspeed_Venture_Partners.png
+org	LinkedIn	logo, org, company, linkedin	assets/orgs/LinkedIn.png
+org	London Business School	logo, org, school, london business school	assets/orgs/London_Business_School.png
+org	Loom	logo, org, company, loom	assets/orgs/Loom.png
+org	Lyft	logo, org, company, lyft	assets/orgs/Lyft.png
+org	MIT Sloan School of Management	logo, org, school, mit sloan school of management	assets/orgs/MIT_Sloan_School_of_Management.png
+org	Massachusetts Institute of Technology	logo, org, school, massachusetts institute of technology	assets/orgs/Massachusetts_Institute_of_Technology.png
+org	Mayo Clinic School of Medicine	logo, org, school, mayo clinic school of medicine	assets/orgs/Mayo_Clinic_School_of_Medicine.png
+org	Meta (Facebook)	logo, org, company, meta (facebook)	assets/orgs/Meta_(Facebook).png
+org	Microsoft	logo, org, company, microsoft	assets/orgs/Microsoft.png
+org	Midjourney	logo, org, company, midjourney	assets/orgs/Midjourney.png
+org	Millennium	logo, org, company, millennium	assets/orgs/Millennium.png
+org	Miro	logo, org, company, miro	assets/orgs/Miro.png
+org	Mistral AI	logo, org, company, mistral ai	assets/orgs/Mistral_AI.png
+org	Monitor Deloitte	logo, org, company, monitor deloitte	assets/orgs/Monitor_Deloitte.png
+org	Morgan Stanley	logo, org, company, morgan stanley	assets/orgs/Morgan_Stanley.png
+org	NBCUniversal	logo, org, company, nbcuniversal	assets/orgs/NBCUniversal.png
+org	NYU Grossman School of Medicine	logo, org, school, nyu grossman school of medicine	assets/orgs/NYU_Grossman_School_of_Medicine.png
+org	NYU School of Law	logo, org, school, nyu school of law	assets/orgs/NYU_School_of_Law.png
+org	NYU Stern School of Business	logo, org, school, nyu stern school of business	assets/orgs/NYU_Stern_School_of_Business.png
+org	Netflix	logo, org, company, netflix	assets/orgs/Netflix.png
+org	New Enterprise Associates (NEA)	logo, org, company, new enterprise associates (nea)	assets/orgs/New_Enterprise_Associates_(NEA).png
+org	Nike	logo, org, company, nike	assets/orgs/Nike.png
+org	Norwest Venture Partners	logo, org, company, norwest venture partners	assets/orgs/Norwest_Venture_Partners.png
+org	Notion	logo, org, company, notion	assets/orgs/Notion.png
+org	Oliver Wyman	logo, org, company, oliver wyman	assets/orgs/Oliver_Wyman.png
+org	OpenAI	logo, org, company, openai	assets/orgs/OpenAI.png
+org	Opendoor	logo, org, company, opendoor	assets/orgs/Opendoor.png
+org	Palantir	logo, org, company, palantir	assets/orgs/Palantir.png
+org	PayPal	logo, org, company, paypal	assets/orgs/PayPal.png
+org	Perplexity AI	logo, org, company, perplexity ai	assets/orgs/Perplexity_AI.png
+org	Pinterest	logo, org, company, pinterest	assets/orgs/Pinterest.png
+org	Plaid	logo, org, company, plaid	assets/orgs/Plaid.png
+org	Podium	logo, org, company, podium	assets/orgs/Podium.png
+org	Princeton School of Public and International Affairs	logo, org, school, princeton school of public and international affairs	assets/orgs/Princeton_School_of_Public_and_International_Affairs.png
+org	Public Investment Fund	logo, org, company, public investment fund	assets/orgs/Public_Investment_Fund.png
+org	PwC	logo, org, company, pwc	assets/orgs/PwC.png
+org	Qualtrics	logo, org, company, qualtrics	assets/orgs/Qualtrics.png
+org	RBC Capital Markets	logo, org, company, rbc capital markets	assets/orgs/RBC_Capital_Markets.png
+org	Ramp	logo, org, company, ramp	assets/orgs/Ramp.png
+org	Redpoint Ventures	logo, org, company, redpoint ventures	assets/orgs/Redpoint_Ventures.png
+org	Retool	logo, org, company, retool	assets/orgs/Retool.png
+org	Rippling	logo, org, company, rippling	assets/orgs/Rippling.png
+org	Robinhood	logo, org, company, robinhood	assets/orgs/Robinhood.png
+org	Runway ML	logo, org, company, runway ml	assets/orgs/Runway_ML.png
+org	Salesforce	logo, org, company, salesforce	assets/orgs/Salesforce.png
+org	Sequoia Capital	logo, org, company, sequoia capital	assets/orgs/Sequoia_Capital.png
+org	Snap Snapchat	logo, org, company, snap snapchat	assets/orgs/Snap_Snapchat.png
+org	Snowflake	logo, org, company, snowflake	assets/orgs/Snowflake.png
+org	SoftBank Vision Fund	logo, org, company, softbank vision fund	assets/orgs/SoftBank_Vision_Fund.png
+org	SpaceX	logo, org, company, spacex	assets/orgs/SpaceX.png
+org	Spark Capital	logo, org, company, spark capital	assets/orgs/Spark_Capital.png
+org	Spotify	logo, org, company, spotify	assets/orgs/Spotify.png
+org	Square Block	logo, org, company, square block	assets/orgs/Square_Block.png
+org	Stability AI	logo, org, company, stability ai	assets/orgs/Stability_AI.png
+org	Stanford Law School	logo, org, school, stanford law school	assets/orgs/Stanford_Law_School.png
+org	Stanford School of Medicine	logo, org, school, stanford school of medicine	assets/orgs/Stanford_School_of_Medicine.png
+org	Stanford University	logo, org, school, stanford university	assets/orgs/Stanford_University.png
+org	Stanford University Graduate School of Business	logo, org, school, stanford university graduate school of business	assets/orgs/Stanford_University_Graduate_School_of_Business.png
+org	Stripe	logo, org, company, stripe	assets/orgs/Stripe.png
+org	Sunrun	logo, org, company, sunrun	assets/orgs/Sunrun.png
+org	T Mobile	logo, org, company, t mobile	assets/orgs/T-Mobile.png
+org	TPG	logo, org, company, tpg	assets/orgs/TPG.png
+org	Target	logo, org, company, target	assets/orgs/Target.png
+org	Temasek	logo, org, company, temasek	assets/orgs/Temasek.png
+org	Texas McCombs School of Business	logo, org, school, texas mccombs school of business	assets/orgs/Texas_McCombs_School_of_Business.png
+org	The University of Chicago	logo, org, school, the university of chicago	assets/orgs/The_University_of_Chicago.png
+org	The Walt Disney Company	logo, org, company, the walt disney company	assets/orgs/The_Walt_Disney_Company.png
+org	The Wharton School	logo, org, school, the wharton school	assets/orgs/The_Wharton_School.png
+org	Tiger Global	logo, org, company, tiger global	assets/orgs/Tiger_Global.png
+org	Toast	logo, org, company, toast	assets/orgs/Toast.png
+org	Together AI	logo, org, company, together ai	assets/orgs/Together_AI.png
+org	Tufts University School of Medicine	logo, org, school, tufts university school of medicine	assets/orgs/Tufts_University_School_of_Medicine.png
+org	UCLA Anderson	logo, org, school, ucla anderson	assets/orgs/UCLA_Anderson.png
+org	UCSF School of Medicine	logo, org, school, ucsf school of medicine	assets/orgs/UCSF_School_of_Medicine.png
+org	UC Berkeley Goldman School of Public Policy	logo, org, school, uc berkeley goldman school of public policy	assets/orgs/UC_Berkeley_Goldman_School_of_Public_Policy.png
+org	UNC Kenan Flagler Business School	logo, org, school, unc kenan flagler business school	assets/orgs/UNC_Kenan-Flagler_Business_School.png
+org	Uber	logo, org, company, uber	assets/orgs/Uber.png
+org	Union Square Ventures	logo, org, company, union square ventures	assets/orgs/Union_Square_Ventures.png
+org	University of California Berkeley	logo, org, school, university of california berkeley	assets/orgs/University_of_California_Berkeley.png
+org	University of California Irvine	logo, org, school, university of california irvine	assets/orgs/University_of_California_Irvine.png
+org	University of Michigan Ross School of Business	logo, org, school, university of michigan ross school of business	assets/orgs/University_of_Michigan_Ross_School_of_Business.png
+org	University of Michigan School of Dentistry	logo, org, school, university of michigan school of dentistry	assets/orgs/University_of_Michigan_School_of_Dentistry.png
+org	University of Notre Dame	logo, org, school, university of notre dame	assets/orgs/University_of_Notre_Dame.png
+org	University of Oxford	logo, org, school, university of oxford	assets/orgs/University_of_Oxford.png
+org	University of Pennsylvania	logo, org, school, university of pennsylvania	assets/orgs/University_of_Pennsylvania.png
+org	University of Pennsylvania Carey Law School	logo, org, school, university of pennsylvania carey law school	assets/orgs/University_of_Pennsylvania_Carey_Law_School.png
+org	University of Pennsylvania School of Dental Medicine	logo, org, school, university of pennsylvania school of dental medicine	assets/orgs/University_of_Pennsylvania_School_of_Dental_Medicine.png
+org	University of Southern California	logo, org, school, university of southern california	assets/orgs/University_of_Southern_California.png
+org	University of Washington	logo, org, school, university of washington	assets/orgs/University_of_Washington.png
+org	Vanderbilt University School of Medicine	logo, org, school, vanderbilt university school of medicine	assets/orgs/Vanderbilt_University_School_of_Medicine.png
+org	Vanta	logo, org, company, vanta	assets/orgs/Vanta.png
+org	Verizon	logo, org, company, verizon	assets/orgs/Verizon.png
+org	Warburg Pincus	logo, org, company, warburg pincus	assets/orgs/Warburg_Pincus.png
+org	Washington University in St. Louis	logo, org, school, washington university in st. louis	assets/orgs/Washington_University_in_St._Louis.png
+org	Wells Fargo Securities	logo, org, company, wells fargo securities	assets/orgs/Wells_Fargo_Securities.png
+org	William Blair	logo, org, company, william blair	assets/orgs/William_Blair.png
+org	Wisconsin School of Business	logo, org, school, wisconsin school of business	assets/orgs/Wisconsin_School_of_Business.png
+org	Writer	logo, org, company, writer	assets/orgs/Writer.png
+org	Y Combinator	logo, org, company, y combinator	assets/orgs/Y_Combinator.png
+org	Yale Law School	logo, org, school, yale law school	assets/orgs/Yale_Law_School.png
+org	Yale School of Management	logo, org, school, yale school of management	assets/orgs/Yale_School_of_Management.png
+org	Zillow	logo, org, company, zillow	assets/orgs/Zillow.png
+illustration	Customer Support	illustration, social, customer, support	assets/illustrations/customer-support.svg
+illustration	Mobile Conversation	illustration, social, mobile, conversation	assets/illustrations/mobile-conversation.svg
+illustration	Announcement	illustration, social, announcement	assets/illustrations/announcement.svg
+illustration	Survey	illustration, social, survey	assets/illustrations/survey.svg
+illustration	Message	illustration, social, message	assets/illustrations/message.svg
+illustration	Market Distribution	illustration, social, market, distribution	assets/illustrations/market-distribution.svg
+illustration	Chat	illustration, social, chat	assets/illustrations/chat.svg
+illustration	Email Marketing	illustration, social, email, marketing	assets/illustrations/email-marketing.svg
+illustration	Megaphone	illustration, social, megaphone	assets/illustrations/megaphone.svg
+illustration	Publicity	illustration, social, publicity	assets/illustrations/publicity.svg
+illustration	Texting	illustration, social, texting	assets/illustrations/texting.svg
+illustration	Newspaper AD	illustration, social, newspaper, ad	assets/illustrations/newspaper-ad.svg
+illustration	Message Delivery	illustration, social, message, delivery	assets/illustrations/message-delivery.svg
+illustration	Handshake	illustration, social, handshake	assets/illustrations/handshake.svg
+illustration	Communication	illustration, social, communication	assets/illustrations/communication.svg
+illustration	Sending Message	illustration, social, sending, message	assets/illustrations/sending-message.svg
+illustration	Segmentation	illustration, social, segmentation	assets/illustrations/segmentation.svg
+illustration	Phone Call	illustration, social, phone, call	assets/illustrations/phone-call.svg
+illustration	Attract Audience	illustration, social, attract, audience	assets/illustrations/attract-audience.svg
+illustration	Financial Connection	illustration, social, financial, connection	assets/illustrations/financial-connection.svg
+illustration	Communication	illustration, social, communication	assets/illustrations/communication-2.svg
+illustration	Notification Bell	illustration, social, notification, bell	assets/illustrations/notification-bell.svg
+illustration	Speech Freedom	illustration, social, speech, freedom	assets/illustrations/speech-freedom.svg
+illustration	Secure Mail	illustration, social, secure, mail	assets/illustrations/secure-mail.svg
+illustration	Dangerous Message	illustration, social, dangerous, message	assets/illustrations/dangerous-message.svg
+illustration	Secure Chat	illustration, social, secure, chat	assets/illustrations/secure-chat.svg
+illustration	Message Marketing	illustration, social, message, marketing	assets/illustrations/message-marketing.svg
+illustration	Message Failed	illustration, social, message, failed	assets/illustrations/message-failed.svg
+illustration	Letter	illustration, social, letter	assets/illustrations/letter.svg
+illustration	Email	illustration, social, email	assets/illustrations/email.svg
+illustration	Messaging	illustration, social, messaging	assets/illustrations/messaging.svg
+illustration	Sending Email	illustration, social, sending, email	assets/illustrations/sending-email.svg
+illustration	Messenger Bird	illustration, social, messenger, bird	assets/illustrations/messenger-bird.svg
+illustration	Global Connection	illustration, social, global, connection	assets/illustrations/global-connection.svg
+illustration	Target Message	illustration, social, target, message	assets/illustrations/target-message.svg
+illustration	Sending Text	illustration, social, sending, text	assets/illustrations/sending-text.svg
+illustration	Marketing Outreach	illustration, social, marketing, outreach	assets/illustrations/marketing-outreach.svg
+illustration	Sending Mail	illustration, social, sending, mail	assets/illustrations/sending-mail.svg
+illustration	Creative Talk	illustration, social, creative, talk	assets/illustrations/creative-talk.svg
+illustration	Deleting Mail	illustration, social, deleting, mail	assets/illustrations/deleting-mail.svg
+illustration	Target Mail	illustration, social, target, mail	assets/illustrations/target-mail.svg
+illustration	Stealing Information	illustration, social, stealing, information	assets/illustrations/stealing-information.svg
+illustration	Open Mail	illustration, social, open, mail	assets/illustrations/open-mail.svg
+illustration	Chat Bubble	illustration, social, chat, bubble	assets/illustrations/chat-bubble.svg
+illustration	Catching email	illustration, social, catching, email	assets/illustrations/catching-email.svg
+illustration	Hologram	illustration, social, hologram	assets/illustrations/hologram.svg
+illustration	Mailing	illustration, social, mailing	assets/illustrations/mailing.svg
+illustration	Audio Message	illustration, social, audio, message	assets/illustrations/audio-message.svg
+illustration	Bottle Message	illustration, social, bottle, message	assets/illustrations/bottle-message.svg
+illustration	Communication Game	illustration, social, communication, game	assets/illustrations/communication-game.svg
+illustration	Attractive Communication	illustration, social, attractive, communication	assets/illustrations/attractive-communication.svg
+illustration	Communication Antenna	illustration, social, communication, antenna	assets/illustrations/communication-antenna.svg
+illustration	Dual Dialogue	illustration, social, dual, dialogue	assets/illustrations/dual-dialogue.svg
+illustration	Message Note	illustration, social, message, note	assets/illustrations/message-note.svg
+illustration	Feedback	illustration, social, feedback	assets/illustrations/feedback.svg
+illustration	Content	illustration, social, content	assets/illustrations/content.svg
+illustration	Instagram Post	illustration, social, instagram, post	assets/illustrations/instagram-post.svg
+illustration	Message Time	illustration, social, message, time	assets/illustrations/message-time.svg
+illustration	String Phone	illustration, social, string, phone	assets/illustrations/string-phone.svg
+illustration	Silence	illustration, social, silence	assets/illustrations/silence.svg
+illustration	Rating	illustration, social, rating	assets/illustrations/rating.svg
+illustration	Customer Service	illustration, social, customer, service	assets/illustrations/customer-service.svg
+illustration	Halloween Greetings	illustration, social, halloween, greetings	assets/illustrations/halloween-greetings.svg
+illustration	Halloween	illustration, social, halloween	assets/illustrations/halloween.svg
+illustration	Hashtag	illustration, social, hashtag	assets/illustrations/hashtag.svg
+illustration	Podcast Mic	illustration, social, podcast, mic	assets/illustrations/podcast-mic.svg
+illustration	Turntable	illustration, social, turntable	assets/illustrations/turntable.svg
+illustration	Clear Chat	illustration, social, clear, chat	assets/illustrations/clear-chat.svg
+illustration	Sweet Comment	illustration, social, sweet, comment	assets/illustrations/sweet-comment.svg
+illustration	Carnival Mask	illustration, social, carnival, mask	assets/illustrations/carnival-mask.svg
+illustration	Halloween Wishes	illustration, social, halloween, wishes	assets/illustrations/halloween-wishes.svg
+illustration	Microphone	illustration, social, microphone	assets/illustrations/microphone.svg
+illustration	Radio Communication	illustration, social, radio, communication	assets/illustrations/radio-communication.svg
+illustration	Spin Wheel	illustration, social, spin, wheel	assets/illustrations/spin-wheel.svg
+illustration	Social Media	illustration, social, social, media	assets/illustrations/social-media.svg
+illustration	Availability	illustration, social, availability	assets/illustrations/availability.svg
+illustration	Contacts	illustration, social, contacts	assets/illustrations/contacts.svg
+illustration	Reactions	illustration, social, reactions	assets/illustrations/reactions.svg
+illustration	Decoration	illustration, social, decoration	assets/illustrations/decoration.svg
+illustration	New Year	illustration, social, new, year	assets/illustrations/new-year.svg
+illustration	Christmas Invitation	illustration, social, christmas, invitation	assets/illustrations/christmas-invitation.svg
+illustration	On Air	illustration, social, on, air	assets/illustrations/on-air.svg
+illustration	Podcast	illustration, social, podcast	assets/illustrations/podcast.svg
+illustration	Broadcast	illustration, social, broadcast	assets/illustrations/broadcast.svg
+illustration	Script Writing	illustration, social, script, writing	assets/illustrations/script-writing.svg
+illustration	Wifi	illustration, social, wifi	assets/illustrations/wifi.svg
+illustration	Modem	illustration, social, modem	assets/illustrations/modem.svg
+illustration	Advertisement	illustration, social, advertisement	assets/illustrations/advertisement.svg
+illustration	Social Speech	illustration, social, social, speech	assets/illustrations/social-speech.svg
+illustration	Digital Profile	illustration, social, digital, profile	assets/illustrations/digital-profile.svg
+illustration	Global Network	illustration, social, global, network	assets/illustrations/global-network.svg
+illustration	Social Connection	illustration, social, social, connection	assets/illustrations/social-connection.svg
+illustration	Public Affairs	illustration, social, public, affairs	assets/illustrations/public-affairs.svg
+illustration	Public Review	illustration, social, public, review	assets/illustrations/public-review.svg
+illustration	Video Ads	illustration, social, video, ads	assets/illustrations/video-ads.svg
+illustration	Social Interaction	illustration, social, social, interaction	assets/illustrations/social-interaction.svg
+illustration	Lead Nurturing	illustration, social, lead, nurturing	assets/illustrations/lead-nurturing.svg
+illustration	Voting	illustration, social, voting	assets/illustrations/voting.svg
+illustration	Group chat	illustration, social, group, chat	assets/illustrations/group-chat.svg
+illustration	Notification	illustration, social, notification	assets/illustrations/notification.svg
+illustration	Calling	illustration, work, calling	assets/illustrations/calling.svg
+illustration	Laptop	illustration, work, laptop	assets/illustrations/laptop.svg
+illustration	Lamp	illustration, work, lamp	assets/illustrations/lamp.svg
+illustration	Files	illustration, work, files	assets/illustrations/files.svg
+illustration	Financial Success	illustration, work, financial, success	assets/illustrations/financial-success.svg
+illustration	Paper Folder	illustration, work, paper, folder	assets/illustrations/paper-folder.svg
+illustration	Presentation Review	illustration, work, presentation, review	assets/illustrations/presentation-review.svg
+illustration	Task Reminder	illustration, work, task, reminder	assets/illustrations/task-reminder.svg
+illustration	Data Review	illustration, work, data, review	assets/illustrations/data-review.svg
+illustration	Calendar	illustration, work, calendar	assets/illustrations/calendar.svg
+illustration	Rocket Launch	illustration, work, rocket, launch	assets/illustrations/rocket-launch.svg
+illustration	Career Growth	illustration, work, career, growth	assets/illustrations/career-growth.svg
+illustration	Money Growth	illustration, work, money, growth	assets/illustrations/money-growth.svg
+illustration	Targeting	illustration, work, targeting	assets/illustrations/targeting.svg
+illustration	Office Document	illustration, work, office, document	assets/illustrations/office-document.svg
+illustration	Success Book	illustration, work, success, book	assets/illustrations/success-book.svg
+illustration	Success Idea	illustration, work, success, idea	assets/illustrations/success-idea.svg
+illustration	Success Cloud	illustration, work, success, cloud	assets/illustrations/success-cloud.svg
+illustration	Business Report	illustration, work, business, report	assets/illustrations/business-report.svg
+illustration	Office Tea	illustration, work, office, tea	assets/illustrations/office-tea.svg
+illustration	Office Chair	illustration, work, office, chair	assets/illustrations/office-chair.svg
+illustration	Risk Management	illustration, work, risk, management	assets/illustrations/risk-management.svg
+illustration	Digital Notes	illustration, work, digital, notes	assets/illustrations/digital-notes.svg
+illustration	Project Planning	illustration, work, project, planning	assets/illustrations/project-planning.svg
+illustration	File Storage	illustration, work, file, storage	assets/illustrations/file-storage.svg
+illustration	Money Track	illustration, work, money, track	assets/illustrations/money-track.svg
+illustration	Printer	illustration, work, printer	assets/illustrations/printer.svg
+illustration	Office Basket	illustration, work, office, basket	assets/illustrations/office-basket.svg
+illustration	Boost Productivity	illustration, work, boost, productivity	assets/illustrations/boost-productivity.svg
+illustration	Documenting Process	illustration, work, documenting, process	assets/illustrations/documenting-process.svg
+illustration	Effort	illustration, work, effort	assets/illustrations/effort.svg
+illustration	Paper Progress	illustration, work, paper, progress	assets/illustrations/paper-progress.svg
+illustration	Highlight	illustration, work, highlight	assets/illustrations/highlight.svg
+illustration	Catching Mail	illustration, work, catching, mail	assets/illustrations/catching-mail.svg
+illustration	Data Collapse	illustration, work, data, collapse	assets/illustrations/data-collapse.svg
+illustration	Creative Mind	illustration, work, creative, mind	assets/illustrations/creative-mind.svg
+illustration	Rapid Rise	illustration, work, rapid, rise	assets/illustrations/rapid-rise.svg
+illustration	Signing Paper	illustration, work, signing, paper	assets/illustrations/signing-paper.svg
+illustration	Problem Solving	illustration, work, problem, solving	assets/illustrations/problem-solving.svg
+illustration	Blueprint	illustration, work, blueprint	assets/illustrations/blueprint.svg
+illustration	Pen	illustration, work, pen	assets/illustrations/pen.svg
+illustration	Stamp	illustration, work, stamp	assets/illustrations/stamp.svg
+illustration	Paper Message	illustration, work, paper, message	assets/illustrations/paper-message.svg
+illustration	Strategic Move	illustration, work, strategic, move	assets/illustrations/strategic-move.svg
+illustration	Productivity Rocket	illustration, work, productivity, rocket	assets/illustrations/productivity-rocket.svg
+illustration	Saving Data	illustration, work, saving, data	assets/illustrations/saving-data.svg
+illustration	Paper Bundle	illustration, work, paper, bundle	assets/illustrations/paper-bundle.svg
+illustration	Productivity	illustration, work, productivity	assets/illustrations/productivity.svg
+illustration	Virtual Assistant	illustration, work, virtual, assistant	assets/illustrations/virtual-assistant.svg
+illustration	Strategic Planning	illustration, work, strategic, planning	assets/illustrations/strategic-planning.svg
+illustration	Research	illustration, work, research	assets/illustrations/research.svg
+illustration	Aiming	illustration, work, aiming	assets/illustrations/aiming.svg
+illustration	Project Report	illustration, work, project, report	assets/illustrations/project-report.svg
+illustration	Briefcase	illustration, work, briefcase	assets/illustrations/briefcase.svg
+illustration	Fishing Data	illustration, work, fishing, data	assets/illustrations/fishing-data.svg
+illustration	Unexpected Outcome	illustration, work, unexpected, outcome	assets/illustrations/unexpected-outcome.svg
+illustration	Location	illustration, work, location	assets/illustrations/location.svg
+illustration	Painting	illustration, work, painting	assets/illustrations/painting.svg
+illustration	Data Cart	illustration, work, data, cart	assets/illustrations/data-cart.svg
+illustration	Modem	illustration, work, modem	assets/illustrations/modem-2.svg
+illustration	Air conditioner	illustration, work, air, conditioner	assets/illustrations/air-conditioner.svg
+illustration	Data CD	illustration, work, data, cd	assets/illustrations/data-cd.svg
+illustration	Writing	illustration, work, writing	assets/illustrations/writing.svg
+illustration	Pencil	illustration, work, pencil	assets/illustrations/pencil.svg
+illustration	Calculator	illustration, work, calculator	assets/illustrations/calculator.svg
+illustration	Balancing Data	illustration, work, balancing, data	assets/illustrations/balancing-data.svg
+illustration	Project File	illustration, work, project, file	assets/illustrations/project-file.svg
+illustration	Data	illustration, work, data	assets/illustrations/data.svg
+illustration	Performance Report	illustration, work, performance, report	assets/illustrations/performance-report.svg
+illustration	Brain Power	illustration, work, brain, power	assets/illustrations/brain-power.svg
+illustration	Reward	illustration, work, reward	assets/illustrations/reward.svg
+illustration	Problem Solving	illustration, work, problem, solving	assets/illustrations/problem-solving-2.svg
+illustration	Pyramid Solution	illustration, work, pyramid, solution	assets/illustrations/pyramid-solution.svg
+illustration	Tactics	illustration, work, tactics	assets/illustrations/tactics.svg
+illustration	Team Work	illustration, work, team, work	assets/illustrations/team-work.svg
+illustration	Blocks	illustration, work, blocks	assets/illustrations/blocks.svg
+illustration	Financial Performance	illustration, work, financial, performance	assets/illustrations/financial-performance.svg
+illustration	Shredding Paper	illustration, work, shredding, paper	assets/illustrations/shredding-paper.svg
+illustration	Hand Fan	illustration, work, hand, fan	assets/illustrations/hand-fan.svg
+illustration	Extinguisher	illustration, work, extinguisher	assets/illustrations/extinguisher.svg
+illustration	Data Halving	illustration, work, data, halving	assets/illustrations/data-halving.svg
+illustration	Mission	illustration, work, mission	assets/illustrations/mission.svg
+illustration	Global Collaboration	illustration, work, global, collaboration	assets/illustrations/global-collaboration.svg
+illustration	Connection Strategy	illustration, work, connection, strategy	assets/illustrations/connection-strategy.svg
+illustration	Safe Data	illustration, work, safe, data	assets/illustrations/safe-data.svg
+illustration	Team Lunch	illustration, work, team, lunch	assets/illustrations/team-lunch.svg
+illustration	Controlling Time	illustration, work, controlling, time	assets/illustrations/controlling-time.svg
+illustration	Productivity Key	illustration, work, productivity, key	assets/illustrations/productivity-key.svg
+illustration	Grip On time	illustration, work, grip, on, time	assets/illustrations/grip-on-time.svg
+illustration	Increasing Time	illustration, work, increasing, time	assets/illustrations/increasing-time.svg
+illustration	Action Time	illustration, work, action, time	assets/illustrations/action-time.svg
+illustration	Balancing Time	illustration, work, balancing, time	assets/illustrations/balancing-time.svg
+illustration	Bowling Strike	illustration, work, bowling, strike	assets/illustrations/bowling-strike.svg
+illustration	Saving Time	illustration, work, saving, time	assets/illustrations/saving-time.svg
+illustration	Resting Time	illustration, work, resting, time	assets/illustrations/resting-time.svg
+illustration	Workload	illustration, work, workload	assets/illustrations/workload.svg
+illustration	Secure Communication	illustration, work, secure, communication	assets/illustrations/secure-communication.svg
+illustration	Joint Effort	illustration, work, joint, effort	assets/illustrations/joint-effort.svg
+illustration	Team Communication	illustration, work, team, communication	assets/illustrations/team-communication.svg
+illustration	Hourglass	illustration, growth, hourglass	assets/illustrations/hourglass.svg
+illustration	Trophy	illustration, growth, trophy	assets/illustrations/trophy.svg
+illustration	Success Celebration	illustration, growth, success, celebration	assets/illustrations/success-celebration.svg
+illustration	Unlock Potential	illustration, growth, unlock, potential	assets/illustrations/unlock-potential.svg
+illustration	Ideation	illustration, growth, ideation	assets/illustrations/ideation.svg
+illustration	Success Flag	illustration, growth, success, flag	assets/illustrations/success-flag.svg
+illustration	Growth Arrow	illustration, growth, growth, arrow	assets/illustrations/growth-arrow.svg
+illustration	Directional Board	illustration, growth, directional, board	assets/illustrations/directional-board.svg
+illustration	Growth Strategy	illustration, growth, growth, strategy	assets/illustrations/growth-strategy.svg
+illustration	Solution	illustration, growth, solution	assets/illustrations/solution.svg
+illustration	Winning Trophy	illustration, growth, winning, trophy	assets/illustrations/winning-trophy.svg
+illustration	Luck	illustration, growth, luck	assets/illustrations/luck.svg
+illustration	Economic Success	illustration, growth, economic, success	assets/illustrations/economic-success.svg
+illustration	Success Key	illustration, growth, success, key	assets/illustrations/success-key.svg
+illustration	Quill Pen	illustration, growth, quill, pen	assets/illustrations/quill-pen.svg
+illustration	Financial Target	illustration, growth, financial, target	assets/illustrations/financial-target.svg
+illustration	Bounce Rate	illustration, growth, bounce, rate	assets/illustrations/bounce-rate.svg
+illustration	Success Goal	illustration, growth, success, goal	assets/illustrations/success-goal.svg
+illustration	Asset	illustration, growth, asset	assets/illustrations/asset.svg
+illustration	Forecasting	illustration, growth, forecasting	assets/illustrations/forecasting.svg
+illustration	Prize Money	illustration, growth, prize, money	assets/illustrations/prize-money.svg
+illustration	Time Management	illustration, growth, time, management	assets/illustrations/time-management.svg
+illustration	Receiving Money	illustration, growth, receiving, money	assets/illustrations/receiving-money.svg
+illustration	Cherries	illustration, growth, cherries	assets/illustrations/cherries.svg
+illustration	Growth Mindset	illustration, growth, growth, mindset	assets/illustrations/growth-mindset.svg
+illustration	Celebration	illustration, growth, celebration	assets/illustrations/celebration.svg
+illustration	Success Story	illustration, growth, success, story	assets/illustrations/success-story.svg
+illustration	Investment	illustration, growth, investment	assets/illustrations/investment.svg
+illustration	Making Money	illustration, growth, making, money	assets/illustrations/making-money.svg
+illustration	Financially Strong	illustration, growth, financially, strong	assets/illustrations/financially-strong.svg
+illustration	Business Growth	illustration, growth, business, growth	assets/illustrations/business-growth.svg
+illustration	Cake	illustration, growth, cake	assets/illustrations/cake.svg
+illustration	Slow Success	illustration, growth, slow, success	assets/illustrations/slow-success.svg
+illustration	Lottery	illustration, growth, lottery	assets/illustrations/lottery.svg
+illustration	Success Graph	illustration, growth, success, graph	assets/illustrations/success-graph.svg
+illustration	Output	illustration, growth, output	assets/illustrations/output.svg
+illustration	Key	illustration, growth, key	assets/illustrations/key.svg
+illustration	Incomplete Plan	illustration, growth, incomplete, plan	assets/illustrations/incomplete-plan.svg
+illustration	File Backup	illustration, growth, file, backup	assets/illustrations/file-backup.svg
+illustration	Project Report	illustration, growth, project, report	assets/illustrations/project-report-2.svg
+illustration	Startup Planning	illustration, growth, startup, planning	assets/illustrations/startup-planning.svg
+illustration	Success Roadmap	illustration, growth, success, roadmap	assets/illustrations/success-roadmap.svg
+illustration	Checklist	illustration, growth, checklist	assets/illustrations/checklist.svg
+illustration	Personal Development	illustration, growth, personal, development	assets/illustrations/personal-development.svg
+illustration	Digital Notes	illustration, growth, digital, notes	assets/illustrations/digital-notes-2.svg
+illustration	Stationery	illustration, growth, stationery	assets/illustrations/stationery.svg
+illustration	Target Goal	illustration, growth, target, goal	assets/illustrations/target-goal.svg
+illustration	Insurance Policy	illustration, growth, insurance, policy	assets/illustrations/insurance-policy.svg
+illustration	Plan	illustration, growth, plan	assets/illustrations/plan.svg
+illustration	Deep Learning	illustration, growth, deep, learning	assets/illustrations/deep-learning.svg
+illustration	Study Lamp	illustration, growth, study, lamp	assets/illustrations/study-lamp.svg
+illustration	Success Ladder	illustration, growth, success, ladder	assets/illustrations/success-ladder.svg
+illustration	Success	illustration, growth, success	assets/illustrations/success.svg
+illustration	Promotion Celebration	illustration, growth, promotion, celebration	assets/illustrations/promotion-celebration.svg
+illustration	Experience	illustration, growth, experience	assets/illustrations/experience.svg
+illustration	Award	illustration, growth, award	assets/illustrations/award.svg
+illustration	Academic Success	illustration, growth, academic, success	assets/illustrations/academic-success.svg
+illustration	Weightlifting	illustration, growth, weightlifting	assets/illustrations/weightlifting.svg
+illustration	Workout	illustration, growth, workout	assets/illustrations/workout.svg
+illustration	Profit	illustration, growth, profit	assets/illustrations/profit.svg
+illustration	Financial Strategy	illustration, growth, financial, strategy	assets/illustrations/financial-strategy.svg
+illustration	Hanging	illustration, growth, hanging	assets/illustrations/hanging.svg
+illustration	Financial Formula	illustration, growth, financial, formula	assets/illustrations/financial-formula.svg
+illustration	Degree Roll	illustration, growth, degree, roll	assets/illustrations/degree-roll.svg
+illustration	Wealth Wish	illustration, growth, wealth, wish	assets/illustrations/wealth-wish.svg
+illustration	Best Movie	illustration, growth, best, movie	assets/illustrations/best-movie.svg
+illustration	Best Employee	illustration, growth, best, employee	assets/illustrations/best-employee.svg
+illustration	Fitness Juice	illustration, growth, fitness, juice	assets/illustrations/fitness-juice.svg
+illustration	Education Cost	illustration, growth, education, cost	assets/illustrations/education-cost.svg
+illustration	Graduation	illustration, growth, graduation	assets/illustrations/graduation.svg
+illustration	Coin	illustration, growth, coin	assets/illustrations/coin.svg
+illustration	Leadership	illustration, growth, leadership	assets/illustrations/leadership.svg
+illustration	Milestone Achievement	illustration, growth, milestone, achievement	assets/illustrations/milestone-achievement.svg
+illustration	Knowledge	illustration, growth, knowledge	assets/illustrations/knowledge.svg
+illustration	Mental Growth	illustration, growth, mental, growth	assets/illustrations/mental-growth.svg
+illustration	Financial Growth	illustration, growth, financial, growth	assets/illustrations/financial-growth.svg
+illustration	Rating Star	illustration, growth, rating, star	assets/illustrations/rating-star.svg
+illustration	Gemstone	illustration, growth, gemstone	assets/illustrations/gemstone.svg
+illustration	Achievement Certificate	illustration, growth, achievement, certificate	assets/illustrations/achievement-certificate.svg
+illustration	Brain Power	illustration, growth, brain, power	assets/illustrations/brain-power-2.svg
+illustration	Wealth Workout	illustration, growth, wealth, workout	assets/illustrations/wealth-workout.svg
+illustration	Note Reminder	illustration, growth, note, reminder	assets/illustrations/note-reminder.svg
+illustration	Mental Health	illustration, growth, mental, health	assets/illustrations/mental-health.svg
+illustration	Winner	illustration, growth, winner	assets/illustrations/winner.svg
+illustration	Painting Award	illustration, growth, painting, award	assets/illustrations/painting-award.svg
+illustration	Degree	illustration, growth, degree	assets/illustrations/degree.svg
+illustration	Sports Trophy	illustration, growth, sports, trophy	assets/illustrations/sports-trophy.svg
+illustration	Musical Talent	illustration, growth, musical, talent	assets/illustrations/musical-talent.svg
+illustration	Emotions	illustration, growth, emotions	assets/illustrations/emotions.svg
+illustration	Success Mindset	illustration, growth, success, mindset	assets/illustrations/success-mindset.svg
+illustration	Music Record	illustration, growth, music, record	assets/illustrations/music-record.svg
+illustration	Diet Plan	illustration, growth, diet, plan	assets/illustrations/diet-plan.svg
+illustration	Mind Control	illustration, growth, mind, control	assets/illustrations/mind-control.svg
+illustration	Drum	illustration, growth, drum	assets/illustrations/drum.svg
+illustration	Digital Art	illustration, growth, digital, art	assets/illustrations/digital-art.svg
+illustration	Spray Can	illustration, growth, spray, can	assets/illustrations/spray-can.svg
+illustration	Academic Award	illustration, growth, academic, award	assets/illustrations/academic-award.svg
+illustration	Affirmation	illustration, growth, affirmation	assets/illustrations/affirmation.svg
+illustration	Generate Income	illustration, growth, generate, income	assets/illustrations/generate-income.svg
+illustration	International Study	illustration, growth, international, study	assets/illustrations/international-study.svg
+expert	Ade D.	expert, headshot, person, ade d.	assets/experts/ade-d.jpg
+expert	Alessandro V.	expert, headshot, person, alessandro v.	assets/experts/alessandro-v.jpg
+expert	Alex H.	expert, headshot, person, alex h.	assets/experts/alex-h.jpg
+expert	Anant S.	expert, headshot, person, anant s.	assets/experts/anant-s.jpg
+expert	Ava B.	expert, headshot, person, ava b.	assets/experts/ava-b.jpg
+expert	Braden A.	expert, headshot, person, braden a.	assets/experts/braden-a.jpg
+expert	Claudia P.	expert, headshot, person, claudia p.	assets/experts/claudia-p.jpg
+expert	Dionysis S.	expert, headshot, person, dionysis s.	assets/experts/dionysis-s.jpg
+expert	Emily T.	expert, headshot, person, emily t.	assets/experts/emily-t.jpg
+expert	Gregory G.	expert, headshot, person, gregory g.	assets/experts/gregory-g.jpg
+expert	Isabela U.	expert, headshot, person, isabela u.	assets/experts/isabela-u.jpg
+expert	Jiali Y.	expert, headshot, person, jiali y.	assets/experts/jiali-y.jpg
+expert	Joscha B.	expert, headshot, person, joscha b.	assets/experts/joscha-b.jpg
+expert	Laura B.	expert, headshot, person, laura b.	assets/experts/laura-b.jpg
+expert	Meghna S.	expert, headshot, person, meghna s.	assets/experts/meghna-s.jpg
+expert	Mia T.	expert, headshot, person, mia t.	assets/experts/mia-t.jpg
+expert	Nneoma U.	expert, headshot, person, nneoma u.	assets/experts/nneoma-u.jpg
+expert	Ryan P.	expert, headshot, person, ryan p.	assets/experts/ryan-p.jpg
+expert	Soven B.	expert, headshot, person, soven b.	assets/experts/soven-b.jpg
+expert	Spencer S.	expert, headshot, person, spencer s.	assets/experts/spencer-s.jpg
+expert	Steven L.	expert, headshot, person, steven l.	assets/experts/steven-l.jpg
+expert	Susan L.	expert, headshot, person, susan l.	assets/experts/susan-l.jpg
+expert	Theo M.	expert, headshot, person, theo m.	assets/experts/theo-m.jpg
+logo	Logo on white	intro, outro, logo, animation	assets/logo/logo-white.mp4
+logo	Logo on black	intro, outro, logo, animation	assets/logo/logo-black.mp4
+logo	Logo on sky	intro, outro, logo, animation	assets/logo/logo-sky.mp4
+logo	Logo on water	intro, outro, logo, animation	assets/logo/logo-water.mp4
+logo	Mark on white	intro, outro, logo, animation	assets/logo/mark-white.mp4
+logo	Mark on black	intro, outro, logo, animation	assets/logo/mark-black.mp4
+scene	AI assessment launch film · 1	scene, intro, ai assessment launch film	assets/scenes/leland-ai-assessment-1.mp4
+scene	AI assessment launch film · 2	scene, outro, ai assessment launch film	assets/scenes/leland-ai-assessment-2.mp4
+scene	Clips launch film · 2	scene, product, clips launch film	assets/scenes/leland-clips-launch-v8-2.mp4
+scene	Clips launch film · 3	scene, product, clips launch film	assets/scenes/leland-clips-launch-v8-3.mp4
+scene	Clips launch film · 4	scene, product, clips launch film	assets/scenes/leland-clips-launch-v8-4.mp4
+scene	Clips launch film · 5	scene, outro, clips launch film	assets/scenes/leland-clips-launch-v8-5.mp4
+scene	Jobs launch film · 1	scene, product, jobs launch film	assets/scenes/leland-jobs-v13-1.mp4
+scene	Jobs launch film · 2	scene, text, jobs launch film	assets/scenes/leland-jobs-v13-2.mp4
+scene	Jobs launch film · 3	scene, text, jobs launch film	assets/scenes/leland-jobs-v13-3.mp4
+scene	Jobs launch film · 4	scene, product, jobs launch film	assets/scenes/leland-jobs-v13-4.mp4
+scene	Jobs launch film · 5	scene, outro, jobs launch film	assets/scenes/leland-jobs-v13-5.mp4
+scene	One conversation · 1	scene, intro, one conversation	assets/scenes/onconversation-1.mp4
+scene	One conversation · 2	scene, text, one conversation	assets/scenes/onconversation-2.mp4
+scene	One conversation · 3	scene, outro, one conversation	assets/scenes/onconversation-3.mp4
+scene	Get there · 1	scene, product, get there	assets/scenes/get-there-with-the-people-whove-been-there-1.mp4
+scene	Get there · 2	scene, product, get there	assets/scenes/get-there-with-the-people-whove-been-there-2.mp4
+scene	Get there · 3	scene, product, get there	assets/scenes/get-there-with-the-people-whove-been-there-3.mp4
+scene	Get there · 4	scene, product, get there	assets/scenes/get-there-with-the-people-whove-been-there-4.mp4
+scene	Get there · 5	scene, product, get there	assets/scenes/get-there-with-the-people-whove-been-there-5.mp4
+scene	Get there · 6	scene, product, get there	assets/scenes/get-there-with-the-people-whove-been-there-6.mp4
+scene	Get there · 7	scene, product, get there	assets/scenes/get-there-with-the-people-whove-been-there-7.mp4
+scene	Get there · 8	scene, product, get there	assets/scenes/get-there-with-the-people-whove-been-there-8.mp4
+scene	Get there · 9	scene, outro, get there	assets/scenes/get-there-with-the-people-whove-been-there-9.mp4
+scene	Community outcomes · 1	scene, intro, community outcomes	assets/scenes/community-outcomes-v4-preview-1.mp4
+scene	Community outcomes · 2	scene, product, community outcomes	assets/scenes/community-outcomes-v4-preview-2.mp4
+scene	Community outcomes · 3	scene, product, community outcomes	assets/scenes/community-outcomes-v4-preview-3.mp4
+scene	Community outcomes · 4	scene, product, community outcomes	assets/scenes/community-outcomes-v4-preview-4.mp4
+scene	Community outcomes · 5	scene, product, community outcomes	assets/scenes/community-outcomes-v4-preview-5.mp4
+scene	Community outcomes · 6	scene, product, community outcomes	assets/scenes/community-outcomes-v4-preview-6.mp4
+scene	Community outcomes · 7	scene, product, community outcomes	assets/scenes/community-outcomes-v4-preview-7.mp4
+scene	Community outcomes · 8	scene, outro, community outcomes	assets/scenes/community-outcomes-v4-preview-8.mp4
+gif	From using AI to [building with it].	ladder, levels, framing, agents, orchestration	assets/gifs/ladder.gif
+gif	[Hours back], every week.	time, roi, before-after, productivity	assets/gifs/hours-back.gif
+gif	Built on [your work], not examples.	workflow, personal, system, objection	assets/gifs/your-work.gif
+gif	Everyone is a [builder].	team, culture, adoption, spread	assets/gifs/builder-mindset.gif
+gif	An agent that [owns the job].	agent, autonomous, loop, automation	assets/gifs/ai-employee.gif
+gif	The five levels, [one on the next].	levels, program, framing, stack, aibp	assets/gifs/five-levels.gif
+gif	Before by hand, [after it runs].	before-after, workflow, roi, ui, aibp	assets/gifs/before-after.gif
+gif	Live, [together].	live, cohort, sessions, people, aibp	assets/gifs/cohort.gif
+gif	Built on [your company's work].	use case, workflow, logos, personal, aibp	assets/gifs/your-use-case.gif
+gif	Skills, agents, workflows, [one system].	system, stack, agents, workflows, aibp	assets/gifs/one-system.gif
+gif	Real names, [real backgrounds].	experts, trust, community, names, flip	assets/gifs/real-names.gif
+gif	One conversation could [open the door].	community, question, expert, conversation, illustration	assets/gifs/one-conversation.gif
+gif	Get there, with the people [who've been there].	tagline, brand, photo, stairs, community	assets/gifs/get-there.gif
+gif	Your feed is built around [your goal].	feed, goal, product, ui, community	assets/gifs/your-feed.gif
+gif	[Own your future.]	brand, sting, lockup, tagline, yellow	assets/gifs/own-your-future.gif
+gif	A license is not [adoption].	b2b, adoption, licenses, gap, building	assets/gifs/licensed-vs-used.gif
+gif	Support in [layers].	b2b, offer, layers, foundations, engineers	assets/gifs/layered-support.gif
+gif	Momentum before the [holidays].	b2b, timing, october, holidays, urgency	assets/gifs/why-october.gif
+gif	Leaders first, then [every team].	b2b, waves, rollout, leadership, phased	assets/gifs/waves.gif
+gif	One person, [more output].	b2b, agents, output, headcount, leverage	assets/gifs/manager-of-agents.gif
+gif	Level one opens the [door].	b2b, levels, infrastructure, gate, unlock	assets/gifs/foundation-gate.gif
+gif	Your best people have [day jobs].	b2b, champion, calendar, expert, objection	assets/gifs/day-jobs.gif
+gif	Progress you can [show the board].	b2b, measurement, fluency, engagement, impact	assets/gifs/measured.gif
+gif	One system, not [two silos].	b2b, silos, change management, duplication, one system	assets/gifs/silos.gif
+gif	Experts who have [been there].	b2b, experts, matched, summit, trail	assets/gifs/been-there.gif
+font	Season Mix Medium	font, type, season, mix, medium	fonts/SeasonMix-Medium.woff2
+font	Macan Book	font, type, macan, book	fonts/Macan-Book.woff2
+font	Macan Medium	font, type, macan, medium	fonts/Macan-Medium.woff2
+font	Macan SemiBold	font, type, macan, semibold	fonts/Macan-SemiBold.woff2
+font	Macan Book, plain question mark	font, type, macan, book, plain, question, mark	fonts/Macan-Book-Q.woff2
+font	Macan Medium, plain question mark	font, type, macan, medium, plain, question, mark	fonts/Macan-Medium-Q.woff2
+font	Macan SemiBold, plain question mark	font, type, macan, semibold, plain, question, mark	fonts/Macan-SemiBold-Q.woff2
+leo	Leo, the animated face	leo, face, animated, logo, pack	assets/leo/leo-pack.zip
+orb	Thinking orb, thinking	orb, thinking, loader, animated, mascot	assets/orb/orb-pack.zip
+orb	Thinking orb, at rest	orb, thinking, loader, animated, mascot	assets/orb/orb-pack.zip
+orb	Thinking orb, busy	orb, thinking, loader, animated, mascot	assets/orb/orb-pack.zip
+orb	Thinking orb, correct	orb, thinking, loader, animated, mascot	assets/orb/orb-pack.zip
+flat	Clock, minute hand pushed back	illustration, flat, wide	assets/illus/flat/clock.jpg
+flat	Door opening onto light	illustration, flat, wide	assets/illus/flat/door.jpg
+flat	Three keys on one ring	illustration, flat, wide	assets/illus/flat/keys.jpg
+flat	Hand holding a photo print	illustration, flat, square	assets/illus/flat/image.jpg
+flat	Finger on the tallest bar of a slide	illustration, flat, square	assets/illus/flat/deck.jpg
+flat	Door opening onto light	illustration, flat, tall	assets/illus/flat/door-v.jpg
+flat	Pendant lamp pulled on	illustration, flat, tall	assets/illus/flat/lamp-v.jpg
+flat	Tape measure beside a growing bar	illustration, flat, tall	assets/illus/flat/tape-v.jpg
+flat	Hand on a clapperboard	illustration, flat, square	assets/illus/flat/video.jpg

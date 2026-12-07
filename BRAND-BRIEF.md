@@ -3,14 +3,8 @@
 Source of truth: `brand/board.html` (the living brand board). Open it in a browser. Everything below is derived from it.
 
 
-## Leonardo 3.0 rules (Oct 29, 2026, from Michael)
-1. White is the default field (#FFFFFF). Beige/paper are occasional, not everywhere. One field color per tile.
-2. No eyebrow text. No small caps label above a headline ("ABOUT LELAND", "WHAT WE HEARD"). No subcopy under it. The headline stands alone.
-3. Yellow is an accent, used sparingly, never as a background and never under or behind text. The lockup may sit on yellow; words may not.
-4. #3963D7 (the Follow-button blue) is UI, not brand. Never use it in assets. The brand blue is #80ACED. On light fields the accent phrase is #80ACED, used sparingly.
-5. Text limits per slide/tile: headline ≤ 10 words; body ≤ 40 words total; ≤ 3 items. If a slide needs more, it is two slides.
-6. Illustrate the concept instead of describing it. One illustration or diagram per slide, large. Claude does not draw illustrations; it writes the ChatGPT image prompt (see assets/illus/PROMPTS.md), the image is generated there, dropped into assets/illus/, and the renderer picks it up. Diagrams (timelines, layers, grids) are drawn in code.
-7. Type: Season Mix headlines, Macan body. At most two body sizes on a slide.
+## Rules
+The rules are Leonardo 3's and live in one place: skills/leonardo-3/references/rules.md (1 to 60) and video.md (61 on). Where this brief disagrees with a rule, the rule wins. LE's Skill page shows them.
 
 ## Palette update (Nov 25, 2026, from Michael's colour board)
 Sampled from the board he sent. Five steps per family, dark to light; blank steps on the board are not defined yet.

@@ -53,8 +53,8 @@ async function session(request, db) {
 }
 
 const door = (clientId, domain) => `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LE</title>
-<style>html,body{height:100%;margin:0;background:#fff}body{display:grid;place-items:center;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;color:#0f0f10}
-main{display:grid;justify-items:center;gap:36px}h1{margin:0;font-size:34px;font-weight:500;letter-spacing:-.01em}p{margin:0;font-size:14px;color:#b3261e;min-height:18px}</style>
+<style>html,body{height:100%;margin:0;background:#fff}body{display:grid;place-items:center;font-family:Macan,system-ui,sans-serif;color:#0f0f10}@font-face{font-family:Macan;src:url(/fonts/Macan-SemiBold-Q.woff2);font-weight:600}
+main{display:grid;justify-items:center;gap:36px}h1{margin:0;font-size:34px;font-weight:600;letter-spacing:-.01em}p{margin:0;font-size:14px;color:#b3261e;min-height:18px}</style>
 <script src="https://accounts.google.com/gsi/client" async defer></script></head><body><main><h1>LE</h1><div id="g"></div><p id="e"></p></main>
 <script>
 function done(r){fetch('/auth/google',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({credential:r.credential})}).then(function(x){return x.json()}).then(function(j){if(j.ok)location.reload();else document.getElementById('e').textContent=j.error})}
@@ -82,6 +82,8 @@ export async function onRequest({ request, env, next }) {
     } catch (e) { return json({ ok: false, error: 'Sign in with your @' + domain + ' Google account.' }, 403); }
   }
 
+  /* the one file anyone may load: the font the sign-in page is set in */
+  if (url.pathname === '/fonts/Macan-SemiBold-Q.woff2') return next();
   const me = await session(request, env.DB);
   if (!me) {
     const page = request.method === 'GET' && (request.headers.get('accept') || '').includes('text/html');

@@ -404,130 +404,31 @@ async function renderMotion(){
 
 /* ---------- brand: the board and the brief, then the chat interface guidelines whole ---------- */
 function renderBrand(){
+  /* Brand is what Leland looks like: the things themselves. The rules about using them are on the Skill page; how things move is on Motion. */
   const sw=(n,hex,dark)=>`<div style="background:${hex}${dark?';color:#fff':''}"><b>${n}</b><span>${hex}</span></div>`;
   const board=byGroup('photo').filter(a=>/^photo-board-([1-9]|10)$/.test(a.id));
-  const sec=(title,body,list)=>`<section><h2>${title}</h2>${body}${rules(list)}</section>`;
+  const sec=(title,body)=>`<section><h2>${title}</h2>${body}</section>`;
   $('brandbody').innerHTML=`
   <div class="board"><iframe src="brand/board.html" title="Leland 2.0 brand board"></iframe></div>
-  ${sec('Leonardo 3.0 rules','',brief('Leonardo 3.0 rules'))}
-  ${sec('Colour',`<div class="sw">${sw('Yellow','#FFD96F')}${sw('Blue','#80ACED')}${sw('Slate','#869AA6',1)}${sw('Beige','#F3F1E6')}${sw('Tan','#EBD4B5')}${sw('Paper','#F9F8F3')}${sw('Ink','#010101',1)}${sw('White','#FFFFFF')}</div>`,briefPaletteRules())}
-  ${sec('Lockup',`<div class="lockups"><div><img src="assets/brand/logo.svg" alt=""></div><div style="background:#80ACED"><img src="assets/brand/logo-white.svg" alt=""></div><div style="background:#010101"><img src="assets/brand/logo-white.svg" alt=""></div><div style="background:#FFD96F"><img src="assets/brand/mark.svg" class="mk" alt=""></div></div>`,brief('Lockups'))}
-  ${sec('Type',`<div class="typebox"><div><span class="s">${esc(((M.brand.taglines||[])[3])||'')}</span><small>Season Mix 500</small></div><div><span class="m">${esc((M.brand.pitch||{}).oneliner||'')}</span><small>Macan 400 / 500 / 600</small></div></div>`,brief('Type'))}
-  ${sec('Photography',`<div class="rows">${photoRows(board)}</div>`,brief('Photography'))}
-  ${sec('Illustration',`<div class="illrow">${byGroup('illustration').filter((a,i)=>i%37===0).slice(0,8).map(a=>`<div onclick="openAsset('${a.id}')" ${tip(a)}><img src="${a.src}" alt=""></div>`).join('')}</div>`,brief('Illustration'))}
+  ${sec('Colour',`<div class="sw">${sw('White','#FFFFFF')}${sw('Ink','#010101',1)}${sw('Body','#222222',1)}${sw('Blue','#4362D0',1)}${sw('Blue fill','#89ABE8')}${sw('Yellow','#F9DA7F')}${sw('Slate','#8A99A5',1)}${sw('Beige','#F3F1E6')}</div>`)}
+  ${sec('Lockup',`<div class="lockups"><div><img src="assets/brand/logo.svg" alt=""></div><div style="background:#010101"><img src="assets/brand/logo-white.svg" alt=""></div><div style="background:#89ABE8"><img src="assets/brand/logo-white.svg" alt=""></div><div><img src="assets/brand/mark.svg" class="mk" alt=""></div></div>`)}
+  ${sec('Type',`<div class="typebox"><div><span class="s">${esc(((M.brand.taglines||[])[3])||'')}</span><small>Season Mix 500</small></div><div><span class="m">${esc((M.brand.pitch||{}).oneliner||'')}</span><small>Macan 400 / 500 / 600</small></div></div>`)}
+  ${sec('Photography',`<div class="rows">${photoRows(board)}</div>`)}
+  ${sec('Illustration',`<div class="illrow">${byGroup('illustration').filter((a,i)=>i%37===0).slice(0,8).map(a=>`<div onclick="openAsset('${a.id}')" ${tip(a)}><img src="${a.src}" alt=""></div>`).join('')}</div>`)}
   <iframe id="guide" src="brand/chat-guidelines.html" title="Chat interface guidelines" scrolling="no"></iframe>`}
-addEventListener('message',e=>{if(e.origin===location.origin&&e.data&&e.data.leGuideH&&$('guide'))$('guide').style.height=e.data.leGuideH+'px'});
 
-/* ---------- the skill: assembled from the repository's own documents ---------- */
-const PUBLIC='https://mwatterson1991.github.io/LE/';
-function SKILL(b){b=b||(/^https?:\/\/(localhost|127\.)/.test(base())||location.protocol==='file:'?PUBLIC:base());
-  const groups={};M.assets.forEach(a=>groups[a.group]=(groups[a.group]||0)+1);const n=g=>groups[g]||0;
-  const org=byGroup('org').find(a=>/stanford/i.test(a.title))||byGroup('org')[0]||{};const ph=byGroup('photo').find(a=>/stairs/i.test(a.title))||byGroup('photo')[0]||{};
-  const num=l=>l.map((r,i)=>`${i+1}. ${r}`).join('\n'),dash=l=>l.map(r=>`- ${r}`).join('\n');
-  const v=COPY.voice||{};
-  return `---
-name: le
-description: LE is Leland's repository of marketing work — the images, photos, logos, GIFs, films, fonts, taglines and posts people draw from — plus the brand rules. Use it whenever making any Leland marketing asset (post, image, deck, video, email, page) to fetch the approved asset or line and stay inside the rules. Trigger on "Leland asset", "on brand", "launch kit", "/le".
----
-# LE — Leland's repository
-
-LE is the repository. You are the hands. Nobody needs to open LE to use it.
-
-## 1. Read these first
-- Manifest, every asset: ${b}data/manifest.json
-- Copy, every line with its source: ${b}data/copy.json
-- Brand brief: ${b}BRAND-BRIEF.md
-- Sales-deck rules: ${b}SALES-DECK.md
-- Chat interface guidelines (logo, orb, voice, answers, widgets, icons, type, colour, images, intro, section screens, motion, scores, ten rules): ${b}brand/chat-guidelines.html
-- Brand board: ${b}brand/board.html
-
-Fetch the manifest and the brief before making anything. If a file cannot be fetched, say so; do not work from memory.
-
-## 2. Leonardo 3.0 rules (verbatim from BRAND-BRIEF.md)
-${num(brief('Leonardo 3.0 rules'))}
-
-## 3. Fetch an asset by group and title
-\`manifest.assets[]\` is a flat list. Every entry has \`id\`, \`type\`, \`group\`, \`title\`, \`tags[]\` and \`src\`. \`src\` is relative: the file is at ${b} + src.
-
-1. Pick the group from the table below.
-2. Filter \`assets\` to that group.
-3. Match the ask against \`title\` first, then \`tags\`, case-insensitive. If several match, prefer the title that starts with the ask.
-4. Return ${b} + \`src\`. If nothing matches, say so and offer the closest titles. Never invent an asset or a URL.
-
-Example: the ask is "the ${org.title} logo" → group \`org\`, title "${org.title}" → ${b}${org.src}
-Example: the ask is "a photo of someone on stairs" → group \`photo\`, title "${ph.title}" → ${b}${ph.src}
-
-| group | what it is | count | extra fields |
-|---|---|---|---|
-| photo | photography, true size | ${n('photo')} | w, h, thumb |
-| background | sky, texture and abstract fields | ${n('background')} | thumb |
-| hero, header, card, aibp, aipost | launch kit images we posted | ${n('hero')+n('header')+n('card')+n('aibp')+n('aipost')} | thumb |
-| expert | expert headshots | ${n('expert')} | thumb |
-| flat | flat illustrations, one large per image (JPG) | ${n('flat')} | w, h, thumb, shape (wide, square or tall) |
-| illustration | blue line illustrations (SVG) | ${n('illustration')} | set |
-| graphic | brand lockups and product graphics | ${n('graphic')} | dark (needs a dark field) |
-| org | school and company logos | ${n('org')} | kind (school or company), mono.black, mono.white |
-| icon | interface icons (SVG) | ${n('icon')} | |
-| gif | looping sales and marketing concepts | ${n('gif')} | mp4, poster |
-| film, kit | finished films | ${n('film')+n('kit')} | poster, duration |
-| scene | single scenes cut from the films | ${n('scene')} | style (intro, text, product, outro), from, poster |
-| music | film soundtracks | ${n('music')} | duration |
-| font | Season Mix and Macan (woff2) | ${n('font')} | family, weight, plainQuestionMark |
-| leo, orb | the mascot: Leo, the animated face, and the thinking orb (zips) | ${n('leo')+n('orb')} | preview, files |
-
-Photo titles describe the scene or the action. Never describe a person by race or ethnicity when choosing, captioning or tagging a photo.
-
-## 4. Copy
-Use lines from \`copy.json\` as they are written; every item has \`kind\`, \`text\`, \`for\`, \`platform\` and \`source\`. Do not write new marketing copy when a line exists. The shelves are \`tagline\` and \`post\`; \`headline\`, \`hook\`, \`cta\`, \`subject\`, \`ad\`, \`bio\` and \`quote\` are in the file too.
-
-Approved taglines: ${(M.brand.taglines||[]).join(' · ')}
-
-Voice (copy.json → voice.summary): ${v.summary||''}
-
-Voice rules (copy.json → voice.rules, verbatim):
-${num(v.rules||[])}
-
-## 5. Brand (verbatim from BRAND-BRIEF.md)
-Palette rules: ${briefPaletteRules().join(' ')}
-
-Type:
-${dash(brief('Type'))}
-
-Lockups:
-${dash(brief('Lockups'))}
-
-Photography:
-${dash(brief('Photography'))}
-
-Illustration:
-${dash(brief('Illustration'))}
-
-## 6. Fonts
-- Season Mix 500: ${b}fonts/SeasonMix-Medium.woff2
-- Macan 400 / 500 / 600 with a plain question mark: ${b}fonts/Macan-Book-Q.woff2, ${b}fonts/Macan-Medium-Q.woff2, ${b}fonts/Macan-SemiBold-Q.woff2
-- From the chat interface guidelines: "A plain question mark, never Macan's." Use the -Q files, or map U+003F to Helvetica Neue in CSS: \`@font-face{font-family:'QMark';src:local('Helvetica Neue'),local('Helvetica'),local('Arial');unicode-range:U+003F}\` and put 'QMark' first in the font stack.
-
-## 7. Guardrails (verbatim from the launch kit, manifest.brand.guardrails)
-${dash(M.brand.guardrails||[])}
-
-## 8. Decks
-Follow ${b}SALES-DECK.md. It sits on top of the Leonardo 3.0 rules, which still govern fields, type, lockup and text limits.
-
-## 9. Image types (LE → Make → Image)
-${(window.TEMPLATES||[]).map((t,i)=>`${i+1}. ${t.name} (\`${t.id}\`): ${t.desc}`).join('\n')}
-
-In every image type, figures inside Macan text are set in Helvetica Neue at the size of the words beside them. Logos in a ranked list appear on every row or on none.
-`}
-/* a small reader for the skill's own markdown */
-function mdHTML(md){const inl=s=>esc(s).replace(/`([^`]+)`/g,'<code>$1</code>').replace(/(https?:\/\/[^\s<,]+[^\s<,.])/g,'<a href="$1" target="_blank" rel="noopener">$1</a>');
-  const L=md.split('\n');let h='',i=0;
-  if(L[0]==='---'){const e=L.indexOf('---',1);h+=`<pre>${esc(L.slice(1,e).join('\n'))}</pre>`;i=e+1}
-  for(;i<L.length;i++){const l=L[i];
-    if(/^# /.test(l)){continue}
-    if(/^## /.test(l)){h+=`<h2>${inl(l.slice(3))}</h2>`;continue}
-    if(/^\|/.test(l)){const rows=[];while(i<L.length&&/^\|/.test(L[i])){rows.push(L[i]);i++}i--;const cells=r=>r.split('|').slice(1,-1).map(c=>c.trim());h+=`<table>${rows.filter(r=>!/^\|[-| ]+\|$/.test(r)).map((r,k)=>`<tr>${cells(r).map(c=>k?`<td>${inl(c)}</td>`:`<th>${inl(c)}</th>`).join('')}</tr>`).join('')}</table>`;continue}
-    if(/^(\d+\.|-) /.test(l)){const ol=/^\d/.test(l);const items=[];while(i<L.length&&/^(\d+\.|-) /.test(L[i])){items.push(L[i].replace(/^(\d+\.|-) /,''));i++}i--;h+=ol?`<ul class="rules">${items.map((t,k)=>`<li><span>${k+1}</span><div>${inl(t)}</div></li>`).join('')}</ul>`:`<ul class="dash">${items.map(t=>`<li>${inl(t)}</li>`).join('')}</ul>`;continue}
-    if(l.trim())h+=`<p>${inl(l)}</p>`}
-  return h}
-function renderSkill(){$('skillbody').innerHTML=mdHTML(SKILL())}
-function downloadSkill(){dl(new Blob([SKILL()],{type:'text/markdown'}),'SKILL.md');toast('Downloaded')}
+/* ---------- the skill: Leonardo 3. Its rules are the only rules; they are read from the skill's own files so the page never drifts from what Claude follows ---------- */
+const SKILLDIR='skills/leonardo-3/';let RULES='';
+function ruleBlocks(md){ /* -> [{title, rules:[{n,text,sub:[]}]}] : headings and numbered rules only */
+  const out=[];let cur=null,last=null;md.split('\n').forEach(l=>{let m;
+    if((m=l.match(/^## (.+)/))){cur={title:m[1].replace(/\s*\(.*\)\s*$/,''),rules:[]};out.push(cur);last=null}
+    else if(cur&&(m=l.match(/^(\d+)\. (.+)/))){last={n:+m[1],text:m[2],sub:[]};cur.rules.push(last)}
+    else if(last&&(m=l.match(/^\s+- (.+)/)))last.sub.push(m[1])});
+  return out.filter(b=>b.rules.length)}
+const ruleHTML=r=>`<li id="rule-${r.n}"><span>${r.n}</span><div>${inlineMd(r.text)}${r.sub.length?`<ul class="sub">${r.sub.map(x=>`<li>${inlineMd(x)}</li>`).join('')}</ul>`:''}${window.DODONT&&DODONT[r.n]?ddHTML(r.n):''}</div></li>`;
+const inlineMd=t=>esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/`([^`]+)`/g,'<code>$1</code>');
+async function renderSkill(){
+  const get=async f=>{try{return await (await fetch(SKILLDIR+'references/'+f)).text()}catch(e){return ''}};
+  const [r,v]=await Promise.all([get('rules.md'),get('video.md')]);RULES=r;
+  const part=(name,md)=>`<h2 class="part">${name}</h2>`+ruleBlocks(md).map(b=>`<section><h3>${esc(b.title)}</h3><ul class="rules num">${b.rules.map(ruleHTML).join('')}</ul></section>`).join('');
+  $('skillbody').innerHTML=part('Rules',r)+part('Video rules',v)}

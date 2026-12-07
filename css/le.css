@@ -14,7 +14,7 @@
   --sky:#80ACED;--sky-bg:#EEF4FD;--sun:#F4C766;
   --font:'QMark','Macan',-apple-system,BlinkMacSystemFont,sans-serif;
   --display:'QMark','Season','Season Mix',Georgia,serif;
-  --helv:'Helvetica Neue',Helvetica,Arial,sans-serif;
+  --helv:var(--font); /* Helvetica is retired from LE's interface: everything is Macan */
   --mono:ui-monospace,SFMono-Regular,Menlo,monospace;
   --r:6px;--ease:cubic-bezier(.2,.8,.2,1);
   --navw:220px;--gut:48px;
@@ -46,7 +46,7 @@ h3{font-size:14px;font-weight:500}
 .top{height:72px;display:flex;align-items:center}
 .logo{width:var(--navw);padding-left:36px;display:flex;align-items:center;gap:5px;text-decoration:none;flex:none}
 .logo .lmw{width:36px;margin-left:-6px}
-.logo .le{font-family:var(--helv);font-weight:500;font-size:17px;letter-spacing:-.01em;line-height:1;color:var(--ink)}
+.logo .le{font-family:var(--font);font-weight:600;font-size:18px;letter-spacing:-.01em;line-height:1;color:var(--ink)}
 .lmw{position:relative;aspect-ratio:1;width:100%;display:block}
 .lmw svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .lmi .ink{fill:#0b0b0b}.lmw.white .lmi .ink{fill:#fff}
@@ -71,10 +71,10 @@ h3{font-size:14px;font-weight:500}
 .sugg .none{padding:10px;font-size:14px;color:var(--g2)}
 
 .app{display:flex;height:calc(100% - 72px)}
-.side{width:var(--navw);flex:none;padding:20px 0 0 36px;display:flex;flex-direction:column;gap:9px;font-family:var(--helv);font-size:14px}
+.side{width:var(--navw);flex:none;padding:20px 0 0 36px;display:flex;flex-direction:column;gap:12px;font-family:var(--font);font-size:16px;font-weight:600;letter-spacing:-.01em}
 .side a{color:var(--g2);text-decoration:none;transition:color .2s;align-self:flex-start;display:flex;align-items:center;gap:9px}
-#navlib{display:flex;flex-direction:column;gap:9px;margin-bottom:22px}
-.side .ti{width:15px;height:15px;flex:none;background:currentColor;-webkit-mask:center/contain no-repeat;mask:center/contain no-repeat}
+#navlib{display:flex;flex-direction:column;gap:12px;margin-bottom:26px}
+.side .ti{width:17px;height:17px;flex:none;background:currentColor;-webkit-mask:center/contain no-repeat;mask:center/contain no-repeat}
 .side a:hover{color:var(--g1)}.side a.on{color:var(--ink)}
 /* the gutter is always reserved, so a short shelf and a long one start at the same x */
 .main{flex:1;min-width:0;overflow-y:auto;overflow-x:hidden;scrollbar-gutter:stable;position:relative}
@@ -356,3 +356,31 @@ h2+.rules,.lead+.rules{margin-top:0}
 .utbl .n{font-family:var(--helv);text-align:right;font-variant-numeric:tabular-nums}
 .utbl td.g{color:var(--g2)}
 #usage h2{font-size:22px;font-weight:500;letter-spacing:-.02em;margin:0 0 14px}
+
+/* ---------- skill page: the rules, each with its number ---------- */
+.skill h2.part{font-size:28px;font-weight:500;letter-spacing:-.03em;margin:56px 0 8px}.skill h2.part:first-child{margin-top:0}
+.skill h3{font-size:17px;font-weight:600;margin:36px 0 14px}
+.skill .rules.num{margin-top:0;gap:12px}
+.skill .rules.num>li{grid-template-columns:40px 1fr}
+.skill .rules .sub{list-style:disc;margin:8px 0 0 18px;display:flex;flex-direction:column;gap:4px;color:var(--g1)}
+.skill code{font-family:var(--mono);font-size:.9em}
+
+/* do and don't, two small frames under a rule */
+.dd{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:14px 0 18px;max-width:720px}
+.dd figure{margin:0}.dd figcaption{font-size:14px;font-weight:500;margin-top:8px}.dd figure:first-child figcaption{color:var(--g2)}
+.dd .f{aspect-ratio:16/9;border:1px solid var(--line);border-radius:var(--r);position:relative;overflow:hidden;background:#fff;container-type:inline-size;color:#010101}
+.dd .pad{position:absolute;inset:0;padding:7cqw;display:flex;flex-direction:column;justify-content:center}
+.dd .h{font-family:var(--display);font-weight:500;font-size:7.4cqw;line-height:1.04;letter-spacing:-.03em}
+.dd .b{font-style:normal;color:#4362D0}
+.dd .eb{font-size:2.4cqw;letter-spacing:.14em;text-transform:uppercase;margin-bottom:2.4cqw;color:#555}
+.dd .bars{display:flex;flex-direction:column;gap:1.6cqw;margin-top:3cqw}.dd .bars i{height:1.5cqw;border-radius:1cqw;background:#e4e4e4}
+.dd .two{display:grid;grid-template-columns:1fr 1fr;gap:3cqw;margin-top:3cqw}
+.dd .split{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr}.dd .split .pad{position:relative}
+.dd .ph{background:#eee center/cover no-repeat}.dd .ph.full{position:absolute;inset:0}
+.dd .over{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.dd .ctr{position:absolute;inset:0;display:grid;place-items:center}.dd .ctr.three{grid-template-columns:repeat(3,22%);justify-content:center;gap:4cqw;align-content:center}
+.dd .cd{background:#fff;border:1px solid #e4e4e4;border-radius:2cqw;padding:3cqw;box-shadow:0 1.5cqw 4cqw rgba(0,0,0,.1)}.dd .cd .bars{margin-top:0}
+.dd .mk{width:22cqw;height:22cqw}.dd .mk.sm{width:6cqw;height:6cqw}
+.dd .row5{position:absolute;inset:0;display:grid;grid-template-columns:repeat(5,1fr);gap:2cqw;padding:0 5cqw;align-content:center}.dd .row5 i{aspect-ratio:4/5;border:1px solid #e4e4e4;border-radius:1cqw;background:#fff}
+.dd .rank{display:flex;align-items:center;gap:3cqw}.dd .rank span{width:8cqw;height:8cqw;border-radius:50%;background:#F9DA7F;display:grid;place-items:center;font-size:4cqw;font-weight:600;flex:none}
+.dd .ln{display:block;height:.4cqw;background:#4362D0;width:30%;margin-top:4cqw}
