@@ -143,7 +143,7 @@ function pickAsset(id){if(state.kind==='image'){setField(dkey,id)}else if(state.
 const LIB=[
  ['images','Images',[['kit','Launch kit',['hero','header','card']],['bg','Backgrounds',['background'],a=>!a.ai],['photo','Photos',['photo']],['expert','Experts',['expert']],['flat','Illustrations',['flat']],['illustration','Line illustrations',['illustration']],['graphic','Graphics',['graphic']],['org','Logos',['org']],['icon','Icons',['icon']],['ai','AI',['background','aibp','aipost'],a=>a.ai]],'image'],
  ['gifs','GIFs',[['gif','Sales and marketing',['gif']]],'recurring'],
- ['videos','Videos',[['film','Films',['film','kit']],['io','Intros and outros',['logo']],['scene','Scenes',['scene']],['music','Music',['music']]],'video'],
+ ['videos','Videos',[['launch','Product launches',['launch']],['film','Films',['film','kit']],['io','Intros and outros',['logo']],['scene','Scenes',['scene']],['music','Music',['music']]],'video'],
  ['mascot','Mascot',[['leo','Leo',['leo']],['orb','Thinking orb',['orb']]],'mark'],
  ['copy','Copy',[['tagline','Taglines',[]],['voice','Voice',[]],['post','Posts',[]]],'quote'],
  ['fonts','Fonts',[['font','Fonts',['font']]],'text']];
@@ -158,7 +158,7 @@ const subOf=k=>{for(const t of LIB)for(const s of t[2])if(s[0]===k)return {tab:t
 const CHIPS={ai:[['all','All'],['bg','Backgrounds'],['kit','Launch kit']],scene:[['all','All'],['intro','Intros'],['text','Text'],['product','Product'],['outro','Outros']],org:[['all','All'],['school','Schools'],['company','Companies']],illustration:[['all','All'],['social','Communication'],['work','Work'],['growth','Growth']],post:[['all','All'],['community','Community'],['aibp','AI Builder'],['coaching','Coaching'],['jobs','Jobs']]};
 function renderTabs(){const on=isOn('lib'),cur=state.q||!on?null:subOf(state.tab).tab[0];
   /* the library's sections are the left-hand menu */
-  $('navlib').innerHTML=LIB.map(([k,n,subs,ic])=>`<a class="${cur===k?'on':''}" href="#lib/${subs[0][0]}">${tabIcon(ic)}${n}</a>`).join('');
+  $('navlib').innerHTML=LIB.map(([k,n,subs])=>`<a class="${cur===k?'on':''}" href="#lib/${subs[0][0]}">${n}</a>`).join('');
   $('libh').textContent=state.q?'Search':subOf(state.tab).tab[1]}
 function renderChips(){const {tab,sub}=subOf(state.tab);const el=$('chips');if(state.q){el.innerHTML='';return}
   let h=tab[2].length>1?tab[2].map(s=>`<button class="${s[0]===sub[0]?'on':''}" onclick="go('lib','${s[0]}')">${s[1]}</button>`).join(''):'';
@@ -173,7 +173,7 @@ function card(a,act){
   if(a.type==='copy')return `<button class="line ${a.kind}" onclick="copyText(${js(a.text)},'Copied')">${esc(plain(a.text))}</button>`;
   if(a.type==='font')return fontRow(a);
   if(a.type==='pack')return `<div class="card pack" ${on}><div class="th"><iframe src="${a.preview}" title="" tabindex="-1" loading="lazy"></iframe></div></div>`;
-  if(a.type==='video')return `<div class="card vid" ${on} onmouseenter="hoverPlay(this,1)" onmouseleave="hoverPlay(this,0)"><div class="th" style="background-image:url('${a.poster}')"><video muted loop playsinline preload="none" data-src="${a.src}" data-at="${a.at||0}" style="object-position:50% ${a.focus==null?50:a.focus}%"></video></div></div>`;
+  if(a.type==='video')return `<div class="card vid" ${on} onmouseenter="hoverPlay(this,1)" onmouseleave="hoverPlay(this,0)"><div class="th" style="background-image:url('${a.poster}')"><video muted loop playsinline preload="none" data-src="${a.src}" data-at="${a.at||0}" style="object-position:50% ${a.focus==null?50:a.focus}%"></video></div>${a.group==='launch'?`<div class="cap">${esc(a.title)}</div>`:''}</div>`;
   if(a.type==='gif')return `<div class="card gif" ${on} onmouseenter="this.querySelector('img').src='${a.src}'" onmouseleave="this.querySelector('img').src='${a.poster}'"><div class="th"><img loading="lazy" src="${a.poster}" alt=""></div></div>`;
   if(a.type==='audio')return `<div class="card" ${on}><div class="th" style="background-image:url('${a.thumb}')"></div><div class="t">${esc(a.title)}</div></div>`;
   if(a.type==='icon')return `<div class="card" ${on}><div class="th icon"><img loading="lazy" src="${a.src}" alt=""></div></div>`;
@@ -206,7 +206,7 @@ function renderLib(){
   if(t==='voice'){g.className='voice';g.innerHTML=voiceHTML();return}
   const items=shelfItems(sub).filter(chipMatch);
   if(t==='photo'||t==='flat'){g.className='rows';g.innerHTML=photoRows(items);return}
-  g.className=({icon:'grid icons',film:'grid three',io:'grid three',scene:'grid three',gif:'grid three',leo:'grid three',orb:'grid three',graphic:'grid three',org:'grid orgs',illustration:'grid ills',expert:'grid people',tagline:'lines',post:'posts',font:'fonts'})[t]||'grid';
+  g.className=({icon:'grid icons',film:'grid three',launch:'grid two',io:'grid three',scene:'grid three',gif:'grid three',leo:'grid three',orb:'grid three',graphic:'grid three',org:'grid orgs',illustration:'grid ills',expert:'grid people',tagline:'lines',post:'posts',font:'fonts'})[t]||'grid';
   g.innerHTML=items.map(a=>card(a)).join('')||'<div class="empty">Nothing matches.</div>'}
 
 /* ---------- search: a typed-through placeholder, suggestions as you type ---------- */
@@ -431,4 +431,18 @@ async function renderSkill(){
   const get=async f=>{try{return await (await fetch(SKILLDIR+'references/'+f)).text()}catch(e){return ''}};
   const [r,v]=await Promise.all([get('rules.md'),get('video.md')]);RULES=r;
   const part=(name,md)=>`<h2 class="part">${name}</h2>`+ruleBlocks(md).map(b=>`<section><h3>${esc(b.title)}</h3><ul class="rules num">${b.rules.map(ruleHTML).join('')}</ul></section>`).join('');
-  $('skillbody').innerHTML=part('Rules',r)+part('Video rules',v)}
+  $('skillbody').innerHTML=ADD+part('Rules',r)+part('Video rules',v)}
+/* how to add the skill, in Claude's own menu names (support.claude.com, Use skills in Claude) */
+const ADD=`<h2 class="part">Add it to Claude</h2><ol class="steps">
+<li>Download Leonardo 3 with the button above. Keep it as a zip.</li>
+<li>In Claude, open Settings, then Capabilities, and turn on Code execution and file creation. It may be called Create and edit files.</li>
+<li>Open Customize, then Skills.</li>
+<li>Click +, then Create skill, then Upload a skill.</li>
+<li>Choose the zip. Leonardo 3 appears in your list. Switch it on.</li>
+<li>Remove any older Leonardo skill from the same list, so Claude does not pick it.</li>
+</ol>
+<h2 class="part">Use it</h2><ol class="steps">
+<li>Start a chat and type /leonardo, or ask for anything to be made on brand for Leland.</li>
+<li>Give it your own words. Leonardo does not write headlines.</li>
+<li>It hands back one file you can open, share or present.</li>
+</ol>`;

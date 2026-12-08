@@ -10,6 +10,9 @@ PICKS = {
  'film-leland-ai-assessment': 7.5 / 12,                         # the score on the laptop
  'film-leland-jobs-film-v31': 3.5 / 12,                         # the curated job list
  'film-leland-clips-launch-film-v8': 8.5 / 12,                  # the wall of clips
+ 'film-leland-self-paced-courses': 1.5 / 8,                    # the course card
+ 'film-leonardo-3': 1.5 / 8,                                    # LE
+ 'film-leland-gift-cards': 1.5 / 8,                             # both cards
  'film-onconversation': 4.5 / 12,                               # the expert about to reply
  'film-get-there-with-the-people-whove-been-there': 0.5 / 12,   # walking up to the court
  'film-community-outcomes-v4-preview': 2.5 / 12,                # the video post in the feed

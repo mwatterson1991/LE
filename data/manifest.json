@@ -1032,8 +1032,8 @@
   {
    "id": "film-leland-ai-assessment",
    "type": "video",
-   "group": "film",
-   "title": "AI assessment launch film",
+   "group": "launch",
+   "title": "AI assessment",
    "ratio": "16/9",
    "src": "assets/films/leland-ai-assessment.mp4",
    "poster": "assets/films/posters/film-leland-ai-assessment.jpg",
@@ -1050,8 +1050,8 @@
   {
    "id": "film-leland-jobs-film-v31",
    "type": "video",
-   "group": "film",
-   "title": "Jobs launch film",
+   "group": "launch",
+   "title": "Jobs",
    "sub": "Your next job is already looking for you.",
    "ratio": "16/9",
    "src": "assets/films/leland-jobs-film-v31.mp4",
@@ -1068,8 +1068,8 @@
   {
    "id": "film-leland-clips-launch-film-v8",
    "type": "video",
-   "group": "film",
-   "title": "Clips launch film",
+   "group": "launch",
+   "title": "Clips",
    "sub": "Increase your reach, with Clips.",
    "ratio": "16/9",
    "src": "assets/films/leland-clips-launch-film-v8.mp4",
@@ -1082,6 +1082,64 @@
    ],
    "audio": "assets/audio/leland-clips-launch-film-v8.mp3",
    "at": 19.83,
+   "focus": 50
+  },
+  {
+   "id": "film-leland-self-paced-courses",
+   "type": "video",
+   "group": "launch",
+   "title": "Self-paced courses",
+   "src": "assets/films/leland-self-paced-courses.mp4",
+   "poster": "assets/films/posters/film-leland-self-paced-courses.jpg",
+   "duration": 40,
+   "ratio": "16/9",
+   "tags": [
+    "film",
+    "product launch",
+    "courses",
+    "self-paced",
+    "consulting",
+    "launch"
+   ],
+   "at": 7.44,
+   "focus": 50
+  },
+  {
+   "id": "film-leonardo-3",
+   "type": "video",
+   "group": "launch",
+   "title": "Leonardo 3",
+   "src": "assets/films/leonardo-3.mp4",
+   "poster": "assets/films/posters/film-leonardo-3.jpg",
+   "duration": 59,
+   "ratio": "16/9",
+   "tags": [
+    "film",
+    "product launch",
+    "leonardo",
+    "le",
+    "skill",
+    "launch"
+   ],
+   "at": 11.02,
+   "focus": 50
+  },
+  {
+   "id": "film-leland-gift-cards",
+   "type": "video",
+   "group": "launch",
+   "title": "Gift cards",
+   "src": "assets/films/leland-gift-cards.mp4",
+   "poster": "assets/films/posters/film-leland-gift-cards.jpg",
+   "duration": 14,
+   "ratio": "16/9",
+   "tags": [
+    "film",
+    "product launch",
+    "gift card",
+    "launch"
+   ],
+   "at": 2.7,
    "focus": 50
   },
   {
