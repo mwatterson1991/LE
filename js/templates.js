@@ -279,7 +279,7 @@
       { key: 'head', label: 'Headline', type: 'text', max: 60 }
     ],
     /* headline: data/copy.json c-049 (tagline) */
-    defaults: { ill: 'flat-door-v', head: 'Own your future.' },
+    defaults: { ill: 'flat-lamp-v', head: 'Own your future.' },
     render: async function (x, W, H, d, h) {
       var f = frame(W, H), g = halves(W, H, f);
       fill(x, W, H, PAL.white);

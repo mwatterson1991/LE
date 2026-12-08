@@ -13813,7 +13813,7 @@
    "type": "gif",
    "group": "gif",
    "title": "One conversation could [open the door].",
-   "sub": "Two speech bubbles, then a door opens.",
+   "sub": "Two speech bubbles, then the sky opens.",
    "src": "assets/gifs/one-conversation.gif",
    "mp4": "assets/gifs/one-conversation.mp4",
    "poster": "assets/gifs/one-conversation.jpg",
@@ -14305,22 +14305,6 @@
    ]
   },
   {
-   "id": "flat-door",
-   "type": "image",
-   "group": "flat",
-   "title": "Door opening onto light",
-   "src": "assets/illus/flat/door.jpg",
-   "thumb": "assets/illus/flat/door-thumb.jpg",
-   "w": 1536,
-   "h": 864,
-   "shape": "wide",
-   "tags": [
-    "illustration",
-    "flat",
-    "wide"
-   ]
-  },
-  {
    "id": "flat-keys",
    "type": "image",
    "group": "flat",
@@ -14366,22 +14350,6 @@
     "illustration",
     "flat",
     "square"
-   ]
-  },
-  {
-   "id": "flat-door-v",
-   "type": "image",
-   "group": "flat",
-   "title": "Door opening onto light",
-   "src": "assets/illus/flat/door-v.jpg",
-   "thumb": "assets/illus/flat/door-v-thumb.jpg",
-   "w": 1024,
-   "h": 1280,
-   "shape": "tall",
-   "tags": [
-    "illustration",
-    "flat",
-    "tall"
    ]
   },
   {

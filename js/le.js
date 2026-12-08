@@ -204,9 +204,11 @@ function renderLib(){
   const {sub}=subOf(state.tab);const t=sub[0];renderTabs();renderChips();const g=$('grid');
   if(state.q){const q=state.q;g.className='grid';g.innerHTML=allItems().filter(a=>hay(a).includes(q)).slice(0,300).map(a=>card(a)).join('')||'<div class="empty">Nothing matches.</div>';return}
   if(t==='voice'){g.className='voice';g.innerHTML=voiceHTML();return}
-  const items=shelfItems(sub).filter(chipMatch);
+  let items=shelfItems(sub).filter(chipMatch);
+  /* backgrounds: clouds first, then the motion blurs, each run ordered by colour (blue, green, gold, orange), then the rest */
+  if(t==='bg'){const o=['bg-sky-1','bg-sky-2','photo-board-1','photo-nature-clouds','photo-nature-water','bg-traveler','photo-nature-trees','photo-nature-flowers','photo-nature-wheat','photo-nature-clay','bg-crosswalk','bg-halftone'];const k=a=>{const i=o.indexOf(a.id);return i<0?99:i};items=items.slice().sort((a,b)=>k(a)-k(b))}
   if(t==='photo'||t==='flat'){g.className='rows';g.innerHTML=photoRows(items);return}
-  g.className=({icon:'grid icons',film:'grid three',launch:'grid two',io:'grid three',scene:'grid three',gif:'grid three',leo:'grid three',orb:'grid three',graphic:'grid three',org:'grid orgs',illustration:'grid ills',expert:'grid people',tagline:'lines',post:'posts',font:'fonts'})[t]||'grid';
+  g.className=({icon:'grid icons',film:'grid three',launch:'grid two',bg:'grid bg2',io:'grid three',scene:'grid three',gif:'grid three',leo:'grid three',orb:'grid three',graphic:'grid three',org:'grid orgs',illustration:'grid ills',expert:'grid people',tagline:'lines',post:'posts',font:'fonts'})[t]||'grid';
   g.innerHTML=items.map(a=>card(a)).join('')||'<div class="empty">Nothing matches.</div>'}
 
 /* ---------- search: a typed-through placeholder, suggestions as you type ---------- */

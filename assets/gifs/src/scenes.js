@@ -77,8 +77,8 @@ ladder(A,tl){const cols=[0,1,2,3,4].map(i=>el(A,'',i*130,440-i*92,118,92+i*92,''
   who.forEach(([s,n],i)=>{const x=i*220,g=el(A,'',x,120,200,240,'','background:#f1f1f1;border-radius:18px');const f=ph(A,E+s+'.jpg',x,120,200,240,'opacity:0');const t=txt(A,n,x,376,'');
     tl.from(g,{opacity:0,y:20,duration:.5},T-.3+i*.1).to(f,{opacity:1,duration:.6},T+.7+i*.9).from(t,{opacity:0,y:8,duration:.4},T+1+i*.9)})},
 
-/* A question. An answer. Then the door opens. */
-'one-conversation'(A,tl){const d=ph(A,F+'door.jpg',0,0,640,360);d.classList.add('sh');
+/* A question. An answer. Then the sky opens. */
+'one-conversation'(A,tl){const d=ph(A,'../../img/sky-1.jpg',0,0,640,360);d.classList.add('sh');
   const q=el(A,'c',0,392,330,76,lines([100,62],76,22,22,220));face(q,'ryan-p',14,14,48,'border-radius:50%;position:absolute');
   const a=el(A,'c',310,484,330,76,lines([100,74],76,22,22,220));ph(a,B+'board-11.webp',14,14,48,48,'border-radius:50%;position:absolute');
   tl.from(q,{...pop},T-.2).from(a,{...pop},T+.8).from(d,{clipPath:'inset(100% 0 0 0 round 18px)',duration:1.1,ease:'power2.inOut'},T+1.7).fromTo(d,{backgroundSize:'112%'},{backgroundSize:'100%',duration:1.6},T+1.7)},
@@ -122,8 +122,8 @@ waves(A,tl){const f=FACES.slice(0,15).map((s,i)=>face(A,s,(i%5)*131,(i/5|0)*131+
     for(let i=0;i<5;i++){const s=sheet(A,x,410-i*62,130,70,[60,100]);tl.from(s,{y:-40,opacity:0,duration:.45},T+.6+i*.55+c*.18)}});
   tl.from(f,{...pop},T-.3)},
 
-/* The first door opens on day one */
-'foundation-gate'(A,tl){const d=ph(A,F+'door.jpg',0,0,640,400);d.classList.add('sh');
+/* The first level unlocks on day one */
+'foundation-gate'(A,tl){const d=ph(A,F+'keys.jpg',0,0,640,400);d.classList.add('sh');
   const l=[1,2,3,4,5].map(i=>txt(A,`Level <span class="num">${i}</span>`,(i-1)*131,440,'g'));const bar=el(A,'',0,484,640,3,'','background:#ececec');const on=el(A,'',0,484,110,3,'','background:#4362D0;transform-origin:0 50%');
   tl.from([...l,bar],{opacity:0,duration:.4,stagger:.06},T-.3).from(on,{scaleX:0,duration:.6},T+.5).to(l[0],{color:'#4362D0',duration:.3},T+.6)
     .from(d,{clipPath:'inset(0 100% 0 0 round 18px)',duration:1.1,ease:'power2.inOut'},T+.9).fromTo(d,{backgroundSize:'112%'},{backgroundSize:'100%',duration:1.8},T+.9)},
