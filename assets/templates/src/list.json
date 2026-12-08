@@ -1,23 +1,296 @@
 [
- {"t":"intro-typed-question","kind":"io","title":"Intro: typed question","sub":"A question types itself over a photo field.","p":2.4},
- {"t":"intro-blue-phrase","kind":"io","title":"Intro: line with a blue phrase","sub":"One line rises in; the phrase that matters lands in blue.","p":2.4},
- {"t":"intro-three-lines","kind":"io","title":"Intro: three lines, one at a time","sub":"Three lines stack, then each lights in turn.","p":2.4},
- {"t":"outro-line-and-badges","kind":"io","title":"Outro: logo, line, store badges","sub":"The logo, one closing line, and where to get the app.","p":3.6},
- {"t":"outro-faces-to-logo","kind":"io","title":"Outro: faces to logo","sub":"A ring of people around the tagline gives way to the logo.","p":1.8},
- {"t":"outro-word-swap","kind":"io","title":"Outro: word swap","sub":"The logo and a line whose last word changes.","p":2.3},
- {"t":"carousel-3d","kind":"scene","title":"3D carousel","sub":"Cards turn in a ring.","p":1.2},
- {"t":"card-stack","kind":"scene","title":"Card stack","sub":"The top card leaves; the next steps up.","p":1.0},
- {"t":"card-marquee","kind":"scene","title":"Card marquee","sub":"A row of cards slides past.","p":2},
- {"t":"window-rise","kind":"scene","title":"Window rise","sub":"A product window rises over a photo field.","p":2.5},
- {"t":"zoom-to-detail","kind":"scene","title":"Zoom to a detail","sub":"The camera pushes in on one row.","p":3},
- {"t":"phone-scroll","kind":"scene","title":"Phone scroll","sub":"A feed scrolls inside a phone.","p":0.9},
- {"t":"cursor-click","kind":"scene","title":"Cursor click","sub":"The cursor travels, presses, and something answers.","p":2.6},
- {"t":"typed-field","kind":"scene","title":"Typed field","sub":"Text types into a field.","p":2.2},
- {"t":"tab-switch","kind":"scene","title":"Tab switch","sub":"The underline slides; the content changes.","p":2.1},
- {"t":"list-reveal","kind":"scene","title":"List reveal","sub":"Rows land one at a time.","p":2.4},
- {"t":"checklist","kind":"scene","title":"Checklist","sub":"Items tick off in order.","p":3.2},
- {"t":"before-and-after","kind":"scene","title":"Before and after","sub":"One state beside the next.","p":3},
- {"t":"bars-grow","kind":"scene","title":"Bars grow","sub":"Bars rise; the last one carries the colour.","p":2.4},
- {"t":"logo-wall","kind":"scene","title":"Logo wall","sub":"Logos land in a grid.","p":2.4},
- {"t":"face-ring","kind":"scene","title":"Face ring","sub":"People circle a line.","p":2.4}
+ {
+  "t": "logo-draw",
+  "kind": "io",
+  "title": "Logo: draw",
+  "sub": "The mark draws itself, then the wordmark types in. The standard.",
+  "p": 2.2
+ },
+ {
+  "t": "logo-bounce",
+  "kind": "io",
+  "title": "Logo: bounce",
+  "sub": "The mark springs in with a bounce, then the wordmark types in.",
+  "p": 2.2
+ },
+ {
+  "t": "logo-fade-up",
+  "kind": "io",
+  "title": "Logo: fade up",
+  "sub": "The finished lockup grows in on black.",
+  "p": 1.5
+ },
+ {
+  "t": "logo-on-photo",
+  "kind": "io",
+  "title": "Logo: draw over a photo",
+  "sub": "The white lockup draws over a photo field.",
+  "p": 2.4
+ },
+ {
+  "t": "logo-slash-wipe",
+  "kind": "io",
+  "title": "Logo: slash wipe",
+  "sub": "A diagonal slash clears the scene; the logo draws on white with the address beneath.",
+  "p": 3.6
+ },
+ {
+  "t": "logo-line-and-badges",
+  "kind": "io",
+  "title": "Logo: draw, line, store badges",
+  "sub": "The logo, one closing line, and where to get the app.",
+  "p": 3.6
+ },
+ {
+  "t": "intro-typed-question",
+  "kind": "io",
+  "title": "Opening line: typed question",
+  "sub": "A question types itself over a photo field.",
+  "p": 2.4
+ },
+ {
+  "t": "intro-blue-phrase",
+  "kind": "io",
+  "title": "Opening line: line with a blue phrase",
+  "sub": "One line rises in; the phrase that matters lands in blue.",
+  "p": 2.4
+ },
+ {
+  "t": "intro-three-lines",
+  "kind": "io",
+  "title": "Opening line: three lines, one at a time",
+  "sub": "Three lines stack, then each lights in turn.",
+  "p": 2.4
+ },
+ {
+  "t": "outro-faces-to-logo",
+  "kind": "io",
+  "title": "End card: faces to logo",
+  "sub": "A ring of people around the tagline gives way to the logo.",
+  "p": 1.8
+ },
+ {
+  "t": "outro-word-swap",
+  "kind": "io",
+  "title": "End card: word swap",
+  "sub": "The logo and a line whose last word changes.",
+  "p": 2.6
+ },
+ {
+  "t": "carousel-3d",
+  "kind": "scene",
+  "title": "3D carousel",
+  "sub": "Cards turn in a ring.",
+  "p": 1.2
+ },
+ {
+  "t": "card-stack",
+  "kind": "scene",
+  "title": "Card stack",
+  "sub": "The top card leaves; the next steps up.",
+  "p": 1.0
+ },
+ {
+  "t": "card-marquee",
+  "kind": "scene",
+  "title": "Card marquee",
+  "sub": "A row of cards slides past.",
+  "p": 2
+ },
+ {
+  "t": "window-rise",
+  "kind": "scene",
+  "title": "Window rise",
+  "sub": "A product window rises over a photo field.",
+  "p": 2.5
+ },
+ {
+  "t": "zoom-to-detail",
+  "kind": "scene",
+  "title": "Zoom to a detail",
+  "sub": "The camera pushes in on one row.",
+  "p": 3
+ },
+ {
+  "t": "phone-scroll",
+  "kind": "scene",
+  "title": "Phone scroll",
+  "sub": "A feed scrolls inside a phone.",
+  "p": 0.9
+ },
+ {
+  "t": "cursor-click",
+  "kind": "scene",
+  "title": "Cursor click",
+  "sub": "The cursor travels, presses, and something answers.",
+  "p": 2.6
+ },
+ {
+  "t": "typed-field",
+  "kind": "scene",
+  "title": "Typed field",
+  "sub": "Text types into a field.",
+  "p": 2.2
+ },
+ {
+  "t": "tab-switch",
+  "kind": "scene",
+  "title": "Tab switch",
+  "sub": "The underline slides; the content changes.",
+  "p": 2.1
+ },
+ {
+  "t": "list-reveal",
+  "kind": "scene",
+  "title": "List reveal",
+  "sub": "Rows land one at a time.",
+  "p": 2.4
+ },
+ {
+  "t": "checklist",
+  "kind": "scene",
+  "title": "Checklist",
+  "sub": "Items tick off in order.",
+  "p": 3.2
+ },
+ {
+  "t": "before-and-after",
+  "kind": "scene",
+  "title": "Before and after",
+  "sub": "One state beside the next.",
+  "p": 3
+ },
+ {
+  "t": "logo-wall",
+  "kind": "scene",
+  "title": "Logo wall",
+  "sub": "Logos land in a grid.",
+  "p": 2.4
+ },
+ {
+  "t": "face-ring",
+  "kind": "scene",
+  "title": "Face ring",
+  "sub": "People circle a line.",
+  "p": 2.4
+ },
+ {
+  "t": "chart-line",
+  "kind": "chart",
+  "title": "Line",
+  "sub": "One line draws left to right, the way time runs. The last point lands.",
+  "p": 2.6
+ },
+ {
+  "t": "chart-lines-compared",
+  "kind": "chart",
+  "title": "Lines compared",
+  "sub": "The grey lines draw first as context. The blue one draws last, alone.",
+  "p": 3
+ },
+ {
+  "t": "chart-area",
+  "kind": "chart",
+  "title": "Area",
+  "sub": "The line draws; the fill follows beneath it.",
+  "p": 2.6
+ },
+ {
+  "t": "chart-bars",
+  "kind": "chart",
+  "title": "Bars",
+  "sub": "Bars rise from the baseline in order. The one that matters is blue.",
+  "p": 2.2
+ },
+ {
+  "t": "chart-bars-ranked",
+  "kind": "chart",
+  "title": "Ranked bars",
+  "sub": "Sorted longest first; bars grow from the labels outward.",
+  "p": 2.2
+ },
+ {
+  "t": "chart-bars-grouped",
+  "kind": "chart",
+  "title": "Grouped bars",
+  "sub": "Before rises first in grey, then after in blue beside it.",
+  "p": 2.6
+ },
+ {
+  "t": "chart-bars-stacked",
+  "kind": "chart",
+  "title": "Stacked bars",
+  "sub": "Each layer lands on the one below it, bottom to top.",
+  "p": 2.8
+ },
+ {
+  "t": "chart-donut",
+  "kind": "chart",
+  "title": "Donut",
+  "sub": "Shares sweep clockwise from twelve, largest first.",
+  "p": 3
+ },
+ {
+  "t": "chart-gauge",
+  "kind": "chart",
+  "title": "Gauge",
+  "sub": "The arc fills from empty to the reading, then the label appears.",
+  "p": 2.6
+ },
+ {
+  "t": "chart-scatter",
+  "kind": "chart",
+  "title": "Scatter",
+  "sub": "The points appear, then the trend draws through them.",
+  "p": 3
+ },
+ {
+  "t": "chart-funnel",
+  "kind": "chart",
+  "title": "Funnel",
+  "sub": "Stages arrive top to bottom, each narrower than the last.",
+  "p": 2.4
+ },
+ {
+  "t": "chart-slope",
+  "kind": "chart",
+  "title": "Slope",
+  "sub": "Start points first. The grey lines cross, then the blue one.",
+  "p": 3.4
+ },
+ {
+  "t": "chart-radar",
+  "kind": "chart",
+  "title": "Radar",
+  "sub": "The web appears, then the shape grows out from the centre.",
+  "p": 2.4
+ },
+ {
+  "t": "chart-dot-grid",
+  "kind": "chart",
+  "title": "Dot grid",
+  "sub": "Every dot is one unit; the counted ones turn blue one by one.",
+  "p": 2.8
+ },
+ {
+  "t": "chart-heatmap",
+  "kind": "chart",
+  "title": "Heatmap",
+  "sub": "The grid appears empty, then fills left to right by intensity.",
+  "p": 2.8
+ },
+ {
+  "t": "chart-timeline",
+  "kind": "chart",
+  "title": "Timeline",
+  "sub": "Bars extend along the schedule one after another.",
+  "p": 2.8
+ },
+ {
+  "t": "chart-stat-spark",
+  "kind": "chart",
+  "title": "Stat with a sparkline",
+  "sub": "A figure with its trend drawn underneath.",
+  "p": 2.6
+ }
 ]

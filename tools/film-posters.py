@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Film thumbnails: one hand-picked frame from each film. Usage: python3 tools/film-posters.py
 Writes assets/films/posters/<id>.jpg (1920x1080) and sets each film's poster and `at` (the frame's time, where the hover preview starts) in data/manifest.json.
-A film that is not 16:9 is cropped to 16:9 around FOCUS (0 = top of the frame, 1 = bottom); the hover preview is cropped the same way."""
+A film that is not 16:9 keeps its own shape: the card on the shelf takes the film's ratio, so nothing is cropped."""
 import json, os, subprocess
 from PIL import Image
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..')); P = f'{ROOT}/data/manifest.json'
@@ -32,8 +32,7 @@ for a in m['assets']:
     t = round(d * PICKS[a['id']], 2); tmp = f'{ROOT}/assets/films/posters/_f.png'
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-ss', str(t), '-i', src, '-frames:v', '1', tmp], check=True)
     f = Image.open(tmp).convert('RGB'); r = f.width / f.height
-    s_ = max(W / f.width, H / f.height); big = f.resize((round(f.width * s_), round(f.height * s_)), Image.LANCZOS); fy = FOCUS.get(a['id'], .5)
-    x0 = (big.width - W) // 2; y0 = round((big.height - H) * fy); out = big.crop((x0, y0, x0 + W, y0 + H))
+    out = f; fy = .5   # the whole frame, never cropped: the card takes the film's own shape
     rel = f"assets/films/posters/{a['id']}.jpg"; out.save(f'{ROOT}/{rel}', quality=88); os.remove(tmp)
     a['poster'] = rel; a['at'] = t; a.pop('fit', None); a['focus'] = round(fy * 100); print(rel, t)
 json.dump(m, open(P, 'w'), indent=1, ensure_ascii=True)

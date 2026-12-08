@@ -141,10 +141,10 @@ function pickAsset(id){if(state.kind==='image'){setField(dkey,id)}else if(state.
 
 /* ---------- library: shelves, sub-shelves beneath. Nothing carries a count; nothing moves when you switch. ---------- */
 const LIB=[
- ['images','Images',[['kit','Launch kit',['hero','header','card']],['bg','Backgrounds',['background'],a=>!a.ai],['photo','Photos',['photo']],['expert','Experts',['expert']],['flat','Illustrations',['flat']],['illustration','Line illustrations',['illustration']],['graphic','Graphics',['graphic']],['org','Logos',['org']],['icon','Icons',['icon']],['ai','AI',['background','aibp','aipost'],a=>a.ai]],'image'],
+ ['images','Images',[['kit','Launch kit',['hero','header','card']],['bg','Backgrounds',['background'],a=>!a.ai],['photo','Photos',['photo']],['expert','Experts',['expert']],['flat','Illustrations',['flat']],['illustration','Line illustrations',['illustration']],['graphic','Graphics',['graphic']],['chart','Charts',['chart']],['org','Logos',['org']],['icon','Icons',['icon']],['ai','AI',['background','aibp','aipost'],a=>a.ai]],'image'],
  ['gifs','GIFs',[['gif','Sales and marketing',['gif']]],'recurring'],
  ['videos','Videos',[['film','Films',['launch','film','kit']],['io','Intros and outros',['io']],['scene','Scene templates',['scene']],['music','Music',['music']]],'video'],
- ['mascot','Mascot',[['leo','Leo',['leo']],['orb','Thinking orb',['orb']]],'mark'],
+ ['mascot','Mascot',[['leo','Mascot',['leo','orb']]],'mark'],
  ['copy','Copy',[['tagline','Taglines',[]],['voice','Voice',[]],['post','Posts',[]]],'quote'],
  ['fonts','Fonts',[['font','Fonts',['font']]],'text']];
 /* the fifth entry is the shelf's icon: a file in assets/icons, or 'mark' for the Leland mark (the mascot is the mark come alive) */
@@ -173,7 +173,7 @@ function card(a,act){
   if(a.type==='copy')return `<button class="line ${a.kind}" onclick="copyText(${js(a.text)},'Copied')">${esc(plain(a.text))}</button>`;
   if(a.type==='font')return fontRow(a);
   if(a.type==='pack')return `<div class="card pack" ${on}><div class="th"><iframe src="${a.preview}" title="" tabindex="-1" loading="lazy"></iframe></div></div>`;
-  if(a.type==='video')return `<div class="card vid" ${on} onmouseenter="hoverPlay(this,1)" onmouseleave="hoverPlay(this,0)"><div class="th" style="background-image:url('${a.poster}')"><video muted loop playsinline preload="none" data-src="${a.src}" data-at="${a.at||0}" style="object-position:50% ${a.focus==null?50:a.focus}%"></video></div><div class="cap">${esc(a.title)}</div></div>`;
+  if(a.type==='video')return `<div class="card vid" ${on} onmouseenter="hoverPlay(this,1)" onmouseleave="hoverPlay(this,0)"><div class="th" style="background-image:url('${a.poster}');aspect-ratio:${a.ratio||'16/9'}"><video muted loop playsinline preload="none" data-src="${a.src}" data-at="${a.at||0}"></video></div><div class="cap">${esc(a.title)}</div></div>`;
   if(a.type==='gif')return `<div class="card gif" ${on} onmouseenter="this.querySelector('img').src='${a.src}'" onmouseleave="this.querySelector('img').src='${a.poster}'"><div class="th"><img loading="lazy" src="${a.poster}" alt=""></div></div>`;
   if(a.type==='audio')return `<div class="card" ${on}><div class="th" style="background-image:url('${a.thumb}')"></div><div class="t">${esc(a.title)}</div></div>`;
   if(a.type==='icon')return `<div class="card" ${on}><div class="th icon"><img loading="lazy" src="${a.src}" alt=""></div></div>`;
@@ -208,7 +208,7 @@ function renderLib(){
   /* backgrounds: clouds first, then the motion blurs, each run ordered by colour (blue, green, gold, orange), then the rest */
   if(t==='bg'){const o=['bg-sky-1','bg-sky-2','photo-board-1','photo-nature-clouds','photo-nature-water','bg-traveler','photo-nature-trees','photo-nature-flowers','photo-nature-wheat','photo-nature-clay','bg-crosswalk','bg-halftone'];const k=a=>{const i=o.indexOf(a.id);return i<0?99:i};items=items.slice().sort((a,b)=>k(a)-k(b))}
   if(t==='photo'||t==='flat'){g.className='rows';g.innerHTML=photoRows(items);return}
-  g.className=({icon:'grid icons',film:'grid two',bg:'grid bg2',io:'grid three',scene:'grid three',gif:'grid three',leo:'grid three',orb:'grid three',graphic:'grid three',org:'grid orgs',illustration:'grid ills',expert:'grid people',tagline:'lines',post:'posts',font:'fonts'})[t]||'grid';
+  g.className=({icon:'grid icons',film:'grid two',bg:'grid bg2',io:'grid three',scene:'grid three',chart:'grid three',gif:'grid three',leo:'grid three',orb:'grid three',graphic:'grid three',org:'grid orgs',illustration:'grid ills',expert:'grid people',tagline:'lines',post:'posts',font:'fonts'})[t]||'grid';
   g.innerHTML=items.map(a=>card(a)).join('')||'<div class="empty">Nothing matches.</div>'}
 
 /* ---------- search: a typed-through placeholder, suggestions as you type ---------- */
@@ -246,7 +246,7 @@ function openAsset(id){pvList=[...document.querySelectorAll('.screen.on .card')]
 function stepPreview(d){if(!pvList.length)return;pvIdx=(pvIdx+d+pvList.length)%pvList.length;history.replaceState(null,'','#asset/'+pvList[pvIdx]);showPreview(pvList[pvIdx])}
 function showPreview(id){
   const a=allItems().find(x=>x.id===id);if(!a)return;const st=$('pvstage'),sd=$('pvside');st.className='stage';
-  if(a.type==='video')st.innerHTML=`<video src="${a.src}" poster="${a.poster}" controls autoplay playsinline ${a.group==='scene'?'loop muted':''}></video>`;
+  if(a.type==='video')st.innerHTML=`<video src="${a.src}" poster="${a.poster}" controls autoplay playsinline ${a.source?'loop muted':''}></video>`;
   else if(a.type==='pack'){st.classList.add('pack');st.innerHTML=`<iframe src="${a.preview}" title="${esc(a.title)}"></iframe>`}
   else if(a.type==='audio')st.innerHTML=`<div style="width:100%"><img src="${a.art||a.thumb}" style="width:100%;margin-bottom:14px" alt=""><audio src="${a.src}" controls autoplay></audio></div>`;
   else if(a.type==='icon'){st.classList.add('icon');st.innerHTML=`<img src="${a.src}" alt="">`}
@@ -265,8 +265,10 @@ function showPreview(id){
   else if(a.group==='expert')actions=useIn('expert-spotlight','expert','Use in an image')+down(a.src);
   else if(['background','photo','hero','header','aibp'].includes(a.group))actions=useIn('photo-headline','photo','Use as the photo')+down(a.src);
   else if(['card','aipost'].includes(a.group))actions=useIn('product-moment','shot','Use as the product shot')+down(a.src);
+  else if(a.source)actions=down(a.src,'Download MP4',1)+`<a class="btn" href="${base()}${a.source}" target="_blank">Open the source</a>`;
   else actions=down(a.src,'Download',1);
-  sd.innerHTML=`<h2>${esc(plain(a.title))}</h2>${actions}`;
+  /* a template says how it moves: that line is the thing being taught */
+  sd.innerHTML=`<h2>${esc(plain(a.title))}</h2>${a.source&&a.sub?`<p class="how">${esc(a.sub)}</p>`:''}${actions}`;
   $('pv').classList.add('on');
 }
 function closePreview(silent){const pv=$('pv');if(!pv.classList.contains('on'))return;pv.classList.remove('on');pv.querySelectorAll('video,audio').forEach(v=>v.pause());$('pvstage').innerHTML='';if(!silent&&location.hash.startsWith('#asset/')){if(pvPushed)history.back();else location.hash=state.tab?'lib/'+state.tab:'lib'}pvPushed=false}

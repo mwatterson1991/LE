@@ -72,7 +72,7 @@ h3{font-size:14px;font-weight:500}
 
 .app{display:flex;height:calc(100% - 72px)}
 .side{width:var(--navw);flex:none;padding:20px 0 0 36px;display:flex;flex-direction:column;gap:12px;font-family:var(--font);font-size:16px;font-weight:600;letter-spacing:-.01em}
-.side a{color:var(--g2);text-decoration:none;transition:color .2s;align-self:flex-start;display:flex;align-items:center;gap:9px}
+.side a{text-transform:uppercase;font-size:13px;letter-spacing:.05em;color:var(--g2);text-decoration:none;transition:color .2s;align-self:flex-start;display:flex;align-items:center;gap:9px}
 #navlib{display:contents}
 .side .ti{width:17px;height:17px;flex:none;background:currentColor;-webkit-mask:center/contain no-repeat;mask:center/contain no-repeat}
 .side a:hover{color:var(--g1)}.side a.on{color:var(--ink)}
@@ -120,7 +120,8 @@ button.pick:hover .art img,button.pick:focus-visible .art img{transform:scale(1.
 #grid{min-height:60vh}
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;align-content:start}
 .grid.three{grid-template-columns:repeat(3,1fr)}
-.grid.two{grid-template-columns:repeat(2,1fr);gap:40px 28px}
+.grid.two{grid-template-columns:repeat(2,1fr);gap:40px 28px;align-items:start}
+.pv .how{font-size:15px;line-height:1.45;color:var(--g1);margin:-6px 0 18px;text-wrap:balance}
 .grid.bg2{grid-template-columns:repeat(2,1fr);gap:20px}
 .card .cap{font-size:20px;font-weight:600;letter-spacing:-.015em;margin-top:14px}
 .grid.three .card .cap{font-size:15px;margin-top:10px}

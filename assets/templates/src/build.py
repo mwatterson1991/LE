@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Film the video templates. Usage: python3 build.py [name ...]  (no names = everything in list.json)
-Writes ../<name>.mp4 and ../<name>.jpg (the poster, taken at the template's `p` seconds) and rewrites the io and scene entries in data/manifest.json."""
+Writes ../<name>.mp4 and ../<name>.jpg (the poster, taken at the template's `p` seconds) and rewrites the io, scene and chart entries in data/manifest.json."""
 import json, os, subprocess, socket, sys, time, tempfile, shutil
 from playwright.sync_api import sync_playwright
 SRC = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.dirname(SRC); REPO = os.path.abspath(os.path.join(SRC, '..', '..', '..')); FPS = 30
@@ -22,8 +22,8 @@ try:
             print(name, round(d, 1), 's', errs or ''); pg.close()
         b.close()
 finally: srv.terminate()
-P = f'{REPO}/data/manifest.json'; m = json.load(open(P)); keep = [a for a in m['assets'] if a.get('group') not in ('io', 'scene', 'logo')]
-at = next((i for i, a in enumerate(m['assets']) if a.get('group') in ('io', 'scene', 'logo')), len(keep)); at = min(at, len(keep)); new = []
+P = f'{REPO}/data/manifest.json'; m = json.load(open(P)); keep = [a for a in m['assets'] if a.get('group') not in ('io', 'scene', 'logo', 'chart')]
+at = next((i for i, a in enumerate(m['assets']) if a.get('group') in ('io', 'scene', 'logo', 'chart')), len(keep)); at = min(at, len(keep)); new = []
 for x in LIST:
     f = f'{OUT}/{x["t"]}.mp4'
     if not os.path.exists(f): continue

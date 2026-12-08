@@ -23,11 +23,16 @@ html,body{margin:0;background:#fff}
 .sea{font:500 84px/1.05 Season,Georgia,serif;letter-spacing:-.03em}
 #s .mac{font-size:54px;letter-spacing:-.02em;line-height:1.15}
 .bl{color:#4362D0}
+#s svg.ch{left:0;top:0;width:1280px;height:720px;overflow:visible}#s svg.ch *{position:static}
+#s .lmw svg{inset:0;width:100%;height:100%;overflow:visible}
+.lmi .ink{fill:#0b0b0b}.wh .lmi .ink{fill:#fff}
+#s .wm svg{position:static;display:block;max-width:none;fill:#010101}#s .wh .wm svg{fill:#fff}#s .wm path{position:static}
 .badge{width:118px;height:36px;border-radius:7px;background:#e9e9e9}
 .dark .badge{background:#2a2a2a}
 </style></head><body>
 <div id="s"></div>
 <script src="../../../js/vendor/gsap.min.js"></script>
+<script src="../../../js/mark.js"></script>
 <script>
 const S=document.getElementById('s'),E='../../experts/',B='../../brand/',O='../../orgs/mono/';
 const el=(css,html,cls,p)=>{const e=document.createElement('div');if(cls)e.className=cls;e.style.cssText=css;e.innerHTML=html||'';(p||S).appendChild(e);return e};
@@ -35,15 +40,34 @@ const bars=(p,ws,x,y,W,gap)=>ws.map((w,i)=>el(`left:${x}px;top:${y+i*(gap||26)}p
 const words=(s)=>s.split(/(\[[^\]]+\])/).filter(Boolean).map(p=>p[0]==='['?p.slice(1,-1).split(/(?<= )/).map(w=>`<b class="bl">${w}</b>`).join(''):p.split(/(?<= )/).map(w=>`<span>${w}</span>`).join('')).join('');
 const FACES=['laura-b','alessandro-v','nneoma-u','braden-a','meghna-s','ryan-p','claudia-p','theo-m','jiali-y','anant-s'];
 const rise={y:22,opacity:0,filter:'blur(8px)',duration:.6};
-/* the lockup wipes in from the mark; white on dark fields */
-const logo=(y,w,white)=>{const h=w*24/103;const e=el(`left:${640-w/2}px;top:${y}px;width:${w}px;height:${h}px;background:url(${B}${white?'logo-white':'logo'}.svg) left center/contain no-repeat`);return e};
-const logoIn=(tl,e,t)=>tl.fromTo(e,{clipPath:'inset(0 100% 0 0)',y:10},{clipPath:'inset(0 0% 0 0)',y:0,duration:.9,ease:'power3.inOut'},t);
+/* the real lockup: the mark draws itself (js/mark.js), then the wordmark types in letter by letter while the lockup re-centres.
+   lockup(centre x, centre y, mark height, white) returns {el, set(draw 0..1, type 0..1)}; the entrances below drive it. */
+let WM=null,LK=0;
+const lockup=(cx,cy,h,white)=>{const id='_t'+(LK++),u=h*.689/24,full=(WM.x1-WM.x0)*u,gap=h*.02;
+  const e=el(`left:0;top:${cy-h/2}px;width:${h}px;height:${h}px`,'',white?'wh':'');const mk=el(`left:0;top:0;width:${h}px;height:${h}px`,LM_SVG.replace(/__S/g,id),'lmw',e);
+  const wm=el(`left:${h+gap}px;top:${h*.1036}px;height:${h*.689}px;width:0;overflow:hidden`,`<svg viewBox="${WM.x0} 0 ${WM.x1-WM.x0} 24" style="height:${h*.689}px;width:${full}px">${WM.G.map(l=>`<path d="${l.p}"/>`).join('')}</svg>`,'wm',e);
+  const api=LelandIntro(mk,id,{phase:'draw'}),d1=api.T.draw[1]-.5,ps=[...wm.querySelectorAll('path')];
+  const o={el:e,d:0,t:0,set(d,t){o.d=d;o.t=t;api.render(d>=1?d1+.2:d1*d);const n=Math.round(t*WM.G.length),w=n?(WM.G[n-1].x1-WM.x0)*u:0;ps.forEach((p,i)=>p.style.opacity=i<n?1:0);wm.style.width=w+'px';e.style.left=(cx-(h+(n?gap+w:0))/2)+'px'}};o.set(0,0);return o};
+/* entrances. Each returns the time the lockup has settled. */
+const typeIn=(tl,L,t,dur)=>tl.to(L,{t:1,duration:dur||.5,ease:'none',onUpdate(){L.set(L.d,L.t)}},t);
+const drawIn=(tl,L,t)=>{tl.to(L,{d:1,duration:.55,ease:'none',onUpdate(){L.set(L.d,L.t)}},t);typeIn(tl,L,t+.8);return t+1.3};
+const bounceIn=(tl,L,t)=>{L.set(1,0);tl.fromTo(L.el,{scale:0,opacity:0},{scale:1,opacity:1,duration:1,ease:'elastic.out(1,0.45)',transformOrigin:'50% 50%'},t).set(L.el,{opacity:1},t);typeIn(tl,L,t+.75);return t+1.25};
+const fadeUp=(tl,L,t)=>{L.set(1,1);tl.fromTo(L.el,{scale:.6,opacity:0},{scale:1,opacity:1,duration:.45,ease:'power2.out',transformOrigin:'0 50%'},t);return t+.45};
 const badges=(y)=>[el(`left:${640-126}px;top:${y}px`,'','badge'),el(`left:${640+8}px;top:${y}px`,'','badge')];
 /* a plain app window: a top bar, a side list and rows */
 const win=(x,y,w,h,p)=>{const W=el(`left:${x}px;top:${y}px;width:${w}px;height:${h}px;overflow:hidden`,'','c',p);el('left:22px;top:20px;width:16px;height:16px;border-radius:4px;background:#010101','','',W);
   [0,1,2].forEach(i=>el(`right:${22+i*26}px;top:22px;width:14px;height:12px;border-radius:3px;background:#010101`,'','',W));el(`left:0;top:56px;width:${w}px;height:1px;background:#eee`,'','',W);
   bars(W,[70,100,80,90,60],22,84,w*.16,28);el(`left:${w*.22}px;top:56px;width:1px;height:${h}px;background:#eee`,'','',W);return W};
 const row=(p,x,y,w,i)=>{const r=el(`left:${x}px;top:${y}px;width:${w}px;height:74px;border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,.06)`,'','c',p);el(`left:16px;top:17px;width:40px;height:40px;background-image:url(${E}${FACES[i%FACES.length]}.jpg)`,'','face',r);bars(r,[62,40],72,22,w-110,22);return r};
+
+/* chart helpers: one svg over the stage; plot(1) leaves the axes off */
+const plot=(bare)=>{const sv=document.createElementNS('http://www.w3.org/2000/svg','svg');sv.setAttribute('viewBox','0 0 1280 720');sv.setAttribute('class','ch');S.appendChild(sv);
+  const c={sv,add(h){sv.insertAdjacentHTML('beforeend',h)},q:x=>sv.querySelector(x),all:x=>[...sv.querySelectorAll(x)]};
+  if(!bare)c.add([0,1,2].map(i=>`<line class="gr" x1="250" y1="${150+i*130}" x2="1030" y2="${150+i*130}" stroke="#ececec" stroke-width="2"/>`).join('')+`<line class="ax" x1="250" y1="540" x2="1030" y2="540" stroke="#010101" stroke-width="2"/>`);return c};
+const axis=(tl,c)=>tl.from(c.all('.gr'),{opacity:0,duration:.4,stagger:.05},0).from(c.q('.ax'),{scaleX:0,transformOrigin:'0 50%',duration:.5,ease:'power2.out'},.05).from(c.all('.tk'),{opacity:0,duration:.3},.3);
+const ticks=(c,xs)=>c.add(xs.map(x=>`<rect class="tk" x="${x-26}" y="562" width="52" height="12" rx="6" fill="#dcdcdc"/>`).join(''));
+const pts=vs=>vs.map((v,i)=>[250+i*780/(vs.length-1),540-v*390]);
+const curve=p=>p.map((q,i)=>{if(!i)return `M${q[0]} ${q[1]}`;const a=p[i-2]||p[i-1],b=p[i-1],d=p[i+1]||q,t=.18;return `C${b[0]+(q[0]-a[0])*t} ${b[1]+(q[1]-a[1])*t} ${q[0]-(d[0]-b[0])*t} ${q[1]-(d[1]-b[1])*t} ${q[0]} ${q[1]}`}).join(' ');
 
 const TPL={
 /* ---------- intros ---------- */
@@ -54,19 +78,29 @@ const TPL={
   tl.from(l.querySelectorAll('span'),{...rise,stagger:.09},.3).from(l.querySelectorAll('b'),{...rise,stagger:.09},1.1).to({},{duration:1.4})},
 'intro-three-lines'(tl){const L=['Join live sessions','Meet ambitious people','Save hours with AI'].map((s,i)=>el(`top:${248+i*76}px;color:#010101`,s,'ln mac'));
   tl.from(L,{y:20,opacity:0,duration:.5,stagger:.12},.2).to(L,{opacity:.22,duration:.3},.9);L.forEach((l,i)=>{tl.to(l,{opacity:1,duration:.3},1.1+i*.9);if(i<2)tl.to(l,{opacity:.22,duration:.3},1.9+i*.9)});tl.to({},{duration:1})},
-/* ---------- outros ---------- */
-'outro-line-and-badges'(tl){const g=logo(262,250),l=el('top:356px;font-size:36px;letter-spacing:-.015em','','ln');l.innerHTML=words('Your next job is [already looking for you.]');const b=badges(430);
-  logoIn(tl,g,.3).from(l.querySelectorAll('span'),{...rise,stagger:.07},1.1).from(l.querySelectorAll('b'),{...rise,stagger:.07},1.5).from(b,{y:12,opacity:0,duration:.5,stagger:.08},2.3).to({},{duration:1.6})},
+/* ---------- the logo: six ways the mark comes in ---------- */
+'logo-draw'(tl){const L=lockup(640,360,150);drawIn(tl,L,.3);tl.to({},{duration:1.6})},
+'logo-bounce'(tl){const L=lockup(640,360,150);bounceIn(tl,L,.3);tl.to({},{duration:1.6})},
+'logo-fade-up'(tl){S.style.background='#000';const L=lockup(640,360,150,1);fadeUp(tl,L,.4);tl.to({},{duration:1.8})},
+'logo-on-photo'(tl){el(`background-image:url(${B}nature-clouds.jpg)`,'','f');const L=lockup(640,360,150,1);tl.from('.f',{scale:1.08,duration:4,ease:'none'},0);drawIn(tl,L,.4);tl.to({},{duration:1.6})},
+'logo-slash-wipe'(tl){const L=lockup(640,340,150);const ad=el('top:452px;font-size:26px;color:#767676','Leland.ai','ln');
+  const ph=el('left:0;top:0;width:1280px;height:720px;overflow:hidden');el(`background-image:url(${B}nature-water.jpg)`,'','f',ph);
+  const sl=el('left:-520px;top:-200px;width:300px;height:1200px;background:#fff;transform:skewX(-24deg)');
+  tl.fromTo(ph,{clipPath:'polygon(0 0,100% 0,100% 100%,0 100%)'},{clipPath:'polygon(130% 0,100% 0,100% 100%,170% 100%)',duration:.7,ease:'power2.inOut'},.9).fromTo(sl,{x:0},{x:2200,duration:.7,ease:'power2.inOut'},.75);
+  const t=drawIn(tl,L,1.5);tl.from(ad,{opacity:0,y:8,duration:.4},t).to({},{duration:1.6})},
+'logo-line-and-badges'(tl){const L=lockup(640,300,110),l=el('top:392px;font-size:36px;letter-spacing:-.015em','','ln');l.innerHTML=words('Your next job is [already looking for you.]');const b=badges(466);
+  const t=drawIn(tl,L,.3);tl.from(l.querySelectorAll('span'),{...rise,stagger:.07},t-.1).from(l.querySelectorAll('b'),{...rise,stagger:.07},t+.3).from(b,{y:12,opacity:0,duration:.5,stagger:.08},t+1.1).to({},{duration:1.6})},
+/* ---------- end cards ---------- */
 'outro-faces-to-logo'(tl){S.classList.add('dark');S.style.background='#000';const R=el('left:0;top:0;width:1280px;height:720px');
   const fs=FACES.map((f,i)=>{const a=i/FACES.length*Math.PI*2-Math.PI/2;return el(`left:${640+Math.cos(a)*430-45}px;top:${360+Math.sin(a)*250-45}px;width:90px;height:90px;background-image:url(${E}${f}.jpg)`,'','face',R)});
   const h=el('top:252px;color:#fff;font-size:64px;line-height:1.12','Get there,<br>with the people<br>who’ve been there','ln sea',R);
-  const g=logo(250,170,1),l=el('top:316px;color:#fff;font-size:92px','Join the community','ln sea'),b=badges(456);
+  const L=lockup(640,262,56,1),l=el('top:316px;color:#fff;font-size:92px','Join the community','ln sea'),b=badges(456);
   tl.from(fs,{scale:0,opacity:0,duration:.6,stagger:.05,ease:'back.out(1.6)'},.2).from(h,{opacity:0,filter:'blur(10px)',duration:.7},.5)
     .to(fs,{x:i=>(parseFloat(fs[i].style.left)+45-640)*.5,y:i=>(parseFloat(fs[i].style.top)+45-360)*.5,opacity:0,duration:.7,ease:'power2.in',stagger:.02},2.6).to(h,{opacity:0,filter:'blur(10px)',duration:.5},2.7);
-  logoIn(tl,g,3.4).from(l,{opacity:0,y:18,filter:'blur(10px)',duration:.7},3.7).from(b,{y:12,opacity:0,duration:.5,stagger:.08},4.4).to({},{duration:1.6})},
-'outro-word-swap'(tl){const g=logo(248,190),l=el('top:330px;font-size:60px;letter-spacing:-.02em','','ln');l.innerHTML='<span>Talk to </span><span id="w" style="position:relative;text-align:left"><b class="bl" id="w1">an Expert.</b><span id="w2" style="position:absolute;left:0;top:0;opacity:0">a Human.</span></span>';const b=badges(440);
-  const w=l.querySelector('#w');logoIn(tl,g,.3).from(l,{...rise},1).from(b,{y:12,opacity:0,duration:.5,stagger:.08},1.6)
-    .to('#w1',{y:-26,opacity:0,filter:'blur(6px)',duration:.4,ease:'power2.in'},2.6).fromTo('#w2',{y:26,opacity:0,filter:'blur(6px)'},{y:0,opacity:1,filter:'blur(0px)',duration:.5},2.9).to({},{duration:1.8})},
+  fadeUp(tl,L,3.4);tl.from(l,{opacity:0,y:18,filter:'blur(10px)',duration:.7},3.7).from(b,{y:12,opacity:0,duration:.5,stagger:.08},4.4).to({},{duration:1.6})},
+'outro-word-swap'(tl){const L=lockup(640,262,66),l=el('top:330px;font-size:60px;letter-spacing:-.02em','','ln');l.innerHTML='<span>Talk to </span><span id="w" style="position:relative;text-align:left"><b class="bl" id="w1">an Expert.</b><span id="w2" style="position:absolute;left:0;top:0;opacity:0">a Human.</span></span>';const b=badges(440);
+  const t=drawIn(tl,L,.3);tl.from(l,{...rise},t-.2).from(b,{y:12,opacity:0,duration:.5,stagger:.08},t+.4)
+    .to('#w1',{y:-26,opacity:0,filter:'blur(6px)',duration:.4,ease:'power2.in'},t+1.4).fromTo('#w2',{y:26,opacity:0,filter:'blur(6px)'},{y:0,opacity:1,filter:'blur(0px)',duration:.5},t+1.7).to({},{duration:1.8})},
 
 /* ---------- scenes: white label ---------- */
 'carousel-3d'(tl){const st=el('left:0;top:0;width:1280px;height:720px;perspective:1600px');const ring=el('left:640px;top:360px;width:0;height:0;transform-style:preserve-3d',null,'',st);const N=8;
@@ -89,8 +123,6 @@ const TPL={
   cs.forEach((c,i)=>{const at=1+i*.11;tl.set(c,{opacity:1},at).call(()=>{},null,at)});
   tl.eventCallback('onUpdate',()=>{const n=cs.filter(c=>+getComputedStyle(c).opacity>0).length;car.style.left=(26+(n?cs[n-1].offsetLeft+cs[n-1].offsetWidth:0))+'px';car.style.opacity=(Math.floor(tl.time()*2.5)%2||tl.time()<2.4)?1:0});tl.to({},{duration:3.6-tl.duration()})},
 'list-reveal'(tl){const r=[0,1,2,3,4].map(i=>row(S,390,130+i*94,500,i));tl.from(r,{y:30,opacity:0,scale:.96,duration:.55,stagger:.22},.3).to({},{duration:1.4})},
-'bars-grow'(tl){const hs=[110,170,230,300,400];const b=hs.map((h,i)=>el(`left:${370+i*112}px;top:${560-h}px;width:84px;height:${h}px;border-radius:10px 10px 0 0;background:${i===4?'#4362D0':'#e9e9e9'};transform-origin:50% 100%`));el('left:340px;top:560px;width:600px;height:2px;background:#010101');
-  tl.from(b,{scaleY:0,duration:.8,stagger:.14,ease:'power3.out'},.3).to({},{duration:1.6})},
 'logo-wall'(tl){const L=['Google','Goldman_Sachs','Apple','Harvard_University','Meta_(Facebook)','MIT_Sloan_School_of_Management','Stanford_Law_School','Amazon_AWS'];
   const c=L.map((n,i)=>el(`left:${190+i%4*230}px;top:${200+Math.floor(i/4)*170}px;width:210px;height:150px;border-radius:14px;background:url('${O}${n}-black.png') center/56% auto no-repeat`));
   tl.from(c,{opacity:0,scale:.86,y:16,duration:.5,stagger:{each:.09,from:'start'}},.3).to({},{duration:1.6})},
@@ -114,10 +146,57 @@ const TPL={
   const u=el('left:40px;top:72px;width:110px;height:3px;background:#4362D0','','',c);const ps=[0,1,2].map(i=>{const p=el('left:40px;top:104px;width:560px;height:280px','','',c);if(i===0){el('left:0;top:0;width:560px;height:150px','','blk',p);bars(p,[90,60],0,176,560,28)}else if(i===1){[0,1,2].forEach(j=>{el(`left:${j*190}px;top:0;width:176px;height:176px`,'','blk',p)});bars(p,[70],0,206,560)}else{bars(p,[100,90,96,70,84,50],0,6,560,40)}gsap.set(p,{opacity:i?0:1});return p});
   const ts=[0,1,2].map(i=>c.querySelector('.t'+i));tl.from(c,{opacity:0,y:20,duration:.5},.1);
   [1,2].forEach((i,k)=>{const t=1.1+k*1.3;tl.to(u,{left:40+i*150,duration:.45,ease:'power3.inOut'},t).to(ts[i-1],{background:'#e6e6e6',duration:.2},t).to(ts[i],{background:'#010101',duration:.2},t+.15).to(ps[i-1],{opacity:0,x:-16,duration:.25},t).fromTo(ps[i],{opacity:0,x:16},{opacity:1,x:0,duration:.35},t+.2)});tl.to({},{duration:1.4})},
+
+/* ---------- charts: white label. Grey is context, blue is the one thing to read. No figures: bars of grey stand where labels go.
+   The plot runs x 250..1030, y 150..540 (the baseline). Each chart comes in the way its meaning reads: time left to right, amounts up from zero, shares clockwise from twelve. */
+'chart-line'(tl){const c=plot(),p=pts([.18,.3,.26,.45,.52,.5,.72,.86]);c.add(`<path class="l" d="${curve(p)}" fill="none" stroke="#4362D0" stroke-width="5" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/><circle class="d" cx="${p[7][0]}" cy="${p[7][1]}" r="10" fill="#4362D0"/>`);
+  axis(tl,c);tl.to(c.q('.l'),{strokeDashoffset:0,duration:1.5,ease:'power2.inOut'},.5).from(c.q('.d'),{scale:0,transformOrigin:'50% 50%',duration:.4,ease:'back.out(2.4)'},1.85).to({},{duration:1.4})},
+'chart-lines-compared'(tl){const c=plot(),A=[[.3,.34,.3,.4,.38,.44,.42,.46],[.2,.22,.3,.28,.34,.3,.36,.4],[.14,.24,.3,.42,.5,.62,.74,.9]].map(pts);
+  c.add(A.map((p,i)=>`<path class="l${i}" d="${curve(p)}" fill="none" stroke="${i===2?'#4362D0':'#cfcfcf'}" stroke-width="${i===2?5:4}" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>`).join('')+`<circle class="d" cx="${A[2][7][0]}" cy="${A[2][7][1]}" r="10" fill="#4362D0"/>`);
+  axis(tl,c);tl.to([c.q('.l0'),c.q('.l1')],{strokeDashoffset:0,duration:1.1,ease:'power2.inOut',stagger:.12},.5).to(c.q('.l2'),{strokeDashoffset:0,duration:1.3,ease:'power2.inOut'},1.3).from(c.q('.d'),{scale:0,transformOrigin:'50% 50%',duration:.4,ease:'back.out(2.4)'},2.45).to({},{duration:1.4})},
+'chart-area'(tl){const c=plot(),p=pts([.2,.28,.36,.34,.5,.6,.7,.82]);c.add(`<defs><linearGradient id="ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#89ABE8" stop-opacity=".55"/><stop offset="1" stop-color="#89ABE8" stop-opacity="0"/></linearGradient><clipPath id="ac"><rect class="cl" x="250" y="100" width="0" height="440"/></clipPath></defs>
+  <path d="${curve(p)} L1030 540 L250 540 Z" fill="url(#ag)" clip-path="url(#ac)" class="fill"/><path class="l" d="${curve(p)}" fill="none" stroke="#4362D0" stroke-width="5" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>`);
+  axis(tl,c);tl.to(c.q('.l'),{strokeDashoffset:0,duration:1.5,ease:'power2.inOut'},.5).to(c.q('.cl'),{attr:{width:780},duration:1.5,ease:'power2.inOut'},.6).from(c.q('.fill'),{opacity:0,duration:.8},.6).to({},{duration:1.4})},
+'chart-bars'(tl){const c=plot(),h=[.28,.42,.56,.72,.95];c.add(h.map((v,i)=>`<rect class="b" x="${300+i*150}" y="${540-v*390}" width="92" height="${v*390}" rx="8" fill="${i===4?'#4362D0':'#e4e4e4'}"/>`).join(''));ticks(c,h.map((v,i)=>346+i*150));
+  axis(tl,c);tl.from(c.all('.b'),{scaleY:0,transformOrigin:'50% 100%',duration:.8,stagger:.12,ease:'power3.out'},.4).to({},{duration:1.5})},
+'chart-bars-ranked'(tl){const c=plot(1),w=[.95,.74,.6,.46,.3];c.add(w.map((v,i)=>`<rect class="b" x="330" y="${172+i*74}" width="${v*700}" height="46" rx="8" fill="${i===0?'#4362D0':'#e4e4e4'}"/><rect class="k2" x="250" y="${189+i*74}" width="${[58,44,62,50,40][i]}" height="12" rx="6" fill="#dcdcdc"/>`).join(''));
+  tl.from(c.all('.k2'),{opacity:0,duration:.4,stagger:.08},.2).from(c.all('.b'),{scaleX:0,transformOrigin:'0 50%',duration:.8,stagger:.1,ease:'power3.out'},.4).to({},{duration:1.5})},
+'chart-bars-grouped'(tl){const c=plot(),g=[[.3,.46],[.38,.62],[.44,.78],[.4,.92]];c.add(g.map((v,i)=>`<rect class="a" x="${300+i*190}" y="${540-v[0]*390}" width="60" height="${v[0]*390}" rx="7" fill="#e4e4e4"/><rect class="b" x="${368+i*190}" y="${540-v[1]*390}" width="60" height="${v[1]*390}" rx="7" fill="#4362D0"/>`).join(''));ticks(c,g.map((v,i)=>364+i*190));
+  axis(tl,c);tl.from(c.all('.a'),{scaleY:0,transformOrigin:'50% 100%',duration:.7,stagger:.1},.4).from(c.all('.b'),{scaleY:0,transformOrigin:'50% 100%',duration:.8,stagger:.1},1).to({},{duration:1.5})},
+'chart-bars-stacked'(tl){const c=plot(),st=[[.2,.16,.1],[.24,.2,.16],[.26,.26,.22],[.28,.3,.34]],col=['#e4e4e4','#89ABE8','#4362D0'];let h='';st.forEach((v,i)=>{let y=540;v.forEach((s,k)=>{const hh=s*390;y-=hh;h+=`<rect class="s${k}" x="${310+i*180}" y="${y}" width="100" height="${hh-4}" rx="7" fill="${col[k]}"/>`})});c.add(h);ticks(c,st.map((v,i)=>360+i*180));
+  axis(tl,c);[0,1,2].forEach(k=>tl.from(c.all('.s'+k),{scaleY:0,opacity:0,transformOrigin:'50% 100%',duration:.6,stagger:.08},.4+k*.5));tl.to({},{duration:1.5})},
+'chart-donut'(tl){const c=plot(1),R=170,C=2*Math.PI*R,sh=[.58,.27,.15],col=['#4362D0','#89ABE8','#e4e4e4'];let a=0,h='';sh.forEach((v,i)=>{h+=`<circle class="a${i}" cx="640" cy="350" r="${R}" fill="none" stroke="${col[i]}" stroke-width="64" stroke-dasharray="0 ${C}" transform="rotate(${-90+a*360} 640 350)"/>`;a+=v});c.add(h);
+  let t=.3;sh.forEach((v,i)=>{const d=.5+v*1.2;tl.to(c.q('.a'+i),{strokeDasharray:`${v*C-6} ${C}`,duration:d,ease:i?'power2.out':'power2.inOut'},t);t+=d-.12});tl.to({},{duration:1.5})},
+'chart-gauge'(tl){const c=plot(1),R=230,C=Math.PI*R;c.add(`<path d="M410 470 A230 230 0 0 1 870 470" fill="none" stroke="#e4e4e4" stroke-width="44" stroke-linecap="round"/><path class="g" d="M410 470 A230 230 0 0 1 870 470" fill="none" stroke="#4362D0" stroke-width="44" stroke-linecap="round" stroke-dasharray="0 ${C+60}"/><rect class="k2" x="560" y="400" width="160" height="16" rx="8" fill="#dcdcdc"/><rect class="k2" x="590" y="436" width="100" height="12" rx="6" fill="#e4e4e4"/>`);
+  tl.to(c.q('.g'),{strokeDasharray:`${C*.72} ${C+60}`,duration:1.5,ease:'power3.inOut'},.4).from(c.all('.k2'),{opacity:0,y:8,duration:.4,stagger:.1},1.4).to({},{duration:1.5})},
+'chart-scatter'(tl){const c=plot(),P=[[.08,.2],[.14,.12],[.2,.3],[.26,.24],[.3,.4],[.38,.34],[.42,.5],[.5,.44],[.55,.6],[.6,.5],[.66,.7],[.72,.62],[.8,.78],[.86,.72],[.92,.9]];
+  c.add(P.map(([x,y])=>`<circle class="p" cx="${250+x*780}" cy="${540-y*390}" r="11" fill="#cfcfcf"/>`).join('')+`<path class="l" d="M270 500 L1020 190" stroke="#4362D0" stroke-width="5" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>`);
+  axis(tl,c);tl.from(c.all('.p'),{scale:0,transformOrigin:'50% 50%',duration:.4,stagger:.05,ease:'back.out(2)'},.4).to(c.q('.l'),{strokeDashoffset:0,duration:1,ease:'power2.inOut'},1.5).to({},{duration:1.5})},
+'chart-funnel'(tl){const c=plot(1),w=[760,560,400,250],col=['#e4e4e4','#d5d5d5','#89ABE8','#4362D0'];c.add(w.map((v,i)=>`<rect class="f" x="${640-v/2}" y="${150+i*100}" width="${v}" height="82" rx="10" fill="${col[i]}"/>`).join(''));
+  tl.from(c.all('.f'),{scaleX:0,opacity:0,transformOrigin:'50% 50%',duration:.7,stagger:.3,ease:'power3.out'},.3).to({},{duration:1.5})},
+'chart-slope'(tl){const c=plot(1),L=[[.3,.42,0],[.5,.38,0],[.42,.6,0],[.24,.88,1]];c.add(`<line x1="400" y1="150" x2="400" y2="560" stroke="#e4e4e4" stroke-width="2"/><line x1="880" y1="150" x2="880" y2="560" stroke="#e4e4e4" stroke-width="2"/>`+L.map(([a,b,on],i)=>{const y1=560-a*410,y2=560-b*410,col=on?'#4362D0':'#cfcfcf';return `<circle class="a" cx="400" cy="${y1}" r="10" fill="${col}"/><line class="s s${on}" x1="400" y1="${y1}" x2="880" y2="${y2}" stroke="${col}" stroke-width="${on?5:4}" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/><circle class="b b${on}" cx="880" cy="${y2}" r="10" fill="${col}"/>`}).join(''));
+  tl.from(c.all('.a'),{scale:0,transformOrigin:'50% 50%',duration:.35,stagger:.06,ease:'back.out(2)'},.3).to(c.all('.s0'),{strokeDashoffset:0,duration:.8,ease:'power2.inOut',stagger:.08},.8).from(c.all('.b0'),{scale:0,transformOrigin:'50% 50%',duration:.3,stagger:.08},1.5).to(c.all('.s1'),{strokeDashoffset:0,duration:1,ease:'power2.inOut'},1.8).from(c.all('.b1'),{scale:0,transformOrigin:'50% 50%',duration:.4,ease:'back.out(2.4)'},2.7).to({},{duration:1.5})},
+'chart-radar'(tl){const c=plot(1),N=5,R=220,cx=640,cy=365,P=(r,i)=>[cx+Math.sin(i/N*2*Math.PI)*r,cy-Math.cos(i/N*2*Math.PI)*r],poly=rs=>rs.map((r,i)=>P(r,i).join(',')).join(' ');
+  c.add([1,.66,.33].map(k=>`<polygon class="w" points="${poly(Array(N).fill(R*k))}" fill="none" stroke="#e4e4e4" stroke-width="2"/>`).join('')+[0,1,2,3,4].map(i=>`<line class="w" x1="${cx}" y1="${cy}" x2="${P(R,i)[0]}" y2="${P(R,i)[1]}" stroke="#e4e4e4" stroke-width="2"/>`).join('')+`<polygon class="v" points="${poly([.86,.6,.74,.5,.92].map(v=>v*R))}" fill="#89ABE8" fill-opacity=".4" stroke="#4362D0" stroke-width="4" stroke-linejoin="round"/>`);
+  tl.from(c.all('.w'),{opacity:0,duration:.5,stagger:.04},.2).from(c.q('.v'),{scale:0,svgOrigin:`${cx} ${cy}`,duration:1.1,ease:'power3.out'},.7).to({},{duration:1.5})},
+'chart-dot-grid'(tl){const c=plot(1);let h='';for(let i=0;i<50;i++)h+=`<circle class="o" cx="${343+i%10*66}" cy="${228+Math.floor(i/10)*66}" r="22" fill="#e4e4e4"/>`;c.add(h);const o=c.all('.o');
+  tl.from(o,{scale:0,transformOrigin:'50% 50%',duration:.3,stagger:.012},.2).to(o.slice(0,18),{fill:'#4362D0',duration:.2,stagger:.06},1.1).to({},{duration:1.5})},
+'chart-heatmap'(tl){const c=plot(1),sh=['#ececec','#c9d8f3','#89ABE8','#4362D0'];let h='',v=[];for(let i=0;i<84;i++){const k=[0,1,0,2,1,3,0,2,3,1,0,1,2,0,3,2,1][(i*7+Math.floor(i/12)*3)%17];v.push(k);h+=`<rect class="c" x="${268+i%12*63}" y="${148+Math.floor(i/12)*63}" width="52" height="52" rx="8" fill="#ececec"/>`}c.add(h);const cs=c.all('.c');
+  tl.from(cs,{opacity:0,duration:.3,stagger:{each:.008}},.2);cs.forEach((e,i)=>{if(v[i])tl.to(e,{fill:sh[v[i]],duration:.3},1+(i%12)*.09+Math.floor(i/12)*.03)});tl.to({},{duration:1.5})},
+'chart-timeline'(tl){const c=plot(1),B=[[0,.3],[.2,.34],[.42,.3],[.6,.4]];c.add([0,1,2,3,4].map(i=>`<line class="g" x1="${330+i*175}" y1="150" x2="${330+i*175}" y2="540" stroke="#ececec" stroke-width="2"/>`).join('')+B.map(([x,w],i)=>`<rect class="k2" x="250" y="${197+i*92}" width="${[52,40,58,46][i]}" height="12" rx="6" fill="#dcdcdc"/><rect class="b" x="${330+x*700}" y="${180+i*92}" width="${w*700}" height="46" rx="10" fill="${i===3?'#4362D0':'#e4e4e4'}"/>`).join(''));
+  tl.from(c.all('.g'),{opacity:0,duration:.4,stagger:.05},.2).from(c.all('.k2'),{opacity:0,duration:.4,stagger:.08},.3).from(c.all('.b'),{scaleX:0,transformOrigin:'0 50%',duration:.7,stagger:.35,ease:'power2.inOut'},.6).to({},{duration:1.5})},
+'chart-stat-spark'(tl){const card=el('left:390px;top:200px;width:500px;height:320px','','c');bars(card,[34],34,38,300);el('left:34px;top:74px;width:150px;height:44px;border-radius:10px;background:#010101','','n',card);
+  const sv=document.createElementNS('http://www.w3.org/2000/svg','svg');sv.setAttribute('viewBox','0 0 500 320');sv.setAttribute('class','ch');sv.style.cssText='left:0;top:0;width:500px;height:320px';card.appendChild(sv);
+  const p=[.2,.32,.26,.4,.36,.56,.5,.78].map((v,i)=>[34+i*61.7,286-v*150]);sv.innerHTML=`<path class="l" d="${curve(p)}" fill="none" stroke="#4362D0" stroke-width="4" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/><circle class="d" cx="${p[7][0]}" cy="${p[7][1]}" r="8" fill="#4362D0"/>`;
+  tl.from(card,{opacity:0,y:20,duration:.5},.1).from(card.querySelector('.n'),{scaleX:0,transformOrigin:'0 50%',duration:.5},.5).to(sv.querySelector('.l'),{strokeDashoffset:0,duration:1.2,ease:'power2.inOut'},.8).from(sv.querySelector('.d'),{scale:0,transformOrigin:'50% 50%',duration:.4,ease:'back.out(2.4)'},1.9).to({},{duration:1.5})},
 };
 
 (async()=>{
   const q=new URLSearchParams(location.search),name=q.get('t')||'carousel-3d';
+  { const t=await (await fetch('../../brand/logo.svg')).text();const d=[...t.matchAll(/<path d="([^"]+)"/g)].map(m=>m[1]);
+    const NS='http://www.w3.org/2000/svg',sv=document.createElementNS(NS,'svg');sv.style.cssText='position:absolute;width:0;height:0;visibility:hidden';document.body.appendChild(sv);
+    const bb=(d[3]||'').split(/(?=M)/).filter(Boolean).map(p=>{const e=document.createElementNS(NS,'path');e.setAttribute('d',p);sv.appendChild(e);const b=e.getBBox();return {p,x0:b.x,x1:b.x+b.width}}).sort((a,b)=>a.x0-b.x0);sv.remove();
+    const G=[];bb.forEach(b=>{const c=G[G.length-1];if(c&&b.x0<c.x1-.3){c.p+=b.p;c.x1=Math.max(c.x1,b.x1)}else G.push({...b})});WM={x0:G[0].x0,x1:G[G.length-1].x1,G}; }
   const tl=gsap.timeline({paused:true,defaults:{ease:'power3.out'}});TPL[name](tl);
   window.DURATION=tl.duration();window.seek=t=>{tl.time(Math.min(t,tl.duration()));};
   await document.fonts.ready;
