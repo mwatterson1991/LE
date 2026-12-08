@@ -143,7 +143,7 @@ function pickAsset(id){if(state.kind==='image'){setField(dkey,id)}else if(state.
 const LIB=[
  ['images','Images',[['kit','Launch kit',['hero','header','card']],['bg','Backgrounds',['background'],a=>!a.ai],['photo','Photos',['photo']],['expert','Experts',['expert']],['flat','Illustrations',['flat']],['illustration','Line illustrations',['illustration']],['graphic','Graphics',['graphic']],['org','Logos',['org']],['icon','Icons',['icon']],['ai','AI',['background','aibp','aipost'],a=>a.ai]],'image'],
  ['gifs','GIFs',[['gif','Sales and marketing',['gif']]],'recurring'],
- ['videos','Videos',[['launch','Product launches',['launch']],['film','Films',['film','kit']],['io','Intros and outros',['logo']],['scene','Scenes',['scene']],['music','Music',['music']]],'video'],
+ ['videos','Videos',[['film','Films',['launch','film','kit']],['io','Intros and outros',['io']],['scene','Scene templates',['scene']],['music','Music',['music']]],'video'],
  ['mascot','Mascot',[['leo','Leo',['leo']],['orb','Thinking orb',['orb']]],'mark'],
  ['copy','Copy',[['tagline','Taglines',[]],['voice','Voice',[]],['post','Posts',[]]],'quote'],
  ['fonts','Fonts',[['font','Fonts',['font']]],'text']];
@@ -155,7 +155,7 @@ function shelfItems(s){let l=COPY_SHOWN.includes(s[0])?copyItems(s[0]):byGroup(.
   if(s[0]==='film')l=[...l].sort((a,b)=>s[2].indexOf(a.group)-s[2].indexOf(b.group));
     return l}
 const subOf=k=>{for(const t of LIB)for(const s of t[2])if(s[0]===k)return {tab:t,sub:s};return {tab:LIB[0],sub:LIB[0][2][0]}};
-const CHIPS={ai:[['all','All'],['bg','Backgrounds'],['kit','Launch kit']],scene:[['all','All'],['intro','Intros'],['text','Text'],['product','Product'],['outro','Outros']],org:[['all','All'],['school','Schools'],['company','Companies']],illustration:[['all','All'],['social','Communication'],['work','Work'],['growth','Growth']],post:[['all','All'],['community','Community'],['aibp','AI Builder'],['coaching','Coaching'],['jobs','Jobs']]};
+const CHIPS={ai:[['all','All'],['bg','Backgrounds'],['kit','Launch kit']],org:[['all','All'],['school','Schools'],['company','Companies']],illustration:[['all','All'],['social','Communication'],['work','Work'],['growth','Growth']],post:[['all','All'],['community','Community'],['aibp','AI Builder'],['coaching','Coaching'],['jobs','Jobs']]};
 function renderTabs(){const on=isOn('lib'),cur=state.q||!on?null:subOf(state.tab).tab[0];
   /* the library's sections are the left-hand menu */
   $('navlib').innerHTML=LIB.map(([k,n,subs])=>`<a class="${cur===k?'on':''}" href="#lib/${subs[0][0]}">${n}</a>`).join('');
@@ -173,7 +173,7 @@ function card(a,act){
   if(a.type==='copy')return `<button class="line ${a.kind}" onclick="copyText(${js(a.text)},'Copied')">${esc(plain(a.text))}</button>`;
   if(a.type==='font')return fontRow(a);
   if(a.type==='pack')return `<div class="card pack" ${on}><div class="th"><iframe src="${a.preview}" title="" tabindex="-1" loading="lazy"></iframe></div></div>`;
-  if(a.type==='video')return `<div class="card vid" ${on} onmouseenter="hoverPlay(this,1)" onmouseleave="hoverPlay(this,0)"><div class="th" style="background-image:url('${a.poster}')"><video muted loop playsinline preload="none" data-src="${a.src}" data-at="${a.at||0}" style="object-position:50% ${a.focus==null?50:a.focus}%"></video></div>${a.group==='launch'?`<div class="cap">${esc(a.title)}</div>`:''}</div>`;
+  if(a.type==='video')return `<div class="card vid" ${on} onmouseenter="hoverPlay(this,1)" onmouseleave="hoverPlay(this,0)"><div class="th" style="background-image:url('${a.poster}')"><video muted loop playsinline preload="none" data-src="${a.src}" data-at="${a.at||0}" style="object-position:50% ${a.focus==null?50:a.focus}%"></video></div><div class="cap">${esc(a.title)}</div></div>`;
   if(a.type==='gif')return `<div class="card gif" ${on} onmouseenter="this.querySelector('img').src='${a.src}'" onmouseleave="this.querySelector('img').src='${a.poster}'"><div class="th"><img loading="lazy" src="${a.poster}" alt=""></div></div>`;
   if(a.type==='audio')return `<div class="card" ${on}><div class="th" style="background-image:url('${a.thumb}')"></div><div class="t">${esc(a.title)}</div></div>`;
   if(a.type==='icon')return `<div class="card" ${on}><div class="th icon"><img loading="lazy" src="${a.src}" alt=""></div></div>`;
@@ -208,7 +208,7 @@ function renderLib(){
   /* backgrounds: clouds first, then the motion blurs, each run ordered by colour (blue, green, gold, orange), then the rest */
   if(t==='bg'){const o=['bg-sky-1','bg-sky-2','photo-board-1','photo-nature-clouds','photo-nature-water','bg-traveler','photo-nature-trees','photo-nature-flowers','photo-nature-wheat','photo-nature-clay','bg-crosswalk','bg-halftone'];const k=a=>{const i=o.indexOf(a.id);return i<0?99:i};items=items.slice().sort((a,b)=>k(a)-k(b))}
   if(t==='photo'||t==='flat'){g.className='rows';g.innerHTML=photoRows(items);return}
-  g.className=({icon:'grid icons',film:'grid three',launch:'grid two',bg:'grid bg2',io:'grid three',scene:'grid three',gif:'grid three',leo:'grid three',orb:'grid three',graphic:'grid three',org:'grid orgs',illustration:'grid ills',expert:'grid people',tagline:'lines',post:'posts',font:'fonts'})[t]||'grid';
+  g.className=({icon:'grid icons',film:'grid two',bg:'grid bg2',io:'grid three',scene:'grid three',gif:'grid three',leo:'grid three',orb:'grid three',graphic:'grid three',org:'grid orgs',illustration:'grid ills',expert:'grid people',tagline:'lines',post:'posts',font:'fonts'})[t]||'grid';
   g.innerHTML=items.map(a=>card(a)).join('')||'<div class="empty">Nothing matches.</div>'}
 
 /* ---------- search: a typed-through placeholder, suggestions as you type ---------- */

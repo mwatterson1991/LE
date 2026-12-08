@@ -1105,26 +1105,6 @@
    "focus": 50
   },
   {
-   "id": "film-leonardo-3",
-   "type": "video",
-   "group": "launch",
-   "title": "Leonardo 3",
-   "src": "assets/films/leonardo-3.mp4",
-   "poster": "assets/films/posters/film-leonardo-3.jpg",
-   "duration": 59,
-   "ratio": "16/9",
-   "tags": [
-    "film",
-    "product launch",
-    "leonardo",
-    "le",
-    "skill",
-    "launch"
-   ],
-   "at": 11.02,
-   "focus": 50
-  },
-  {
    "id": "film-leland-gift-cards",
    "type": "video",
    "group": "launch",
@@ -12986,626 +12966,420 @@
    ]
   },
   {
-   "id": "io-logo-white",
+   "id": "tpl-intro-typed-question",
    "type": "video",
-   "group": "logo",
-   "title": "Logo on white",
-   "src": "assets/logo/logo-white.mp4",
-   "poster": "assets/logo/logo-white.jpg",
-   "duration": 3.2,
+   "group": "io",
+   "title": "Intro: typed question",
+   "sub": "A question types itself over a photo field.",
+   "src": "assets/templates/intro-typed-question.mp4",
+   "poster": "assets/templates/intro-typed-question.jpg",
+   "at": 0,
+   "duration": 4.0,
    "ratio": "16/9",
+   "source": "assets/templates/src/tpl.html?t=intro-typed-question",
    "tags": [
+    "template",
+    "io",
     "intro",
-    "outro",
-    "logo",
-    "animation"
+    "typed",
+    "question"
    ]
   },
   {
-   "id": "io-logo-black",
+   "id": "tpl-intro-blue-phrase",
    "type": "video",
-   "group": "logo",
-   "title": "Logo on black",
-   "src": "assets/logo/logo-black.mp4",
-   "poster": "assets/logo/logo-black.jpg",
-   "duration": 3.2,
+   "group": "io",
+   "title": "Intro: line with a blue phrase",
+   "sub": "One line rises in; the phrase that matters lands in blue.",
+   "src": "assets/templates/intro-blue-phrase.mp4",
+   "poster": "assets/templates/intro-blue-phrase.jpg",
+   "at": 0,
+   "duration": 3.3,
    "ratio": "16/9",
+   "source": "assets/templates/src/tpl.html?t=intro-blue-phrase",
    "tags": [
+    "template",
+    "io",
     "intro",
-    "outro",
-    "logo",
-    "animation"
+    "line",
+    "with",
+    "a",
+    "blue",
+    "phrase"
    ]
   },
   {
-   "id": "io-logo-sky",
+   "id": "tpl-intro-three-lines",
    "type": "video",
-   "group": "logo",
-   "title": "Logo on sky",
-   "src": "assets/logo/logo-sky.mp4",
-   "poster": "assets/logo/logo-sky.jpg",
-   "duration": 3.2,
+   "group": "io",
+   "title": "Intro: three lines, one at a time",
+   "sub": "Three lines stack, then each lights in turn.",
+   "src": "assets/templates/intro-three-lines.mp4",
+   "poster": "assets/templates/intro-three-lines.jpg",
+   "at": 0,
+   "duration": 4.2,
    "ratio": "16/9",
+   "source": "assets/templates/src/tpl.html?t=intro-three-lines",
    "tags": [
+    "template",
+    "io",
     "intro",
-    "outro",
-    "logo",
-    "animation"
+    "three",
+    "lines,",
+    "one",
+    "at",
+    "a",
+    "time"
    ]
   },
   {
-   "id": "io-logo-water",
+   "id": "tpl-outro-line-and-badges",
    "type": "video",
-   "group": "logo",
-   "title": "Logo on water",
-   "src": "assets/logo/logo-water.mp4",
-   "poster": "assets/logo/logo-water.jpg",
-   "duration": 3.2,
+   "group": "io",
+   "title": "Outro: logo, line, store badges",
+   "sub": "The logo, one closing line, and where to get the app.",
+   "src": "assets/templates/outro-line-and-badges.mp4",
+   "poster": "assets/templates/outro-line-and-badges.jpg",
+   "at": 0,
+   "duration": 4.5,
    "ratio": "16/9",
+   "source": "assets/templates/src/tpl.html?t=outro-line-and-badges",
    "tags": [
-    "intro",
+    "template",
+    "io",
     "outro",
-    "logo",
-    "animation"
+    "logo,",
+    "line,",
+    "store",
+    "badges"
    ]
   },
   {
-   "id": "io-mark-white",
+   "id": "tpl-outro-faces-to-logo",
    "type": "video",
-   "group": "logo",
-   "title": "Mark on white",
-   "src": "assets/logo/mark-white.mp4",
-   "poster": "assets/logo/mark-white.jpg",
-   "duration": 3.2,
+   "group": "io",
+   "title": "Outro: faces to logo",
+   "sub": "A ring of people around the tagline gives way to the logo.",
+   "src": "assets/templates/outro-faces-to-logo.mp4",
+   "poster": "assets/templates/outro-faces-to-logo.jpg",
+   "at": 0,
+   "duration": 6.6,
    "ratio": "16/9",
+   "source": "assets/templates/src/tpl.html?t=outro-faces-to-logo",
    "tags": [
-    "intro",
+    "template",
+    "io",
     "outro",
-    "logo",
-    "animation"
+    "faces",
+    "to",
+    "logo"
    ]
   },
   {
-   "id": "io-mark-black",
+   "id": "tpl-outro-word-swap",
    "type": "video",
-   "group": "logo",
-   "title": "Mark on black",
-   "src": "assets/logo/mark-black.mp4",
-   "poster": "assets/logo/mark-black.jpg",
-   "duration": 3.2,
+   "group": "io",
+   "title": "Outro: word swap",
+   "sub": "The logo and a line whose last word changes.",
+   "src": "assets/templates/outro-word-swap.mp4",
+   "poster": "assets/templates/outro-word-swap.jpg",
+   "at": 0,
+   "duration": 5.2,
    "ratio": "16/9",
+   "source": "assets/templates/src/tpl.html?t=outro-word-swap",
    "tags": [
-    "intro",
+    "template",
+    "io",
     "outro",
-    "logo",
-    "animation"
+    "word",
+    "swap"
    ]
   },
   {
-   "id": "scene-leland-ai-assessment-1",
+   "id": "tpl-carousel-3d",
    "type": "video",
    "group": "scene",
-   "title": "AI assessment launch film \u00b7 1",
-   "sub": "Intro \u00b7 2s",
-   "src": "assets/scenes/leland-ai-assessment-1.mp4",
-   "poster": "assets/scenes/leland-ai-assessment-1.jpg",
-   "duration": 1.9,
-   "style": "intro",
-   "from": "film-leland-ai-assessment",
+   "title": "3D carousel",
+   "sub": "Cards turn in a ring.",
+   "src": "assets/templates/carousel-3d.mp4",
+   "poster": "assets/templates/carousel-3d.jpg",
+   "at": 0,
+   "duration": 8.0,
+   "ratio": "16/9",
+   "source": "assets/templates/src/tpl.html?t=carousel-3d",
    "tags": [
+    "template",
     "scene",
-    "intro",
-    "ai assessment launch film"
+    "3d",
+    "carousel"
    ]
   },
   {
-   "id": "scene-leland-ai-assessment-2",
+   "id": "tpl-card-stack",
    "type": "video",
    "group": "scene",
-   "title": "AI assessment launch film \u00b7 2",
-   "sub": "Outro \u00b7 5s",
-   "src": "assets/scenes/leland-ai-assessment-2.mp4",
-   "poster": "assets/scenes/leland-ai-assessment-2.jpg",
-   "duration": 4.6,
-   "style": "outro",
-   "from": "film-leland-ai-assessment",
+   "title": "Card stack",
+   "sub": "The top card leaves; the next steps up.",
+   "src": "assets/templates/card-stack.mp4",
+   "poster": "assets/templates/card-stack.jpg",
+   "at": 0,
+   "duration": 5.0,
+   "ratio": "16/9",
+   "source": "assets/templates/src/tpl.html?t=card-stack",
    "tags": [
+    "template",
     "scene",
-    "outro",
-    "ai assessment launch film"
+    "card",
+    "stack"
    ]
   },
   {
-   "id": "scene-leland-clips-launch-v8-2",
+   "id": "tpl-card-marquee",
    "type": "video",
    "group": "scene",
-   "title": "Clips launch film \u00b7 2",
-   "sub": "Product \u00b7 2s",
-   "src": "assets/scenes/leland-clips-launch-v8-2.mp4",
-   "poster": "assets/scenes/leland-clips-launch-v8-2.jpg",
-   "duration": 2.2,
-   "style": "product",
-   "from": "film-leland-clips-launch-film-v8",
+   "title": "Card marquee",
+   "sub": "A row of cards slides past.",
+   "src": "assets/templates/card-marquee.mp4",
+   "poster": "assets/templates/card-marquee.jpg",
+   "at": 0,
+   "duration": 5.0,
+   "ratio": "16/9",
+   "source": "assets/templates/src/tpl.html?t=card-marquee",
    "tags": [
+    "template",
     "scene",
-    "product",
-    "clips launch film"
+    "card",
+    "marquee"
    ]
   },
   {
-   "id": "scene-leland-clips-launch-v8-3",
+   "id": "tpl-window-rise",
    "type": "video",
    "group": "scene",
-   "title": "Clips launch film \u00b7 3",
-   "sub": "Product \u00b7 16s",
-   "src": "assets/scenes/leland-clips-launch-v8-3.mp4",
-   "poster": "assets/scenes/leland-clips-launch-v8-3.jpg",
-   "duration": 16.5,
-   "style": "product",
-   "from": "film-leland-clips-launch-film-v8",
-   "tags": [
-    "scene",
-    "product",
-    "clips launch film"
-   ]
-  },
-  {
-   "id": "scene-leland-clips-launch-v8-4",
-   "type": "video",
-   "group": "scene",
-   "title": "Clips launch film \u00b7 4",
-   "sub": "Product \u00b7 2s",
-   "src": "assets/scenes/leland-clips-launch-v8-4.mp4",
-   "poster": "assets/scenes/leland-clips-launch-v8-4.jpg",
-   "duration": 2.4,
-   "style": "product",
-   "from": "film-leland-clips-launch-film-v8",
-   "tags": [
-    "scene",
-    "product",
-    "clips launch film"
-   ]
-  },
-  {
-   "id": "scene-leland-clips-launch-v8-5",
-   "type": "video",
-   "group": "scene",
-   "title": "Clips launch film \u00b7 5",
-   "sub": "Outro \u00b7 6s",
-   "src": "assets/scenes/leland-clips-launch-v8-5.mp4",
-   "poster": "assets/scenes/leland-clips-launch-v8-5.jpg",
-   "duration": 5.9,
-   "style": "outro",
-   "from": "film-leland-clips-launch-film-v8",
-   "tags": [
-    "scene",
-    "outro",
-    "clips launch film"
-   ]
-  },
-  {
-   "id": "scene-leland-jobs-v13-1",
-   "type": "video",
-   "group": "scene",
-   "title": "Jobs launch film \u00b7 1",
-   "sub": "Product \u00b7 7s",
-   "src": "assets/scenes/leland-jobs-v13-1.mp4",
-   "poster": "assets/scenes/leland-jobs-v13-1.jpg",
-   "duration": 7,
-   "style": "product",
-   "from": "film-leland-jobs-film-v31",
-   "tags": [
-    "scene",
-    "product",
-    "jobs launch film"
-   ]
-  },
-  {
-   "id": "scene-leland-jobs-v13-2",
-   "type": "video",
-   "group": "scene",
-   "title": "Jobs launch film \u00b7 2",
-   "sub": "Text \u00b7 6s",
-   "src": "assets/scenes/leland-jobs-v13-2.mp4",
-   "poster": "assets/scenes/leland-jobs-v13-2.jpg",
-   "duration": 6,
-   "style": "text",
-   "from": "film-leland-jobs-film-v31",
-   "tags": [
-    "scene",
-    "text",
-    "jobs launch film"
-   ]
-  },
-  {
-   "id": "scene-leland-jobs-v13-3",
-   "type": "video",
-   "group": "scene",
-   "title": "Jobs launch film \u00b7 3",
-   "sub": "Text \u00b7 9s",
-   "src": "assets/scenes/leland-jobs-v13-3.mp4",
-   "poster": "assets/scenes/leland-jobs-v13-3.jpg",
-   "duration": 9,
-   "style": "text",
-   "from": "film-leland-jobs-film-v31",
-   "tags": [
-    "scene",
-    "text",
-    "jobs launch film"
-   ]
-  },
-  {
-   "id": "scene-leland-jobs-v13-4",
-   "type": "video",
-   "group": "scene",
-   "title": "Jobs launch film \u00b7 4",
-   "sub": "Product \u00b7 5s",
-   "src": "assets/scenes/leland-jobs-v13-4.mp4",
-   "poster": "assets/scenes/leland-jobs-v13-4.jpg",
-   "duration": 5,
-   "style": "product",
-   "from": "film-leland-jobs-film-v31",
-   "tags": [
-    "scene",
-    "product",
-    "jobs launch film"
-   ]
-  },
-  {
-   "id": "scene-leland-jobs-v13-5",
-   "type": "video",
-   "group": "scene",
-   "title": "Jobs launch film \u00b7 5",
-   "sub": "Outro \u00b7 5s",
-   "src": "assets/scenes/leland-jobs-v13-5.mp4",
-   "poster": "assets/scenes/leland-jobs-v13-5.jpg",
-   "duration": 5.1,
-   "style": "outro",
-   "from": "film-leland-jobs-film-v31",
-   "tags": [
-    "scene",
-    "outro",
-    "jobs launch film"
-   ]
-  },
-  {
-   "id": "scene-onconversation-1",
-   "type": "video",
-   "group": "scene",
-   "title": "One conversation \u00b7 1",
-   "sub": "Intro \u00b7 15s",
-   "src": "assets/scenes/onconversation-1.mp4",
-   "poster": "assets/scenes/onconversation-1.jpg",
-   "duration": 15.1,
-   "style": "intro",
-   "from": "film-onconversation",
-   "tags": [
-    "scene",
-    "intro",
-    "one conversation"
-   ]
-  },
-  {
-   "id": "scene-onconversation-2",
-   "type": "video",
-   "group": "scene",
-   "title": "One conversation \u00b7 2",
-   "sub": "Text \u00b7 4s",
-   "src": "assets/scenes/onconversation-2.mp4",
-   "poster": "assets/scenes/onconversation-2.jpg",
-   "duration": 4.3,
-   "style": "text",
-   "from": "film-onconversation",
-   "tags": [
-    "scene",
-    "text",
-    "one conversation"
-   ]
-  },
-  {
-   "id": "scene-onconversation-3",
-   "type": "video",
-   "group": "scene",
-   "title": "One conversation \u00b7 3",
-   "sub": "Outro \u00b7 8s",
-   "src": "assets/scenes/onconversation-3.mp4",
-   "poster": "assets/scenes/onconversation-3.jpg",
-   "duration": 7.9,
-   "style": "outro",
-   "from": "film-onconversation",
-   "tags": [
-    "scene",
-    "outro",
-    "one conversation"
-   ]
-  },
-  {
-   "id": "scene-get-there-with-the-people-whove-been-there-1",
-   "type": "video",
-   "group": "scene",
-   "title": "Get there \u00b7 1",
-   "sub": "Product \u00b7 2s",
-   "src": "assets/scenes/get-there-with-the-people-whove-been-there-1.mp4",
-   "poster": "assets/scenes/get-there-with-the-people-whove-been-there-1.jpg",
-   "duration": 2.0,
-   "style": "product",
-   "from": "film-get-there-with-the-people-whove-been-there",
-   "tags": [
-    "scene",
-    "product",
-    "get there"
-   ]
-  },
-  {
-   "id": "scene-get-there-with-the-people-whove-been-there-2",
-   "type": "video",
-   "group": "scene",
-   "title": "Get there \u00b7 2",
-   "sub": "Product \u00b7 2s",
-   "src": "assets/scenes/get-there-with-the-people-whove-been-there-2.mp4",
-   "poster": "assets/scenes/get-there-with-the-people-whove-been-there-2.jpg",
-   "duration": 2.0,
-   "style": "product",
-   "from": "film-get-there-with-the-people-whove-been-there",
-   "tags": [
-    "scene",
-    "product",
-    "get there"
-   ]
-  },
-  {
-   "id": "scene-get-there-with-the-people-whove-been-there-3",
-   "type": "video",
-   "group": "scene",
-   "title": "Get there \u00b7 3",
-   "sub": "Product \u00b7 2s",
-   "src": "assets/scenes/get-there-with-the-people-whove-been-there-3.mp4",
-   "poster": "assets/scenes/get-there-with-the-people-whove-been-there-3.jpg",
-   "duration": 2.0,
-   "style": "product",
-   "from": "film-get-there-with-the-people-whove-been-there",
-   "tags": [
-    "scene",
-    "product",
-    "get there"
-   ]
-  },
-  {
-   "id": "scene-get-there-with-the-people-whove-been-there-4",
-   "type": "video",
-   "group": "scene",
-   "title": "Get there \u00b7 4",
-   "sub": "Product \u00b7 2s",
-   "src": "assets/scenes/get-there-with-the-people-whove-been-there-4.mp4",
-   "poster": "assets/scenes/get-there-with-the-people-whove-been-there-4.jpg",
-   "duration": 2.0,
-   "style": "product",
-   "from": "film-get-there-with-the-people-whove-been-there",
-   "tags": [
-    "scene",
-    "product",
-    "get there"
-   ]
-  },
-  {
-   "id": "scene-get-there-with-the-people-whove-been-there-5",
-   "type": "video",
-   "group": "scene",
-   "title": "Get there \u00b7 5",
-   "sub": "Product \u00b7 5s",
-   "src": "assets/scenes/get-there-with-the-people-whove-been-there-5.mp4",
-   "poster": "assets/scenes/get-there-with-the-people-whove-been-there-5.jpg",
-   "duration": 4.6,
-   "style": "product",
-   "from": "film-get-there-with-the-people-whove-been-there",
-   "tags": [
-    "scene",
-    "product",
-    "get there"
-   ]
-  },
-  {
-   "id": "scene-get-there-with-the-people-whove-been-there-6",
-   "type": "video",
-   "group": "scene",
-   "title": "Get there \u00b7 6",
-   "sub": "Product \u00b7 2s",
-   "src": "assets/scenes/get-there-with-the-people-whove-been-there-6.mp4",
-   "poster": "assets/scenes/get-there-with-the-people-whove-been-there-6.jpg",
-   "duration": 1.9,
-   "style": "product",
-   "from": "film-get-there-with-the-people-whove-been-there",
-   "tags": [
-    "scene",
-    "product",
-    "get there"
-   ]
-  },
-  {
-   "id": "scene-get-there-with-the-people-whove-been-there-7",
-   "type": "video",
-   "group": "scene",
-   "title": "Get there \u00b7 7",
-   "sub": "Product \u00b7 2s",
-   "src": "assets/scenes/get-there-with-the-people-whove-been-there-7.mp4",
-   "poster": "assets/scenes/get-there-with-the-people-whove-been-there-7.jpg",
-   "duration": 1.6,
-   "style": "product",
-   "from": "film-get-there-with-the-people-whove-been-there",
-   "tags": [
-    "scene",
-    "product",
-    "get there"
-   ]
-  },
-  {
-   "id": "scene-get-there-with-the-people-whove-been-there-8",
-   "type": "video",
-   "group": "scene",
-   "title": "Get there \u00b7 8",
-   "sub": "Product \u00b7 26s",
-   "src": "assets/scenes/get-there-with-the-people-whove-been-there-8.mp4",
-   "poster": "assets/scenes/get-there-with-the-people-whove-been-there-8.jpg",
-   "duration": 26.0,
-   "style": "product",
-   "from": "film-get-there-with-the-people-whove-been-there",
-   "tags": [
-    "scene",
-    "product",
-    "get there"
-   ]
-  },
-  {
-   "id": "scene-get-there-with-the-people-whove-been-there-9",
-   "type": "video",
-   "group": "scene",
-   "title": "Get there \u00b7 9",
-   "sub": "Outro \u00b7 7s",
-   "src": "assets/scenes/get-there-with-the-people-whove-been-there-9.mp4",
-   "poster": "assets/scenes/get-there-with-the-people-whove-been-there-9.jpg",
-   "duration": 7.2,
-   "style": "outro",
-   "from": "film-get-there-with-the-people-whove-been-there",
-   "tags": [
-    "scene",
-    "outro",
-    "get there"
-   ]
-  },
-  {
-   "id": "scene-community-outcomes-v4-preview-1",
-   "type": "video",
-   "group": "scene",
-   "title": "Community outcomes \u00b7 1",
-   "sub": "Intro \u00b7 10s",
-   "src": "assets/scenes/community-outcomes-v4-preview-1.mp4",
-   "poster": "assets/scenes/community-outcomes-v4-preview-1.jpg",
-   "duration": 10.0,
-   "style": "intro",
-   "from": "film-community-outcomes-v4-preview",
-   "tags": [
-    "scene",
-    "intro",
-    "community outcomes"
-   ]
-  },
-  {
-   "id": "scene-community-outcomes-v4-preview-2",
-   "type": "video",
-   "group": "scene",
-   "title": "Community outcomes \u00b7 2",
-   "sub": "Product \u00b7 7s",
-   "src": "assets/scenes/community-outcomes-v4-preview-2.mp4",
-   "poster": "assets/scenes/community-outcomes-v4-preview-2.jpg",
-   "duration": 7.2,
-   "style": "product",
-   "from": "film-community-outcomes-v4-preview",
-   "tags": [
-    "scene",
-    "product",
-    "community outcomes"
-   ]
-  },
-  {
-   "id": "scene-community-outcomes-v4-preview-3",
-   "type": "video",
-   "group": "scene",
-   "title": "Community outcomes \u00b7 3",
-   "sub": "Product \u00b7 2s",
-   "src": "assets/scenes/community-outcomes-v4-preview-3.mp4",
-   "poster": "assets/scenes/community-outcomes-v4-preview-3.jpg",
-   "duration": 2.0,
-   "style": "product",
-   "from": "film-community-outcomes-v4-preview",
-   "tags": [
-    "scene",
-    "product",
-    "community outcomes"
-   ]
-  },
-  {
-   "id": "scene-community-outcomes-v4-preview-4",
-   "type": "video",
-   "group": "scene",
-   "title": "Community outcomes \u00b7 4",
-   "sub": "Product \u00b7 4s",
-   "src": "assets/scenes/community-outcomes-v4-preview-4.mp4",
-   "poster": "assets/scenes/community-outcomes-v4-preview-4.jpg",
-   "duration": 3.9,
-   "style": "product",
-   "from": "film-community-outcomes-v4-preview",
-   "tags": [
-    "scene",
-    "product",
-    "community outcomes"
-   ]
-  },
-  {
-   "id": "scene-community-outcomes-v4-preview-5",
-   "type": "video",
-   "group": "scene",
-   "title": "Community outcomes \u00b7 5",
-   "sub": "Product \u00b7 2s",
-   "src": "assets/scenes/community-outcomes-v4-preview-5.mp4",
-   "poster": "assets/scenes/community-outcomes-v4-preview-5.jpg",
-   "duration": 1.5,
-   "style": "product",
-   "from": "film-community-outcomes-v4-preview",
-   "tags": [
-    "scene",
-    "product",
-    "community outcomes"
-   ]
-  },
-  {
-   "id": "scene-community-outcomes-v4-preview-6",
-   "type": "video",
-   "group": "scene",
-   "title": "Community outcomes \u00b7 6",
-   "sub": "Product \u00b7 6s",
-   "src": "assets/scenes/community-outcomes-v4-preview-6.mp4",
-   "poster": "assets/scenes/community-outcomes-v4-preview-6.jpg",
-   "duration": 6.3,
-   "style": "product",
-   "from": "film-community-outcomes-v4-preview",
-   "tags": [
-    "scene",
-    "product",
-    "community outcomes"
-   ]
-  },
-  {
-   "id": "scene-community-outcomes-v4-preview-7",
-   "type": "video",
-   "group": "scene",
-   "title": "Community outcomes \u00b7 7",
-   "sub": "Product \u00b7 6s",
-   "src": "assets/scenes/community-outcomes-v4-preview-7.mp4",
-   "poster": "assets/scenes/community-outcomes-v4-preview-7.jpg",
-   "duration": 5.9,
-   "style": "product",
-   "from": "film-community-outcomes-v4-preview",
-   "tags": [
-    "scene",
-    "product",
-    "community outcomes"
-   ]
-  },
-  {
-   "id": "scene-community-outcomes-v4-preview-8",
-   "type": "video",
-   "group": "scene",
-   "title": "Community outcomes \u00b7 8",
-   "sub": "Outro \u00b7 6s",
-   "src": "assets/scenes/community-outcomes-v4-preview-8.mp4",
-   "poster": "assets/scenes/community-outcomes-v4-preview-8.jpg",
+   "title": "Window rise",
+   "sub": "A product window rises over a photo field.",
+   "src": "assets/templates/window-rise.mp4",
+   "poster": "assets/templates/window-rise.jpg",
+   "at": 0,
    "duration": 6.0,
-   "style": "outro",
-   "from": "film-community-outcomes-v4-preview",
+   "ratio": "16/9",
+   "source": "assets/templates/src/tpl.html?t=window-rise",
    "tags": [
+    "template",
     "scene",
-    "outro",
-    "community outcomes"
+    "window",
+    "rise"
+   ]
+  },
+  {
+   "id": "tpl-zoom-to-detail",
+   "type": "video",
+   "group": "scene",
+   "title": "Zoom to a detail",
+   "sub": "The camera pushes in on one row.",
+   "src": "assets/templates/zoom-to-detail.mp4",
+   "poster": "assets/templates/zoom-to-detail.jpg",
+   "at": 0,
+   "duration": 3.9,
+   "ratio": "16/9",
+   "source": "assets/templates/src/tpl.html?t=zoom-to-detail",
+   "tags": [
+    "template",
+    "scene",
+    "zoom",
+    "to",
+    "a",
+    "detail"
+   ]
+  },
+  {
+   "id": "tpl-phone-scroll",
+   "type": "video",
+   "group": "scene",
+   "title": "Phone scroll",
+   "sub": "A feed scrolls inside a phone.",
+   "src": "assets/templates/phone-scroll.mp4",
+   "poster": "assets/templates/phone-scroll.jpg",
+   "at": 0,
+   "duration": 5.0,
+   "ratio": "16/9",
+   "source": "assets/templates/src/tpl.html?t=phone-scroll",
+   "tags": [
+    "template",
+    "scene",
+    "phone",
+    "scroll"
+   ]
+  },
+  {
+   "id": "tpl-cursor-click",
+   "type": "video",
+   "group": "scene",
+   "title": "Cursor click",
+   "sub": "The cursor travels, presses, and something answers.",
+   "src": "assets/templates/cursor-click.mp4",
+   "poster": "assets/templates/cursor-click.jpg",
+   "at": 0,
+   "duration": 3.8,
+   "ratio": "16/9",
+   "source": "assets/templates/src/tpl.html?t=cursor-click",
+   "tags": [
+    "template",
+    "scene",
+    "cursor",
+    "click"
+   ]
+  },
+  {
+   "id": "tpl-typed-field",
+   "type": "video",
+   "group": "scene",
+   "title": "Typed field",
+   "sub": "Text types into a field.",
+   "src": "assets/templates/typed-field.mp4",
+   "poster": "assets/templates/typed-field.jpg",
+   "at": 0,
+   "duration": 3.6,
+   "ratio": "16/9",
+   "source": "assets/templates/src/tpl.html?t=typed-field",
+   "tags": [
+    "template",
+    "scene",
+    "typed",
+    "field"
+   ]
+  },
+  {
+   "id": "tpl-tab-switch",
+   "type": "video",
+   "group": "scene",
+   "title": "Tab switch",
+   "sub": "The underline slides; the content changes.",
+   "src": "assets/templates/tab-switch.mp4",
+   "poster": "assets/templates/tab-switch.jpg",
+   "at": 0,
+   "duration": 4.4,
+   "ratio": "16/9",
+   "source": "assets/templates/src/tpl.html?t=tab-switch",
+   "tags": [
+    "template",
+    "scene",
+    "tab",
+    "switch"
+   ]
+  },
+  {
+   "id": "tpl-list-reveal",
+   "type": "video",
+   "group": "scene",
+   "title": "List reveal",
+   "sub": "Rows land one at a time.",
+   "src": "assets/templates/list-reveal.mp4",
+   "poster": "assets/templates/list-reveal.jpg",
+   "at": 0,
+   "duration": 3.1,
+   "ratio": "16/9",
+   "source": "assets/templates/src/tpl.html?t=list-reveal",
+   "tags": [
+    "template",
+    "scene",
+    "list",
+    "reveal"
+   ]
+  },
+  {
+   "id": "tpl-checklist",
+   "type": "video",
+   "group": "scene",
+   "title": "Checklist",
+   "sub": "Items tick off in order.",
+   "src": "assets/templates/checklist.mp4",
+   "poster": "assets/templates/checklist.jpg",
+   "at": 0,
+   "duration": 4.5,
+   "ratio": "16/9",
+   "source": "assets/templates/src/tpl.html?t=checklist",
+   "tags": [
+    "template",
+    "scene",
+    "checklist"
+   ]
+  },
+  {
+   "id": "tpl-before-and-after",
+   "type": "video",
+   "group": "scene",
+   "title": "Before and after",
+   "sub": "One state beside the next.",
+   "src": "assets/templates/before-and-after.mp4",
+   "poster": "assets/templates/before-and-after.jpg",
+   "at": 0,
+   "duration": 3.8,
+   "ratio": "16/9",
+   "source": "assets/templates/src/tpl.html?t=before-and-after",
+   "tags": [
+    "template",
+    "scene",
+    "before",
+    "and",
+    "after"
+   ]
+  },
+  {
+   "id": "tpl-bars-grow",
+   "type": "video",
+   "group": "scene",
+   "title": "Bars grow",
+   "sub": "Bars rise; the last one carries the colour.",
+   "src": "assets/templates/bars-grow.mp4",
+   "poster": "assets/templates/bars-grow.jpg",
+   "at": 0,
+   "duration": 3.3,
+   "ratio": "16/9",
+   "source": "assets/templates/src/tpl.html?t=bars-grow",
+   "tags": [
+    "template",
+    "scene",
+    "bars",
+    "grow"
+   ]
+  },
+  {
+   "id": "tpl-logo-wall",
+   "type": "video",
+   "group": "scene",
+   "title": "Logo wall",
+   "sub": "Logos land in a grid.",
+   "src": "assets/templates/logo-wall.mp4",
+   "poster": "assets/templates/logo-wall.jpg",
+   "at": 0,
+   "duration": 3.0,
+   "ratio": "16/9",
+   "source": "assets/templates/src/tpl.html?t=logo-wall",
+   "tags": [
+    "template",
+    "scene",
+    "logo",
+    "wall"
+   ]
+  },
+  {
+   "id": "tpl-face-ring",
+   "type": "video",
+   "group": "scene",
+   "title": "Face ring",
+   "sub": "People circle a line.",
+   "src": "assets/templates/face-ring.mp4",
+   "poster": "assets/templates/face-ring.jpg",
+   "at": 0,
+   "duration": 5.0,
+   "ratio": "16/9",
+   "source": "assets/templates/src/tpl.html?t=face-ring",
+   "tags": [
+    "template",
+    "scene",
+    "face",
+    "ring"
    ]
   },
   {

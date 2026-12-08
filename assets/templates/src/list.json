@@ -1,0 +1,23 @@
+[
+ {"t":"intro-typed-question","kind":"io","title":"Intro: typed question","sub":"A question types itself over a photo field.","p":2.4},
+ {"t":"intro-blue-phrase","kind":"io","title":"Intro: line with a blue phrase","sub":"One line rises in; the phrase that matters lands in blue.","p":2.4},
+ {"t":"intro-three-lines","kind":"io","title":"Intro: three lines, one at a time","sub":"Three lines stack, then each lights in turn.","p":2.4},
+ {"t":"outro-line-and-badges","kind":"io","title":"Outro: logo, line, store badges","sub":"The logo, one closing line, and where to get the app.","p":3.6},
+ {"t":"outro-faces-to-logo","kind":"io","title":"Outro: faces to logo","sub":"A ring of people around the tagline gives way to the logo.","p":1.8},
+ {"t":"outro-word-swap","kind":"io","title":"Outro: word swap","sub":"The logo and a line whose last word changes.","p":2.3},
+ {"t":"carousel-3d","kind":"scene","title":"3D carousel","sub":"Cards turn in a ring.","p":1.2},
+ {"t":"card-stack","kind":"scene","title":"Card stack","sub":"The top card leaves; the next steps up.","p":1.0},
+ {"t":"card-marquee","kind":"scene","title":"Card marquee","sub":"A row of cards slides past.","p":2},
+ {"t":"window-rise","kind":"scene","title":"Window rise","sub":"A product window rises over a photo field.","p":2.5},
+ {"t":"zoom-to-detail","kind":"scene","title":"Zoom to a detail","sub":"The camera pushes in on one row.","p":3},
+ {"t":"phone-scroll","kind":"scene","title":"Phone scroll","sub":"A feed scrolls inside a phone.","p":0.9},
+ {"t":"cursor-click","kind":"scene","title":"Cursor click","sub":"The cursor travels, presses, and something answers.","p":2.6},
+ {"t":"typed-field","kind":"scene","title":"Typed field","sub":"Text types into a field.","p":2.2},
+ {"t":"tab-switch","kind":"scene","title":"Tab switch","sub":"The underline slides; the content changes.","p":2.1},
+ {"t":"list-reveal","kind":"scene","title":"List reveal","sub":"Rows land one at a time.","p":2.4},
+ {"t":"checklist","kind":"scene","title":"Checklist","sub":"Items tick off in order.","p":3.2},
+ {"t":"before-and-after","kind":"scene","title":"Before and after","sub":"One state beside the next.","p":3},
+ {"t":"bars-grow","kind":"scene","title":"Bars grow","sub":"Bars rise; the last one carries the colour.","p":2.4},
+ {"t":"logo-wall","kind":"scene","title":"Logo wall","sub":"Logos land in a grid.","p":2.4},
+ {"t":"face-ring","kind":"scene","title":"Face ring","sub":"People circle a line.","p":2.4}
+]
