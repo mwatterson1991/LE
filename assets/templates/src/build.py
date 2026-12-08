@@ -28,5 +28,5 @@ for x in LIST:
     f = f'{OUT}/{x["t"]}.mp4'
     if not os.path.exists(f): continue
     d = float(subprocess.check_output(['ffprobe', '-v', '0', '-show_entries', 'format=duration', '-of', 'csv=p=0', f]))
-    new.append({'id': 'tpl-' + x['t'], 'type': 'video', 'group': x['kind'], 'title': x['title'], 'sub': x['sub'], 'src': f'assets/templates/{x["t"]}.mp4', 'poster': f'assets/templates/{x["t"]}.jpg', 'at': 0, 'duration': round(d, 1), 'ratio': '16/9', 'source': f'assets/templates/src/tpl.html?t={x["t"]}', 'tags': ['template', x['kind'], *x['title'].lower().replace(':', '').split()]})
+    new.append({'id': 'tpl-' + x['t'], 'type': 'video', 'group': x['kind'], 'title': x['title'], 'sub': x['sub'], 'src': f'assets/templates/{x["t"]}.mp4', 'poster': f'assets/templates/{x["t"]}.jpg', 'at': 0, 'duration': round(d, 1), 'ratio': '16/9', 'source': f'assets/templates/src/tpl.html?t={x["t"]}', 'tags': ['template', x['kind'], *x['title'].lower().replace(':', '').split()], **{k: x[k] for k in ('use', 'avoid', 'key', 'logos', 'colour') if k in x}})
 m['assets'] = keep[:at] + new + keep[at:]; json.dump(m, open(P, 'w'), indent=1)

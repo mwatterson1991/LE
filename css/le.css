@@ -122,6 +122,8 @@ button.pick:hover .art img,button.pick:focus-visible .art img{transform:scale(1.
 .grid.three{grid-template-columns:repeat(3,1fr)}
 .grid.two{grid-template-columns:repeat(2,1fr);gap:40px 28px;align-items:start}
 .pv .how{font-size:15px;line-height:1.45;color:var(--g1);margin:-6px 0 18px;text-wrap:balance}
+.pv .box:has(.facts){grid-template-columns:minmax(0,1fr) 380px;width:min(1200px,100%)}
+.pv .facts{margin:-4px 0 20px;font-size:14px;line-height:1.45}.pv .facts dt{font-weight:600;color:var(--ink);margin-top:12px}.pv .facts dd{margin:2px 0 0;color:var(--g1);text-wrap:pretty}
 .grid.bg2{grid-template-columns:repeat(2,1fr);gap:20px}
 .card .cap{font-size:20px;font-weight:600;letter-spacing:-.015em;margin-top:14px}
 .grid.three .card .cap{font-size:15px;margin-top:10px}

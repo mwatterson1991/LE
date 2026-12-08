@@ -178,119 +178,240 @@
   "t": "chart-line",
   "kind": "chart",
   "title": "Line",
-  "sub": "One line draws left to right, the way time runs. The last point lands.",
-  "p": 2.6
+  "sub": "The axes come first. The line draws left to right, the way time runs. The last point lands and its value appears beside it.",
+  "p": 2.9,
+  "use": "One thing changing over time: growth, a score, a price.",
+  "avoid": "Fewer than four points in time (use bars), or categories with no order.",
+  "key": "No key. One line needs no key; label the last point.",
+  "logos": "Not needed. If the line belongs to one company, put its logo once, beside the last point.",
+  "colour": "Ink line. The end point is blue because it is the number to read."
  },
  {
   "t": "chart-lines-compared",
   "kind": "chart",
   "title": "Lines compared",
-  "sub": "The grey lines draw first as context. The blue one draws last, alone.",
-  "p": 3
+  "sub": "Context lines draw first, quietest to loudest. The line that matters draws last and alone. Each label appears as its line arrives.",
+  "p": 3.6,
+  "use": "Two to four things over the same stretch of time, where one of them is the point.",
+  "avoid": "More than four lines. Split it into small charts instead.",
+  "key": "No separate key. Each line is labelled at its right end, in the line's own colour, so the eye never travels.",
+  "logos": "A logo can replace the label at the end of a line. See Lines with logos.",
+  "colour": "Grey for context, ink for the comparison, blue for the one that matters."
+ },
+ {
+  "t": "chart-lines-logos",
+  "kind": "chart",
+  "title": "Lines with logos",
+  "sub": "Each line draws, then its logo slides in at the end of that line.",
+  "p": 3.4,
+  "use": "Comparing named companies or schools over time.",
+  "avoid": "When the names are not widely recognised. A logo nobody knows is a worse label than a word.",
+  "key": "The logos are the key. No other key.",
+  "logos": "Black one-colour logos from LE (Images, Logos, Black), all at one optical height, sitting right of the line end and never on top of the plot.",
+  "colour": "The lines carry the colour. The logos stay black."
  },
  {
   "t": "chart-area",
   "kind": "chart",
   "title": "Area",
-  "sub": "The line draws; the fill follows beneath it.",
-  "p": 2.6
+  "sub": "The line draws left to right and the fill follows just behind it.",
+  "p": 2.9,
+  "use": "A total building up over time, where the amount under the line matters: revenue, sign-ups, hours.",
+  "avoid": "Comparing several series. Overlapping fills hide each other; use lines.",
+  "key": "No key for one area. Label the last point.",
+  "logos": "Not needed.",
+  "colour": "Blue line, with a blue fill that fades to nothing at the baseline. The only chart that uses a gradient."
  },
  {
   "t": "chart-bars",
   "kind": "chart",
   "title": "Bars",
-  "sub": "Bars rise from the baseline in order. The one that matters is blue.",
-  "p": 2.2
+  "sub": "Axes first, then the bars rise from the baseline one after another, left to right.",
+  "p": 2.6,
+  "use": "Comparing amounts across a few categories or periods. The default chart; when unsure, use this.",
+  "avoid": "More than about eight bars, or long category names (use ranked bars).",
+  "key": "No key. The label under each bar names it.",
+  "logos": "A logo can replace the label under a bar. See Bars with logos.",
+  "colour": "Grey bars. One bar, the one the sentence is about, takes blue."
+ },
+ {
+  "t": "chart-bars-logos",
+  "kind": "chart",
+  "title": "Bars with logos",
+  "sub": "The logos appear along the baseline first, so the viewer knows who is being compared. Then the bars rise.",
+  "p": 2.8,
+  "use": "Comparing named companies or schools on one measure.",
+  "avoid": "More than six. Logos need room to stay legible.",
+  "key": "The logos are the key.",
+  "logos": "Black one-colour logos under the baseline, centred on their bar, all at one optical height. Never inside a bar, never in brand colours.",
+  "colour": "Grey bars; the one that matters is ink."
  },
  {
   "t": "chart-bars-ranked",
   "kind": "chart",
   "title": "Ranked bars",
-  "sub": "Sorted longest first; bars grow from the labels outward.",
-  "p": 2.2
+  "sub": "Labels first. Bars grow from the axis outward, longest first. The value appears at the end of each bar.",
+  "p": 2.6,
+  "use": "A ranking or a top five. Works with long labels because they sit to the left.",
+  "avoid": "Time. Time runs left to right, so it wants bars or a line.",
+  "key": "No key. Each bar has its label on the left and its value on the right.",
+  "logos": "A logo can replace the label on the left. See Ranked bars with logos.",
+  "colour": "Always sorted longest first. The top bar is ink, the rest grey."
+ },
+ {
+  "t": "chart-bars-ranked-logos",
+  "kind": "chart",
+  "title": "Ranked bars with logos",
+  "sub": "The logos appear down the left first, then the bars grow outward from the axis.",
+  "p": 2.6,
+  "use": "Ranking named companies or schools: where coaches come from, where clients land.",
+  "avoid": "A ranking you cannot source. A ranking of logos reads as a claim about those companies.",
+  "key": "The logos are the key.",
+  "logos": "Black one-colour logos in a column left of the axis, left-aligned, all at one optical height.",
+  "colour": "Grey bars; the top one is blue."
  },
  {
   "t": "chart-bars-grouped",
   "kind": "chart",
   "title": "Grouped bars",
-  "sub": "Before rises first in grey, then after in blue beside it.",
-  "p": 2.6
+  "sub": "The key appears with the axes. The first series rises across every group, then the second rises beside it.",
+  "p": 3,
+  "use": "Two measures side by side for each category: before and after, last year and this year.",
+  "avoid": "Three or more measures per group. Use small separate charts.",
+  "key": "A key above the plot, top left, in the order the bars stand. A square swatch and a word each.",
+  "logos": "Not needed. Logos can replace the labels under each group.",
+  "colour": "Ink for the first series, blue for the second. Never two shades of one colour."
  },
  {
   "t": "chart-bars-stacked",
   "kind": "chart",
   "title": "Stacked bars",
-  "sub": "Each layer lands on the one below it, bottom to top.",
-  "p": 2.8
+  "sub": "The key appears with the axes. Layers land bottom to top, each one arriving on the layer below.",
+  "p": 3.2,
+  "use": "A total and what it is made of, across a few periods.",
+  "avoid": "When the reader must compare the middle layers. Only the bottom layer and the total read accurately.",
+  "key": "A key above the plot, top left, in the same order as the stack reads from the bottom up.",
+  "logos": "Not needed.",
+  "colour": "Ink at the bottom, then blue, then yellow on top. This is where yellow belongs: as the third series."
  },
  {
   "t": "chart-donut",
   "kind": "chart",
   "title": "Donut",
-  "sub": "Shares sweep clockwise from twelve, largest first.",
-  "p": 3
+  "sub": "The key appears first. Shares sweep clockwise from twelve, largest first.",
+  "p": 3.4,
+  "use": "Parts of one whole, two to four parts.",
+  "avoid": "More than four parts, or parts close in size. Use ranked bars; people cannot compare angles.",
+  "key": "A key to the right of the ring, stacked, in the order the shares are drawn. Never labels inside the ring.",
+  "logos": "Not needed. One logo may sit in the centre if the whole chart is about one company.",
+  "colour": "Ink for the largest share, then blue, then yellow."
  },
  {
   "t": "chart-gauge",
   "kind": "chart",
   "title": "Gauge",
-  "sub": "The arc fills from empty to the reading, then the label appears.",
-  "p": 2.6
+  "sub": "The scale ends appear, the arc fills from empty to the reading, then the value appears in the centre.",
+  "p": 2.7,
+  "use": "One reading against a known scale: a score out of 100, progress to a goal.",
+  "avoid": "Anything without a fixed top. And never several gauges in a row; use bars.",
+  "key": "No key. The value sits inside the arc; the two ends of the scale are labelled.",
+  "logos": "Not needed.",
+  "colour": "Ink arc on a grey track."
  },
  {
   "t": "chart-scatter",
   "kind": "chart",
   "title": "Scatter",
-  "sub": "The points appear, then the trend draws through them.",
-  "p": 3
+  "sub": "Axes first. The points appear from left to right, then the trend line draws through them.",
+  "p": 3.2,
+  "use": "Whether two measures move together, with many points.",
+  "avoid": "Fewer than about ten points, or an audience that will not read two axes. Say it in a sentence instead.",
+  "key": "No key. Both axes carry a title. One point may be called out in blue with a label.",
+  "logos": "A logo can replace one or two called-out points. Not every point.",
+  "colour": "Grey points, ink trend line, blue for the one point being discussed."
  },
  {
   "t": "chart-funnel",
   "kind": "chart",
   "title": "Funnel",
-  "sub": "Stages arrive top to bottom, each narrower than the last.",
-  "p": 2.4
+  "sub": "Stages arrive top to bottom, each with its label, each narrower than the last.",
+  "p": 2.6,
+  "use": "Steps where people drop away: visits, sign-ups, booked, paid.",
+  "avoid": "Steps that are not a sequence, or that do not shrink.",
+  "key": "No key. Each stage has its label on the left.",
+  "logos": "Not needed.",
+  "colour": "Grey for the early stages, blue for the step before last, ink for the outcome."
  },
  {
   "t": "chart-slope",
   "kind": "chart",
   "title": "Slope",
-  "sub": "Start points first. The grey lines cross, then the blue one.",
-  "p": 3.4
+  "sub": "Starting points appear. The context lines cross first, then the line that matters. Labels land with the end points.",
+  "p": 3.8,
+  "use": "Before and after for a handful of things, where what changed is the story.",
+  "avoid": "More than two moments in time. Use lines.",
+  "key": "No key. Each line is labelled at its right end; the two columns are titled underneath.",
+  "logos": "A logo can replace the label at the right end of a line.",
+  "colour": "Grey for context, blue for the one that moved."
  },
  {
   "t": "chart-radar",
   "kind": "chart",
   "title": "Radar",
-  "sub": "The web appears, then the shape grows out from the centre.",
-  "p": 2.4
+  "sub": "The web and its labels appear, then the shape grows out from the centre.",
+  "p": 2.6,
+  "use": "One person or thing scored on four to six skills. Used for the AI assessment result.",
+  "avoid": "Comparing more than two shapes, or measures on different scales.",
+  "key": "No key for one shape. Each spoke is labelled at its tip.",
+  "logos": "Not needed.",
+  "colour": "Grey web, blue outline with a light blue fill."
  },
  {
   "t": "chart-dot-grid",
   "kind": "chart",
   "title": "Dot grid",
-  "sub": "Every dot is one unit; the counted ones turn blue one by one.",
-  "p": 2.8
+  "sub": "The key and the full grid appear, then the counted dots turn one by one in reading order.",
+  "p": 3,
+  "use": "A share people should feel as a count: 18 in 50, 1 in 4.",
+  "avoid": "Precise percentages, or totals above about 100 dots.",
+  "key": "A two-part key above the grid: counted, not counted.",
+  "logos": "Not needed.",
+  "colour": "Ink for the counted dots, grey for the rest."
  },
  {
   "t": "chart-heatmap",
   "kind": "chart",
   "title": "Heatmap",
-  "sub": "The grid appears empty, then fills left to right by intensity.",
-  "p": 2.8
+  "sub": "The empty grid and its scale appear, then cells fill left to right by intensity.",
+  "p": 3.2,
+  "use": "Activity across two dimensions: days by weeks, hours by weekdays.",
+  "avoid": "Exact values. A heatmap shows where, not how much.",
+  "key": "A small scale below the grid, bottom right, running light to dark with a word at each end.",
+  "logos": "Not needed.",
+  "colour": "One hue only: blue, in four steps from light to full. Never two hues."
  },
  {
   "t": "chart-timeline",
   "kind": "chart",
   "title": "Timeline",
-  "sub": "Bars extend along the schedule one after another.",
-  "p": 2.8
+  "sub": "The dates and labels appear. Bars extend one after another in order, then the today line drops in.",
+  "p": 3.2,
+  "use": "A plan in time: phases, a cohort schedule, a rollout.",
+  "avoid": "Anything that is not a schedule.",
+  "key": "No key. Each bar has its label on the left; the dates run along the bottom.",
+  "logos": "Not needed.",
+  "colour": "Grey for other phases, ink for the current one. The yellow line marks today."
  },
  {
   "t": "chart-stat-spark",
   "kind": "chart",
   "title": "Stat with a sparkline",
-  "sub": "A figure with its trend drawn underneath.",
-  "p": 2.6
+  "sub": "The card appears, the figure lands, then the line draws under it.",
+  "p": 2.7,
+  "use": "One figure with its recent direction, inside a card or a dashboard tile.",
+  "avoid": "When the trend itself needs reading. A sparkline has no axes; use a line chart.",
+  "key": "No key, no axes.",
+  "logos": "Not needed.",
+  "colour": "Ink figure, blue line."
  }
 ]

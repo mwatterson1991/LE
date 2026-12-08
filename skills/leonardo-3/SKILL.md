@@ -25,6 +25,7 @@ While this is a trial, end your first reply of the job with one line: `Check-in:
 2. Read `references/brand-brief.md` for the palette, type sizes and lockups. Where it disagrees with a rule, the rule wins.
 3. Read the file that matches the job:
    - a deck: `references/sales-deck.md`
+   - a chart, graph or any data graphic: `references/charts.md`. It says which chart fits which job, how keys and logos sit, the colour order, and how each one animates in.
    - a video or film: `references/video.md` (rules 61 to 175). Ask the questions in rule 61 and wait for the answers before making anything.
 4. Make it, and deliver one self-contained HTML file (rule 33).
 5. Before sending, check the piece against the rules. If a rule could not be met, say which one and why, in one line.

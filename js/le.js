@@ -268,7 +268,7 @@ function showPreview(id){
   else if(a.source)actions=down(a.src,'Download MP4',1)+`<a class="btn" href="${base()}${a.source}" target="_blank">Open the source</a>`;
   else actions=down(a.src,'Download',1);
   /* a template says how it moves: that line is the thing being taught */
-  sd.innerHTML=`<h2>${esc(plain(a.title))}</h2>${a.source&&a.sub?`<p class="how">${esc(a.sub)}</p>`:''}${actions}`;
+  sd.innerHTML=`<h2>${esc(plain(a.title))}</h2>${a.use?`<dl class="facts">${[['Use it for',a.use],['Not for',a.avoid],['How it comes in',a.sub],['Key',a.key],['Logos',a.logos],['Colour',a.colour]].filter(r=>r[1]).map(r=>`<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join('')}</dl>`:a.source&&a.sub?`<p class="how">${esc(a.sub)}</p>`:''}${actions}`;
   $('pv').classList.add('on');
 }
 function closePreview(silent){const pv=$('pv');if(!pv.classList.contains('on'))return;pv.classList.remove('on');pv.querySelectorAll('video,audio').forEach(v=>v.pause());$('pvstage').innerHTML='';if(!silent&&location.hash.startsWith('#asset/')){if(pvPushed)history.back();else location.hash=state.tab?'lib/'+state.tab:'lib'}pvPushed=false}
