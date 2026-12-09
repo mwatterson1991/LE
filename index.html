@@ -10,7 +10,7 @@
 <body>
 
 <header class="top">
-  <a class="logo" href="#lib" aria-label="LE"><span class="lmw" id="lemark"></span><span class="le">LE</span></a>
+  <a class="logo" href="#home" aria-label="LE"><span class="lmw" id="lemark"></span><span class="le">LE</span></a>
   <div class="search" id="search">
     <svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
     <input id="q" aria-label="Search" autocomplete="off" spellcheck="false">
@@ -29,7 +29,17 @@
 
   <div class="main" id="main">
 
-    <section id="make" class="screen on">
+    <section id="home" class="screen">
+      <div class="hq" id="hqbox">
+        <input id="hq" aria-label="Search LE" autocomplete="off" spellcheck="false">
+        <span class="hph" id="hph" aria-hidden="true"></span>
+        <button id="hmic" type="button" aria-label="Search by voice"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg></button>
+      </div>
+      <div class="hstage" id="hstage"><div class="hring" id="hring"></div></div>
+      <a class="hlabel" id="hlabel" href="#lib"></a>
+    </section>
+
+    <section id="make" class="screen">
       <div class="wrap">
         <h1>What are we making?</h1>
         <div class="picks" id="picks"></div>
@@ -125,6 +135,7 @@
 <script src="js/deck.js"></script>
 <script src="js/dodont.js"></script>
 <script src="js/le.js"></script>
+<script src="js/home.js"></script>
 <script src="js/present.js"></script>
 <script src="js/usage.js"></script>
 </body>

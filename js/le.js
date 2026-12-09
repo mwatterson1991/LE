@@ -1,14 +1,14 @@
 /* LE — Leland's repository of work, and the one skill that draws on it. */
 const $=id=>document.getElementById(id);
 let M={brand:{},assets:[],posts:[]},COPY={voice:{},items:[]},BRIEF='',GUIDE=null;
-let state={kind:null,tab:'kit',q:'',chip:'all'};
+let state={kind:null,tab:'bg',q:'',chip:'all'};
 const A=id=>M.assets.find(a=>a.id===id);
 const byGroup=(...g)=>M.assets.filter(a=>g.includes(a.group));
 const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const js=v=>esc(JSON.stringify(v));                     // a JS literal that is safe inside a double-quoted attribute
 const plain=s=>String(s||'').replace(/[\[\]]/g,'');
 const base=()=>location.href.replace(/[#?].*$/,'').replace(/[^/]*$/,'');
-const SCREENS=['make','pick','lib','editor','projects','skill','motion','brand'];
+const SCREENS=['home','make','pick','lib','editor','projects','skill','motion','brand'];
 const PAL={yellow:'#FFD96F',blue:'#80ACED',slate:'#869AA6',beige:'#F3F1E6',tan:'#EBD4B5',paper:'#F9F8F3',ink:'#010101',neutral:'#222222',white:'#fff'};
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -27,13 +27,13 @@ document.addEventListener('DOMContentLoaded',boot);
 /* ---------- routing (hash = back button works everywhere) ---------- */
 const once={};
 function route(){
-  const h=location.hash.slice(1)||'lib';const [scr,arg]=h.split('/');
+  const h=location.hash.slice(1)||'home';const [scr,arg]=h.split('/');
   if(['make','pick','editor','projects'].includes(scr)){location.replace('#lib');return} /* Make and Projects are retired: LE is the library and the rules */
   if(scr==='asset'&&arg){showPreview(arg,true);return}
   if(scr==='present'&&window.openPresent){openPresent(arg);return}
   if(window.closePresent)closePresent(true);
   closePreview(true);
-  const id=SCREENS.includes(scr)?scr:'lib';
+  const id=SCREENS.includes(scr)?scr:'lib';document.body.classList.toggle('at-home',id==='home');if(window.homeShow)homeShow(id==='home');
   document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));
   document.querySelectorAll('.side>a').forEach(a=>a.classList.toggle('on',a.id==='s-'+id));renderTabs();
   $('main').scrollTop=0;
@@ -141,7 +141,7 @@ function pickAsset(id){if(state.kind==='image'){setField(dkey,id)}else if(state.
 
 /* ---------- library: shelves, sub-shelves beneath. Nothing carries a count; nothing moves when you switch. ---------- */
 const LIB=[
- ['images','Images',[['kit','Launch kit',['hero','header','card']],['bg','Backgrounds',['background'],a=>!a.ai],['photo','Photos',['photo']],['expert','Experts',['expert']],['flat','Illustrations',['flat']],['illustration','Line illustrations',['illustration']],['graphic','Graphics',['graphic']],['chart','Charts',['chart']],['org','Logos',['org']],['icon','Icons',['icon']],['ai','AI',['background','aibp','aipost'],a=>a.ai]],'image'],
+ ['images','Images',[['bg','Backgrounds',['background'],a=>!a.ai],['kit','Launch kit',['hero','header','card']],['photo','Photos',['photo']],['expert','Experts',['expert']],['flat','Illustrations',['flat']],['illustration','Line illustrations',['illustration']],['graphic','Graphics',['graphic']],['chart','Charts',['chart']],['org','Logos',['org']],['icon','Icons',['icon']],['ai','AI',['background','aibp','aipost'],a=>a.ai]],'image'],
  ['gifs','GIFs',[['gif','Sales and marketing',['gif']]],'recurring'],
  ['videos','Videos',[['film','Films',['launch','film','kit']],['io','Intros and outros',['io']],['scene','Scene templates',['scene']],['music','Music',['music']]],'video'],
  ['mascot','Mascot',[['leo','Mascot',['leo','orb']]],'mark'],
@@ -208,7 +208,7 @@ function renderLib(){
   /* backgrounds: clouds first, then the motion blurs, each run ordered by colour (blue, green, gold, orange), then the rest */
   if(t==='bg'){const o=['bg-sky-1','bg-sky-2','photo-board-1','photo-nature-clouds','photo-nature-water','bg-traveler','photo-nature-trees','photo-nature-flowers','photo-nature-wheat','photo-nature-clay','bg-crosswalk','bg-halftone'];const k=a=>{const i=o.indexOf(a.id);return i<0?99:i};items=items.slice().sort((a,b)=>k(a)-k(b))}
   if(t==='photo'||t==='flat'){g.className='rows';g.innerHTML=photoRows(items);return}
-  g.className=({icon:'grid icons',film:'grid two',bg:'grid bg2',io:'grid three',scene:'grid three',chart:'grid three',gif:'grid three',leo:'grid three',orb:'grid three',graphic:'grid three',org:'grid orgs',illustration:'grid ills',expert:'grid people',tagline:'lines',post:'posts',font:'fonts'})[t]||'grid';
+  g.className=({icon:'grid icons',film:'grid two',bg:'grid three',kit:'grid three',io:'grid three',scene:'grid three',chart:'grid three',gif:'grid three',leo:'grid three',orb:'grid three',graphic:'grid three',org:'grid orgs',illustration:'grid ills',expert:'grid people',tagline:'lines',post:'posts',font:'fonts'})[t]||'grid';
   g.innerHTML=items.map(a=>card(a)).join('')||'<div class="empty">Nothing matches.</div>'}
 
 /* ---------- search: a typed-through placeholder, suggestions as you type ---------- */

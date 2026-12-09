@@ -532,3 +532,23 @@ h2+.rules,.lead+.rules{margin-top:0}
 @keyframes dd-tap{0%,20%{opacity:0;transform:scale(.6)}40%,60%{opacity:1;transform:none}100%{opacity:0}}
 @keyframes dd-hidebar{0%,20%{opacity:1}35%,85%{opacity:0}100%{opacity:1}}
 @media (prefers-reduced-motion:reduce){.dd *{animation:none!important}.dd .words span{opacity:1}}
+
+/* ---------- home: a line to type or speak into, and one thing turning below it ---------- */
+body.at-home .side,body.at-home .search{display:none}
+#home.on{display:flex;flex-direction:column;align-items:center;height:100%;padding:6vh var(--gut) 0;overflow:hidden}
+.hq{position:relative;width:min(760px,100%);display:flex;align-items:center;gap:16px}
+.hq input{flex:1;min-width:0;border:0;outline:0;background:transparent;font:500 44px/1.2 var(--font);letter-spacing:-.03em;color:var(--ink);caret-color:var(--ink);padding:0}
+.hq .hph{position:absolute;left:0;top:0;font:500 44px/1.2 var(--font);letter-spacing:-.03em;color:var(--g3);pointer-events:none;white-space:nowrap;padding-left:3px}
+.hq .hph:after{content:'';display:inline-block;width:2px;height:40px;background:var(--ink);vertical-align:-6px;margin-left:2px;animation:blink 1s steps(1) infinite}
+.hq:focus-within .hph:after,.hq.has .hph{display:none}
+.hq button{flex:none;width:44px;height:44px;border:0;background:none;padding:0;cursor:pointer;color:var(--g2);transition:color .2s}
+.hq button:hover{color:var(--ink)}.hq.hear button{color:var(--blue,#4362D0)}
+.hq button svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round}
+.hstage{flex:1;min-height:0;width:100%;display:flex;align-items:center;justify-content:center;perspective:2200px;perspective-origin:50% 46%}
+.hring{position:relative;width:0;height:0;transform-style:preserve-3d;transition:transform 1.5s cubic-bezier(.7,0,.3,1)}
+.hc{position:absolute;left:calc(var(--cw) / -2);top:calc(var(--cw) * -.28125);width:var(--cw);aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#fff center/cover no-repeat;box-shadow:0 0 0 1px var(--line);opacity:0;transition:opacity 1.1s ease;backface-visibility:hidden}
+.hc.fit{background-size:contain}
+.hc.near{opacity:.22}.hc.front{opacity:1;box-shadow:0 0 0 1px var(--line),0 40px 80px -40px rgba(15,15,16,.28)}
+.hc video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hlabel{flex:none;margin:0 0 7vh;font:600 15px/1 var(--font);color:var(--ink);text-decoration:none;transition:opacity .35s ease}
+.hlabel.out{opacity:0}
