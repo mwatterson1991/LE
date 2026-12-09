@@ -26,7 +26,8 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
 input,textarea,select{font:inherit;color:var(--ink)}
 svg,img,video,iframe{display:block}
 a{color:inherit}
-h1{font-size:40px;line-height:1;letter-spacing:-.035em;font-weight:500;height:40px;margin-bottom:28px}
+/* page titles and the left rail: caps, the heaviest Macan we hold (SemiBold), thickened a touch with a hairline stroke until a Bold file is added */
+h1{font-size:40px;line-height:1;letter-spacing:-.01em;font-weight:600;text-transform:uppercase;-webkit-text-stroke:.9px currentColor;height:40px;margin-bottom:28px}
 h2{font-size:32px;line-height:1.1;letter-spacing:-.025em;font-weight:500;margin-bottom:28px}
 h3{font-size:14px;font-weight:500}
 .ico{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
@@ -72,7 +73,7 @@ h3{font-size:14px;font-weight:500}
 
 .app{display:flex;height:calc(100% - 72px)}
 .side{width:var(--navw);flex:none;padding:20px 0 0 36px;display:flex;flex-direction:column;gap:12px;font-family:var(--font);font-size:16px;font-weight:600;letter-spacing:-.01em}
-.side a{text-transform:uppercase;font-size:13px;letter-spacing:.05em;color:var(--g2);text-decoration:none;transition:color .2s;align-self:flex-start;display:flex;align-items:center;gap:9px}
+.side a{text-transform:uppercase;font-size:13px;letter-spacing:.05em;-webkit-text-stroke:.45px currentColor;color:var(--g2);text-decoration:none;transition:color .2s;align-self:flex-start;display:flex;align-items:center;gap:9px}
 #navlib{display:contents}
 .side .ti{width:17px;height:17px;flex:none;background:currentColor;-webkit-mask:center/contain no-repeat;mask:center/contain no-repeat}
 .side a:hover{color:var(--g1)}.side a.on{color:var(--ink)}
@@ -347,7 +348,7 @@ h2+.rules,.lead+.rules{margin-top:0}
 /* overlay / toast */
 .ov{position:fixed;inset:0;background:rgba(255,255,255,.94);display:none;align-items:center;justify-content:center;z-index:1010;flex-direction:column;gap:8px;text-align:center}
 .ov.on{display:flex}
-.ov h1{font-size:28px;height:auto;margin:0}.ov p{color:var(--g1);min-height:1.5em;font-size:14px}
+.ov h1{text-transform:none;-webkit-text-stroke:0;font-size:28px;height:auto;margin:0}.ov p{color:var(--g1);min-height:1.5em;font-size:14px}
 .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(12px);background:var(--ink);color:#fff;padding:9px 14px;border-radius:var(--r);font-size:14px;opacity:0;transition:.2s var(--ease);z-index:1013;pointer-events:none;max-width:90vw}
 .toast.on{opacity:1;transform:translateX(-50%)}
 
